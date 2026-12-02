@@ -1,0 +1,29 @@
+{
+ "shard": "exe-01",
+ "kind": "exe",
+ "n": 10,
+ "keys": [
+  "a3-seed2/exe/B02_organic/qmath/c2saferrust/m9",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/c2saferrust/m0",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/c2saferrust/m4",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/c2saferrust/m8",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/c2saferrust/m10",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/codex-gpt54/m0",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/codex-gpt54/m4",
+  "a3-seed2/exe/B02_synthetic/tu_linkage/codex-gpt54/m2",
+  "a3-seed2/exe/B02_synthetic/tu_linkage/codex-gpt54/m3",
+  "a3-seed2/exe/B02_synthetic/tu_linkage/codex-gpt54/m10"
+ ],
+ "tasks": [
+  "exe/a3-seed2__exe__B02_organic__qmath__c2saferrust__m9.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__c2saferrust__m0.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__c2saferrust__m4.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__c2saferrust__m8.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__c2saferrust__m10.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__codex-gpt54__m0.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__codex-gpt54__m4.json",
+  "exe/a3-seed2__exe__B02_synthetic__tu_linkage__codex-gpt54__m2.json",
+  "exe/a3-seed2__exe__B02_synthetic__tu_linkage__codex-gpt54__m3.json",
+  "exe/a3-seed2__exe__B02_synthetic__tu_linkage__codex-gpt54__m10.json"
+ ]
+}

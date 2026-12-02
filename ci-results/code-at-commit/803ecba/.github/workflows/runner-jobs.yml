@@ -1,0 +1,57 @@
+# Giao job cho self-hosted runner trên EC2 bằng push (API GitHub Actions bị chặn từ phiên cloud).
+# Quy ước: push nhánh jobs/<ten> chứa file ci/jobs/<ten>.sh; job chạy script đó, ghi mọi đầu ra vào
+# ci-out/, rồi commit ci-out/ lên nhánh results/<ten>.
+name: runner-jobs
+on:
+  push:
+    branches: ['jobs/**']
+permissions:
+  contents: write
+concurrency:
+  group: job-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: [self-hosted, thesis]
+    timeout-minutes: 4320
+    steps:
+      # Huỷ lệnh tắt máy đã hẹn (auto-shutdown hẹn 10 phút sau job trước): job mới tới trong 10 phút đó trước đây bị tắt máy giữa chừng
+      - name: Cancel scheduled shutdown
+        shell: bash
+        run: sudo -n shutdown -c 2>/dev/null && echo "đã huỷ lệnh tắt máy đang hẹn" || echo "không có lệnh tắt máy đang hẹn"
+      - uses: actions/checkout@v4
+      # Tự tắt máy khi rảnh 30 phút, độc lập với job
+      - name: Install idle guard
+        shell: bash
+        run: |
+          sudo -n bash ci/idle-guard-install.sh || echo "idle-guard: không cài được, chạy tiếp"
+      - name: Run job script
+        shell: bash
+        run: |
+          set -o pipefail
+          JOB="${GITHUB_REF_NAME#jobs/}"
+          mkdir -p ci-out
+          echo "$JOB" > ci-out/job-name.txt
+          echo "$GITHUB_SHA" > ci-out/source-commit.txt
+          # F8: loại máy đọc từ metadata EC2 mỗi job (trước đây chép file dựng sẵn từ máy gốc, ghi sai m7i-flex.large)
+          python3 -c "import json; from harness.record import machine_info; print(json.dumps(machine_info()))" > ci-out/runner-env.txt 2>/dev/null \
+            || cp "$HOME/runner-env.txt" ci-out/runner-env.txt 2>/dev/null || true
+          source "$HOME/.cargo/env"
+          bash "ci/jobs/${JOB}.sh" 2>&1 | tee ci-out/job-output.txt
+          echo "${PIPESTATUS[0]}" > ci-out/exit-code.txt
+      - name: Publish results
+        if: always()
+        shell: bash
+        run: |
+          JOB="${GITHUB_REF_NAME#jobs/}"
+          git config user.name "thesis-runner"
+          git config user.email "thesis-runner@users.noreply.github.com"
+          bash ci/split-large.sh ci-out || echo "split-large lỗi"
+          git add -f ci-out
+          git commit -q -m "results/${JOB}: $(cat ci-out/exit-code.txt 2>/dev/null || echo unknown)" || true
+          git push -f origin "HEAD:refs/heads/results/${JOB}"
+      # Chạy cả khi script job bị dừng giữa chừng (vd lưới ổ đĩa chặn): kết quả đã nộp ở bước trên, giờ mới xét tắt máy
+      - name: Auto shutdown when queue empty
+        if: always()
+        shell: bash
+        run: bash ci/auto-shutdown.sh

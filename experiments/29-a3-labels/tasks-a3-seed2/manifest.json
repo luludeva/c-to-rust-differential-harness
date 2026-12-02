@@ -1,0 +1,78 @@
+{
+ "created_utc": "2026-10-26T15:05:50Z",
+ "script_commit": "85c0cd99dd473cf1622b34cdb4b859f4891d0611",
+ "set": "a3-seed2",
+ "corpus": "/root/corpus",
+ "harvest_commit": "38352c21068c8ebcf58457ee246cd97feefeea86",
+ "tractor_commit": "37960ee08a7c644ee66e29855eca33903f702e67",
+ "harvest_commit_pinned": "38352c21068c8ebcf58457ee246cd97feefeea86",
+ "tractor_commit_pinned": "37960ee08a7c644ee66e29855eca33903f702e67",
+ "context": 15,
+ "shard_size": 8,
+ "kinds": {
+  "exe": {
+   "gen_dir": "/tmp/claude-0/-home-claude/aa483f75-7ea5-5ae5-b102-034cb2fcbdee/scratchpad/gen/ci-out/mutants-gen/a3-seed2/exe",
+   "mutants_file": "/tmp/claude-0/-home-claude/aa483f75-7ea5-5ae5-b102-034cb2fcbdee/scratchpad/gen/ci-out/mutants-gen/a3-seed2/exe/mutants-exe.jsonl",
+   "mutants_sha256": "5825f55b45a2729f335404a594a8ab27bcb773c90b5b2b130637ecbea45d632b",
+   "identity_file": "/tmp/claude-0/-home-claude/aa483f75-7ea5-5ae5-b102-034cb2fcbdee/scratchpad/gen/ci-out/mutants-gen/a3-seed2/exe/identity-exe.jsonl",
+   "identity_sha256": "2daf0d7ab60932214953437048541695a343b0b6cb60681bda96f50488f4b81d",
+   "gen_manifest_commit": "bc82907c053f84438a735cd4fa890bb074703f01",
+   "n_tasks": 16,
+   "n_vector_unknown": 0,
+   "shards": [
+    "exe-01",
+    "exe-02"
+   ],
+   "counts": {
+    "pairs": 8,
+    "pairs_excluded": 0,
+    "pairs_error": 0,
+    "mutants_tried": 95,
+    "built": 92,
+    "not_built": 3,
+    "killed_by_vectors": 76,
+    "vector_unknown": 0,
+    "to_label": 16
+   },
+   "excluded_or_unusable_pairs": [],
+   "pairs_missing_from_gen": []
+  },
+  "lib": {
+   "gen_dir": "/tmp/claude-0/-home-claude/aa483f75-7ea5-5ae5-b102-034cb2fcbdee/scratchpad/gen/ci-out/mutants-gen/a3-seed2/lib",
+   "mutants_file": "/tmp/claude-0/-home-claude/aa483f75-7ea5-5ae5-b102-034cb2fcbdee/scratchpad/gen/ci-out/mutants-gen/a3-seed2/lib/mutants-lib.jsonl",
+   "mutants_sha256": "610d20637be734ac8c8c5225fa8755560e82c9f34cb3deba380261a983d8d1ac",
+   "identity_file": "/tmp/claude-0/-home-claude/aa483f75-7ea5-5ae5-b102-034cb2fcbdee/scratchpad/gen/ci-out/mutants-gen/a3-seed2/lib/identity-lib.jsonl",
+   "identity_sha256": "25aef0a886b04bf1dc6677a891d904a8612988edfdc123bfe064a33927efc4f7",
+   "gen_manifest_commit": "bc82907c053f84438a735cd4fa890bb074703f01",
+   "n_tasks": 93,
+   "n_vector_unknown": 0,
+   "shards": [
+    "lib-01",
+    "lib-02",
+    "lib-03",
+    "lib-04",
+    "lib-05",
+    "lib-06",
+    "lib-07",
+    "lib-08",
+    "lib-09",
+    "lib-10",
+    "lib-11"
+   ],
+   "counts": {
+    "pairs": 26,
+    "pairs_excluded": 0,
+    "pairs_error": 0,
+    "mutants_tried": 261,
+    "built": 255,
+    "not_built": 6,
+    "killed_by_vectors": 162,
+    "vector_unknown": 0,
+    "to_label": 93
+   },
+   "excluded_or_unusable_pairs": [],
+   "pairs_missing_from_gen": []
+  }
+ },
+ "problems": []
+}

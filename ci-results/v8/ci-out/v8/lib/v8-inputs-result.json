@@ -1,0 +1,35 @@
+{
+ "files_A": [
+  "B01_synthetic__029_strcspn_lib__s0.inputs.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.inputs.jsonl.gz"
+ ],
+ "files_B": [
+  "B01_synthetic__029_strcspn_lib__s0.inputs.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.inputs.jsonl.gz"
+ ],
+ "equal": {
+  "B01_synthetic__029_strcspn_lib__s0.inputs.jsonl.gz": true,
+  "B02_synthetic__memchra2_lib__s0.inputs.jsonl.gz": true
+ },
+ "A": {
+  "B01_synthetic__029_strcspn_lib__s0.inputs.jsonl.gz": {
+   "sha256": "c291c3fab1c0574456d075dbc2e069bc074d87f93a5c4bd5166037d8b34583c3",
+   "lines": 46
+  },
+  "B02_synthetic__memchra2_lib__s0.inputs.jsonl.gz": {
+   "sha256": "204c188860a1dfc31ad1ec61c62e57e39b17852f1ba3f9ff06d79e7a9eeb3a01",
+   "lines": 44
+  }
+ },
+ "B": {
+  "B01_synthetic__029_strcspn_lib__s0.inputs.jsonl.gz": {
+   "sha256": "c291c3fab1c0574456d075dbc2e069bc074d87f93a5c4bd5166037d8b34583c3",
+   "lines": 46
+  },
+  "B02_synthetic__memchra2_lib__s0.inputs.jsonl.gz": {
+   "sha256": "204c188860a1dfc31ad1ec61c62e57e39b17852f1ba3f9ff06d79e7a9eeb3a01",
+   "lines": 44
+  }
+ },
+ "pass_": true
+}

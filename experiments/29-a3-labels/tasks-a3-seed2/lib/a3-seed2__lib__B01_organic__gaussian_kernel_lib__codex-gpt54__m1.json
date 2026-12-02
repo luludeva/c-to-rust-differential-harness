@@ -1,0 +1,191 @@
+{
+ "key": "a3-seed2/lib/B01_organic/gaussian_kernel_lib/codex-gpt54/m1",
+ "kind": "lib",
+ "set": "a3-seed2",
+ "system": "codex-gpt54",
+ "bundle": "B01_organic",
+ "case": "gaussian_kernel_lib",
+ "hcase": "gaussian_kernel_lib",
+ "id": 1,
+ "identity": {
+  "file": "src/lib.rs",
+  "line": 38,
+  "col": 10,
+  "end": 13,
+  "op": " > ",
+  "rep": " >= ",
+  "before": "if sum > 0.0_f32 {",
+  "after": "if sum >= 0.0_f32 {"
+ },
+ "vector": {
+  "status": "not_killed",
+  "note": "mọi vector gốc mà bản gốc pass thì mutant cũng pass",
+  "base_vector_fails": [],
+  "new_vector_fails": [],
+  "killed_by_vectors": false
+ },
+ "coverage": {
+  "method": "lcov",
+  "n_covered_lines": 30,
+  "note": "theo quy tắc chọn vị trí A3.3, dòng đột biến được ít nhất một vector gốc chạy trên bản dịch gốc (coverage lcov theo dòng; một dòng có nhiều biểu thức thì biểu thức bị đột biến chưa chắc đã chạy)"
+ },
+ "build": {
+  "sha256": "0cacf0bbc38ee5696ec00c19da5831940da4cfa31db75e0419fcd9e06cbd3253",
+  "rustc_bootstrap": false,
+  "source_dir": "translated",
+  "orig_sha256": "5a0a82e6899d65cf44f348b489b674443e010e5b283727d1380434e2b872f086"
+ },
+ "source": {
+  "origin": "corpus",
+  "rust_root": "/root/corpus/harvest/Test-Corpus/codex-gpt54/B01_organic/gaussian_kernel_lib/translated",
+  "file_abs": "/root/corpus/harvest/Test-Corpus/codex-gpt54/B01_organic/gaussian_kernel_lib/translated/src/lib.rs",
+  "line_check": "ok",
+  "enclosing_fn": {
+   "name": "gaussian_kernel",
+   "line": 9
+  },
+  "snippet": [
+   "   23 |     let mut r: c_int = -hsize;",
+   "   24 |     while r <= hsize {",
+   "   25 |         let x = (r as c_float) * rs;",
+   "   26 |         let mut v = (1.0_f32 / unsafe { expf(x * x) }) - s2;",
+   "   27 |         v = if v > 0.0_f32 { v } else { 0.0_f32 };",
+   "   28 | ",
+   "   29 |         unsafe {",
+   "   30 |             *k = v;",
+   "   31 |             k = k.add(1);",
+   "   32 |         }",
+   "   33 | ",
+   "   34 |         sum += v;",
+   "   35 |         r += 1;",
+   "   36 |     }",
+   "   37 | ",
+   ">> 38 |     if sum > 0.0_f32 {",
+   "   39 |         let isum = 1.0_f32 / sum;",
+   "   40 |         let mut r: c_int = 0;",
+   "   41 |         while r < size {",
+   "   42 |             unsafe {",
+   "   43 |                 let idx = r as usize;",
+   "   44 |                 *dest.add(idx) *= isum;",
+   "   45 |             }",
+   "   46 |             r += 1;",
+   "   47 |         }",
+   "   48 |     }",
+   "   49 | }",
+   "   50 | "
+  ],
+  "mutated_line": "    if sum >= 0.0_f32 {",
+  "rust_files": [
+   "src/lib.rs"
+  ]
+ },
+ "c": {
+  "test_case_dir": "/root/corpus/tractor/Public-Tests/B01_organic/gaussian_kernel_lib/test_case",
+  "files": [
+   "include/lib.h",
+   "src/lib.c"
+  ],
+  "function": {
+   "name": "gaussian_kernel",
+   "file": "/root/corpus/tractor/Public-Tests/B01_organic/gaussian_kernel_lib/test_case/src/lib.c",
+   "start": 5,
+   "end": 28,
+   "lines": [
+    "    5 | void gaussian_kernel(float *dest, int size, float radius) {",
+    "    6 |     float *k;",
+    "    7 |     float rs, s2, sum;",
+    "    8 |     float sigma = 1.6f;",
+    "    9 |     float tetha = 2.25f;",
+    "   10 |     int r, hsize = size / 2;",
+    "   11 |     s2 = 1.0f / expf(sigma * sigma * tetha);",
+    "   12 |     rs = sigma / radius;",
+    "   13 |     k = dest;",
+    "   14 |     sum = 0.0f;",
+    "   15 |     for (r = -hsize; r <= hsize; r++) {",
+    "   16 |         float x = r * rs;",
+    "   17 |         float v = (1.0f / expf(x * x)) - s2;",
+    "   18 |         v = (((v) > (0)) ? (v) : (0));",
+    "   19 |         *k = v;",
+    "   20 |         sum += v;",
+    "   21 |         k++;",
+    "   22 |     }",
+    "   23 |     if (sum > 0.0f) {",
+    "   24 |         float isum = 1.0f / sum;",
+    "   25 |         for (r = 0; r < size; r++)",
+    "   26 |             dest[r] *= isum;",
+    "   27 |     }",
+    "   28 | }"
+   ],
+   "truncated": false,
+   "n_candidates": 1
+  },
+  "match": "exact",
+  "note": null
+ },
+ "runner": {
+  "tractor_case_dir": "/root/corpus/tractor/Public-Tests/B01_organic/gaussian_kernel_lib",
+  "n_vectors": 5,
+  "vectors": [
+   "1.json",
+   "2.json",
+   "3.json",
+   "4.json",
+   "5.json"
+  ],
+  "runner_main": "/root/corpus/tractor/Public-Tests/B01_organic/gaussian_kernel_lib/runner/src/main.rs",
+  "runner_main_text": [
+   "// © 2026 Massachusetts Institute of Technology",
+   "// MIT License",
+   "",
+   "#![cfg_attr(fuzzing, no_main)]",
+   "",
+   "use cando2::{utils::util, *};",
+   "",
+   "harness! {",
+   "    state: {",
+   "        dest: Vec<c_float>,",
+   "        size: c_int,",
+   "        radius: c_float",
+   "    },",
+   "",
+   "    signature: unsafe extern \"C\" fn(*mut c_float, c_int, c_float),",
+   "",
+   "    fn run(&mut self) {",
+   "        self.dest = vec![0.0; self.size as usize];",
+   "        unsafe {",
+   "            (*SYMBOL)(",
+   "                util::vec_as_mut_ptr(&mut self.dest),",
+   "                self.size,",
+   "                self.radius",
+   "            )",
+   "        }",
+   "    }",
+   "}",
+   ""
+  ],
+  "library": "gaussian_kernel_lib",
+  "symbol": null,
+  "example_lib_state_in": {
+   "dest": [],
+   "size": 9,
+   "radius": 2.5
+  },
+  "domain": "state lib_state_in theo khối state của runner (kiểu từng trường); runner từ chối đọc vector (số ngoài miền kiểu, lỗi serde_json) là invalid_input: input bị bỏ, không phải divergence; runner gọi hàm qua FFI, so state sau lời gọi",
+  "timeout_s": 10,
+  "build_profile": "cargo build --release (debug_assertions tắt; overflow-checks tắt trừ khi Cargo.toml bật)"
+ },
+ "cargo_toml": [
+  "[package]",
+  "name = \"translated_rust\"",
+  "version = \"0.1.0\"",
+  "edition = \"2024\"",
+  "",
+  "[lib]",
+  "crate-type = [\"cdylib\"]",
+  "name = \"gaussian_kernel_lib\"",
+  "",
+  "[workspace]",
+  "",
+  ""
+ ]
+}

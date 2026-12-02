@@ -1,0 +1,25 @@
+{
+ "shard": "lib-03",
+ "kind": "lib",
+ "n": 8,
+ "keys": [
+  "a3-seed2/lib/B02_organic/aabb_lib/codex-gpt54/m0",
+  "a3-seed2/lib/B02_organic/aabb_lib/codex-gpt54/m1",
+  "a3-seed2/lib/B02_organic/aabb_lib/codex-gpt54/m3",
+  "a3-seed2/lib/B02_organic/aabb_lib/codex-gpt54/m5",
+  "a3-seed2/lib/B02_organic/aabb_lib/codex-gpt54/m6",
+  "a3-seed2/lib/B02_organic/aabb_lib/codex-gpt54/m7",
+  "a3-seed2/lib/B02_organic/aabb_lib/codex-gpt54/m9",
+  "a3-seed2/lib/B02_organic/aabb_lib/codex-gpt54/m10"
+ ],
+ "tasks": [
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__codex-gpt54__m0.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__codex-gpt54__m1.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__codex-gpt54__m3.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__codex-gpt54__m5.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__codex-gpt54__m6.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__codex-gpt54__m7.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__codex-gpt54__m9.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__codex-gpt54__m10.json"
+ ]
+}

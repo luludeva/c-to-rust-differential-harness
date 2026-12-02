@@ -1,0 +1,45 @@
+{
+ "kind": "lib",
+ "C": {
+  "i_unconfirmed": [],
+  "ii_caught_labelled_equivalent": [],
+  "status": "đạt"
+ },
+ "D": {
+  "k": 21,
+  "n": 36,
+  "u": 4,
+  "rate": 0.5833,
+  "interval_plan": [
+   0.525,
+   0.625
+  ],
+  "interval_exp07": [
+   0.525,
+   0.5833
+  ],
+  "n_ne_not_caught": 15,
+  "n_equiv_not_caught": 53,
+  "note": "k: bắt qua xác nhận, nhãn khác DEAD, EQ, EQ-ENV, EQ-UB"
+ },
+ "denominators": {
+  "pairs": 26,
+  "pairs_done": 26,
+  "mutants_tried": 261,
+  "mutants_built": 255,
+  "status:killed_by_vectors": 162,
+  "killed_by_vectors": 162,
+  "status:scan": 93,
+  "status:not_built": 6
+ },
+ "excluded_pairs": [],
+ "scanned_without_label": [],
+ "crosscheck_mismatch": [
+  "x10/a3-seed2/lib/B02_organic/encode_base64_lib/codex-gpt54",
+  "x10/a3-seed2/lib/B02_organic/encode_base64_lib/laertes",
+  "x10/a3-seed2/lib/B02_organic/encode_base64_lib/c2saferrust",
+  "x10/a3-seed2/lib/B02_organic/encode_base64_lib/gpt-5.4",
+  "x10/a3-seed2/lib/B02_organic/encode_base64_lib/gemini-3.1-pro-preview"
+ ],
+ "labels_sha256": "07db5fd1828d746d681f948f48d102e4363da8a86b2f40ae6dadd19f0367dde6"
+}

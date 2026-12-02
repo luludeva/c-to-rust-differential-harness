@@ -1,0 +1,93 @@
+# Giao job cho self-hosted runner trên EC2 bằng push (API GitHub Actions bị chặn từ phiên cloud).
+# Quy ước: push nhánh jobs/<ten> chứa file ci/jobs/<ten>.sh; job chạy script đó, ghi mọi đầu ra vào
+# ci-out/, rồi commit ci-out/ lên nhánh results/<ten>.
+name: runner-jobs
+on:
+  push:
+    branches: ['jobs/**']
+permissions:
+  contents: write
+concurrency:
+  group: job-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  run:
+    # exe-2of2 và lib-2of2 chỉ chạy trên runner mang nhãn c7i.2xlarge (máy đã dùng có đĩa 150 GiB): file div của 004_nineality_sieve làm
+    # máy kia hết đĩa ngày 28/10; lib-2of2 chạy tiếp từ bản cứu. exe-2of2 và -light chạy trên
+    # i-04c817afe6511fb37, us-east-1d, AMI ami-0c4ae4cba162bf697, cùng loại và AMI với máy kia i-01773fe09af1a559c (runner-env.txt của
+    # results/rq1-main-exe-2of2 và -light; chú thích trước đó ghi us-west-2, sai).
+    # Nhãn c7i.2xlarge do ci/runner-bootstrap.sh (dòng 22) gắn theo loại máy: job có nhãn này đi tới bất kỳ runner mang nhãn nào đang
+    # online; workflow không chọn được instance, máy nào online do thủ tục vận hành quyết.
+    # exp 37 (gate, smoke, đầy đủ) chạy trên runner mang nhãn c7i.2xlarge; máy online theo
+    # experiments/37-rq2-san-supp/README.md. B0 (rq2-san-log)
+    # không có nhãn, phải chạy trên i-01773fe09af1a559c: chỉ để máy đó online khi đẩy B0.
+    runs-on: ${{ (github.ref_name == 'jobs/rq1-main-exe-2of2' || github.ref_name == 'jobs/rq1-main-lib-2of2' || github.ref_name == 'jobs/rq1-main-lib-2of2-light' || github.ref_name == 'jobs/rq1-main-exe-light' || github.ref_name == 'jobs/rq2-san-supp-gate' || github.ref_name == 'jobs/rq2-san-supp-smoke' || github.ref_name == 'jobs/rq2-san-supp') && fromJSON('["self-hosted","thesis","c7i.2xlarge"]') || fromJSON('["self-hosted","thesis"]') }}
+    # Trần 5 ngày, mức tối đa cho self-hosted: exe-1of2 ước p90 65 giờ; chạm trần thì bước nộp kết quả không chạy
+    timeout-minutes: 7200
+    steps:
+      # Huỷ lệnh tắt máy đã hẹn (auto-shutdown hẹn 10 phút sau job trước): job mới tới trong 10 phút đó trước đây bị tắt máy giữa chừng
+      - name: Cancel scheduled shutdown
+        shell: bash
+        run: sudo -n shutdown -c 2>/dev/null && echo "đã huỷ lệnh tắt máy đang hẹn" || echo "không có lệnh tắt máy đang hẹn"
+      - uses: actions/checkout@v4
+      # Tự tắt máy khi rảnh 30 phút, độc lập với job
+      - name: Install idle guard
+        shell: bash
+        run: |
+          sudo -n bash ci/idle-guard-install.sh || echo "idle-guard: không cài được, chạy tiếp"
+      - name: Run job script
+        shell: bash
+        env:
+          # Cho ci/heartbeat.sh đẩy checkpoint giữa chừng; script job xoá biến này trước khi chạy harness.
+          PUSH_TOKEN: ${{ secrets.RESULTS_PUSH_TOKEN }}
+        run: |
+          set -o pipefail
+          JOB="${GITHUB_REF_NAME#jobs/}"
+          mkdir -p ci-out
+          echo "$JOB" > ci-out/job-name.txt
+          echo "$GITHUB_SHA" > ci-out/source-commit.txt
+          # F8: loại máy đọc từ metadata EC2 mỗi job (trước đây chép file dựng sẵn từ máy gốc, ghi sai m7i-flex.large)
+          python3 -c "import json; from harness.record import machine_info; print(json.dumps(machine_info()))" > ci-out/runner-env.txt 2>/dev/null \
+            || cp "$HOME/runner-env.txt" ci-out/runner-env.txt 2>/dev/null || true
+          source "$HOME/.cargo/env"
+          bash "ci/jobs/${JOB}.sh" 2>&1 | tee ci-out/job-output.txt
+          echo "${PIPESTATUS[0]}" > ci-out/exit-code.txt
+      - name: Publish results
+        if: always()
+        shell: bash
+        env:
+          # GITHUB_TOKEN của job hết hạn sau tối đa 24 giờ, job dài hơn không đẩy được kết quả ("could not read Username", exit 128;
+          # mất kết quả exe-1of2 27/10, lib-1of2 và lib-2of2 29/10). Dùng fine-grained PAT trong secret RESULTS_PUSH_TOKEN (Le tạo 30/10,
+          # chỉ repo này, Contents read/write); thiếu secret thì dùng token của checkout như cũ.
+          PUSH_TOKEN: ${{ secrets.RESULTS_PUSH_TOKEN }}
+        run: |
+          JOB="${GITHUB_REF_NAME#jobs/}"
+          git config user.name "thesis-runner"
+          git config user.email "thesis-runner@users.noreply.github.com"
+          bash ci/split-large.sh ci-out || echo "split-large lỗi"
+          git add -f ci-out
+          git commit -q -m "results/${JOB}: $(cat ci-out/exit-code.txt 2>/dev/null || echo unknown)" || true
+          GA=()
+          if [ -n "${PUSH_TOKEN:-}" ]; then
+            # Giá trị rỗng đầu tiên xoá header Authorization do checkout cài (token đã hết hạn), rồi đặt header bằng PAT
+            AUTH=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
+            GA=(-c http.https://github.com/.extraheader= -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}")
+          fi
+          URL="https://github.com/${GITHUB_REPOSITORY}.git"
+          # Chặn đè kết quả tốt:
+          # nhánh results/<job> đang có nhiều bản ghi rq1-*/rq2-*.jsonl hơn ci-out local thì đẩy sang results-failed/<job>-<run> thay vì đè.
+          DEST="results/${JOB}"
+          cnt() { find "$1" -name 'rq[12]-*.jsonl' -path "*ci-out/${JOB}/*" -exec cat {} + 2>/dev/null | grep -c . || true; }
+          NL=$(cnt ci-out)
+          if git "${GA[@]}" fetch -q --depth=1 "$URL" "+refs/heads/results/${JOB}:refs/remotes/prev-results" 2>/dev/null; then
+            NR=$(git ls-tree -r --name-only refs/remotes/prev-results -- "ci-out/${JOB}" | grep -E '/rq[12]-[^/]*\.jsonl$' \
+                 | while read -r f; do git show "refs/remotes/prev-results:$f"; done | grep -c . || true)
+            echo "bản ghi local ${NL}, trên results/${JOB} ${NR}"
+            if [ "${NR:-0}" -gt "${NL:-0}" ]; then DEST="results-failed/${JOB}-${GITHUB_RUN_ID}"; echo "ít bản ghi hơn nhánh hiện có: đẩy sang ${DEST}, giữ nguyên results/${JOB}"; fi
+          fi
+          git "${GA[@]}" push -f "$URL" "HEAD:refs/heads/${DEST}"
+      # Chạy cả khi script job bị dừng giữa chừng (vd lưới ổ đĩa chặn): kết quả đã nộp ở bước trên, giờ mới xét tắt máy
+      - name: Auto shutdown when queue empty
+        if: always()
+        shell: bash
+        run: bash ci/auto-shutdown.sh

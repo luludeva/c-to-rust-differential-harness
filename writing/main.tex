@@ -1,0 +1,52 @@
+\documentclass[a4paper, 12pt, oneside]{report}
+
+\input{preamble/packages}
+\input{preamble/format-uet}
+\input{preamble/macros}
+\providecommand{\TODOnum}[1]{\textcolor{red}{#1}}
+\input{frontmatter/00-metadata}
+
+\begin{document}
+
+\pagenumbering{gobble}
+\input{frontmatter/01-cover}
+\input{frontmatter/03-title-en}
+\providecommand{\withVNAbstract}{0}
+\ifnum\withVNAbstract=1 \input{frontmatter/04-abstract-vi}\fi
+\input{frontmatter/05-abstract-en}
+\input{frontmatter/06-declaration}
+\input{frontmatter/02-acknowledgement}
+
+\tableofcontents
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\input{frontmatter/07-acronyms}
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{v3/01-introduction}
+\input{v3/02-related-work}
+\input{v3/03-methodology}
+\input{v3/04-results}
+\input{v3/05-discussion}
+\input{v3/06-conclusion}
+
+\bibliographystyle{plain}
+\renewcommand{\bibname}{References}
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\bibliography{references}
+
+\appendix
+\input{v3/A-settings}
+\input{v3/B-classification}
+
+\end{document}

@@ -1,0 +1,35 @@
+{
+ "files_A": [
+  "B02_organic__qmath__s0.inputs.jsonl.gz",
+  "B02_synthetic__static_vars_fpts__s0.inputs.jsonl.gz"
+ ],
+ "files_B": [
+  "B02_organic__qmath__s0.inputs.jsonl.gz",
+  "B02_synthetic__static_vars_fpts__s0.inputs.jsonl.gz"
+ ],
+ "equal": {
+  "B02_organic__qmath__s0.inputs.jsonl.gz": true,
+  "B02_synthetic__static_vars_fpts__s0.inputs.jsonl.gz": true
+ },
+ "A": {
+  "B02_organic__qmath__s0.inputs.jsonl.gz": {
+   "sha256": "d34cdbc321d8c2fbd17916a09afd1a9200a934435371f058a01e88326486a1b5",
+   "lines": 275
+  },
+  "B02_synthetic__static_vars_fpts__s0.inputs.jsonl.gz": {
+   "sha256": "1ceb777a7038150c3e20f9dcb275527446203c5c5ab0e5f4087d7ee944d2e900",
+   "lines": 357
+  }
+ },
+ "B": {
+  "B02_organic__qmath__s0.inputs.jsonl.gz": {
+   "sha256": "d34cdbc321d8c2fbd17916a09afd1a9200a934435371f058a01e88326486a1b5",
+   "lines": 275
+  },
+  "B02_synthetic__static_vars_fpts__s0.inputs.jsonl.gz": {
+   "sha256": "1ceb777a7038150c3e20f9dcb275527446203c5c5ab0e5f4087d7ee944d2e900",
+   "lines": 357
+  }
+ },
+ "pass_": true
+}

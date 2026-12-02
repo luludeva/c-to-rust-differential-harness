@@ -1,0 +1,17 @@
+{
+ "repo_commit": "fixture",
+ "params": {
+  "cmd": "mutants-gen",
+  "set": "a3-seed2",
+  "kind": "lib",
+  "pairs": [
+   "a3-seed2/lib/B02_organic/aabb_lib/kiro",
+   "a3-seed2/lib/B02_organic/aabb_lib/claude",
+   "a3-seed2/lib/B02_organic/aabb_lib/c2rust",
+   "a3-seed2/lib/B01_organic/gaussian_kernel_lib/c2rust",
+   "a3-seed2/lib/B01_organic/gaussian_kernel_lib/claude",
+   "a3-seed2/lib/Xfake/excluded_case/kimi",
+   "a3-seed2/lib/Xfake/err_case/kimi"
+  ]
+ }
+}

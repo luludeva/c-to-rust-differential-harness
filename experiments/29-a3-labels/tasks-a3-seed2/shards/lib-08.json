@@ -1,0 +1,33 @@
+{
+ "shard": "lib-08",
+ "kind": "lib",
+ "n": 12,
+ "keys": [
+  "a3-seed2/lib/B01_organic/gaussian_kernel_lib/kimi/m0",
+  "a3-seed2/lib/B01_synthetic/029_strcspn_lib/kimi/m2",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m1",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m2",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m3",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m4",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m5",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m6",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m7",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m8",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m10",
+  "a3-seed2/lib/B02_organic/aabb_lib/kimi/m11"
+ ],
+ "tasks": [
+  "lib/a3-seed2__lib__B01_organic__gaussian_kernel_lib__kimi__m0.json",
+  "lib/a3-seed2__lib__B01_synthetic__029_strcspn_lib__kimi__m2.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m1.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m2.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m3.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m4.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m5.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m6.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m7.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m8.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m10.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__kimi__m11.json"
+ ]
+}

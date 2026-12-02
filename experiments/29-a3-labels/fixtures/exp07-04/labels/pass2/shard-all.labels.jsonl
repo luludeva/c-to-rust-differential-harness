@@ -1,0 +1,37 @@
+{"confidence": "cao", "evidence": {"code_refs": ["src/main.rs:102"], "inputs_tried": 0}, "key": "a3-seed2/exe/B02_synthetic/tu_linkage/claude/m4", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "trung bình", "evidence": {"code_refs": ["src/main.rs:68"], "inputs_tried": 0}, "key": "a3-seed2/exe/B02_synthetic/tu_linkage/claude/m11", "label": "EQ", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/main.rs:461"], "inputs_tried": 0}, "key": "a3-seed2/exe/B02_synthetic/tu_linkage/kiro/m0", "label": "EQ-ENV", "rationale": "fixture: nhãn công bố DEAD"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/main.rs:168"], "inputs_tried": 0}, "key": "a3-seed2/exe/B02_synthetic/tu_linkage/kiro/m3", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/main.rs:31"], "inputs_tried": 0}, "key": "a3-seed2/exe/B02_synthetic/tu_linkage/kiro/m5", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/main.rs:406"], "inputs_tried": 0}, "key": "a3-seed2/exe/B02_synthetic/tu_linkage/kiro/m10", "label": "DEAD", "rationale": "fixture: nhãn công bố DEAD"}
+{"confidence": "thấp", "evidence": {"code_refs": ["src/lib.rs:325"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m0", "label": "Không xác định", "rationale": "fixture: nhãn công bố Không xác định"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:420"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m2", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:99"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m3", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:497"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m4", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "thấp", "evidence": {"code_refs": ["src/lib.rs:326"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m5", "label": "Không xác định", "rationale": "fixture: nhãn công bố Không xác định"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:358"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m6", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:170"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m8", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:306"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m10", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:349"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m11", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:132"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/kiro/m12", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:778"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/claude/m2", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:644"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/claude/m4", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:510"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/claude/m6", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:344"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/claude/m7", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:587"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/claude/m9", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:139"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/claude/m10", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:626"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/claude/m11", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:830"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/c2rust/m0", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:184"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/c2rust/m1", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:453"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/c2rust/m3", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "thấp", "evidence": {"code_refs": ["src/lib.rs:325"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/c2rust/m6", "label": "Không xác định", "rationale": "fixture: nhãn công bố Không xác định"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:651"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/c2rust/m8", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:565"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/c2rust/m9", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:413"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/c2rust/m10", "label": "NE", "rationale": "fixture: nhãn công bố NE"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:511"], "inputs_tried": 0}, "key": "a3-seed2/lib/B02_organic/aabb_lib/c2rust/m11", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:39"], "inputs_tried": 0}, "key": "a3-seed2/lib/B01_organic/gaussian_kernel_lib/c2rust/m1", "label": "EQ-UB", "rationale": "fixture: nhãn công bố EQ-UB"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:11"], "inputs_tried": 0}, "key": "a3-seed2/lib/B01_organic/gaussian_kernel_lib/c2rust/m4", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:26"], "inputs_tried": 0}, "key": "a3-seed2/lib/B01_organic/gaussian_kernel_lib/c2rust/m6", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:13"], "inputs_tried": 0}, "key": "a3-seed2/lib/B01_organic/gaussian_kernel_lib/c2rust/m7", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:16"], "inputs_tried": 0}, "key": "a3-seed2/lib/B01_organic/gaussian_kernel_lib/c2rust/m10", "label": "EQ", "rationale": "fixture: nhãn công bố EQ"}
+{"confidence": "cao", "evidence": {"code_refs": ["src/lib.rs:33"], "inputs_tried": 0}, "key": "a3-seed2/lib/B01_organic/gaussian_kernel_lib/claude/m10", "label": "EQ-UB", "rationale": "fixture: nhãn công bố EQ-UB"}

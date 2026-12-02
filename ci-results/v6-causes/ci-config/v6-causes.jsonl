@@ -1,0 +1,17 @@
+{"kind": "exe", "bundle": "B01_synthetic", "case": "012_uninit_int_ptr", "code": "C-UNINIT", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "exe", "bundle": "B01_synthetic", "case": "015_return_stack_buffer", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "exe", "bundle": "B01_synthetic", "case": "028_strchr", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B01_organic", "case": "tfm_lib", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B01_organic", "case": "hex2bin_lib", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B01_organic", "case": "update_md5_lib", "code": "C-UNINIT", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B01_synthetic", "case": "012_uninit_int_ptr_lib", "code": "C-UNINIT", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B01_synthetic", "case": "015_return_stack_buffer_lib", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B02_organic", "case": "decode_base64_lib", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B02_organic", "case": "convert_pix_lib", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B02_organic", "case": "search_and_replace_lib", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B02_organic", "case": "utf8_lib", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B02_synthetic", "case": "modeselect_lib", "code": "C-UB", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B02_organic", "case": "sh_geti_lib", "code": "NEAR-TO", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B02_organic", "case": "sh_puts_lib", "code": "NEAR-TO", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B02_organic", "case": "str_dups_lib", "code": "NEAR-TO", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}
+{"kind": "lib", "bundle": "B02_organic", "case": "str_put_lib", "code": "NEAR-TO", "source": "harness-checks bc82907 (results/harness-checks), exp 28"}

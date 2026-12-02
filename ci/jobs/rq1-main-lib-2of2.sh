@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Lượt chính RQ1, lib, shard 2/2 (sinh bởi ci/make-main-jobs.py; 154 case, 1024 bản dịch).
+# Ước tính: x1 0.7 giờ thực (2.1 giờ công), x3 1.4 giờ thực (4.1 giờ công), x10 3.7 giờ thực (11.1 giờ công)
+# Chạy sau Protocol Freeze: đặt FREEZE_TAG dưới đây hoặc ghi nhánh config/freeze (ci-config/freeze.env); L* từ config/lstar.
+set -euo pipefail
+FREEZE_TAG="${FREEZE_TAG:-}"
+ROOT="$PWD"; OUT="$ROOT/ci-out/rq1-main-lib-2of2"; mkdir -p "$OUT"; PROV="$OUT/provenance.txt"; : > "$PROV"
+bash ci/build-clean-old.sh | tee -a "$PROV"
+# Chạy tiếp từ kết quả dở trên results/rq1-main-lib-2of2 (job chết khi AWS tạm khoá tài khoản, cứu bằng
+# .github/workflows/salvage.yml; record.Store bỏ qua (case, seed) đã có). Cùng cơ chế rq1-main-exe-2of2; khác: file .gz trong
+# split-files.txt mà thiếu phần (bản cứu đã bỏ div/ vì gói quá lớn) thì DỪNG, không chạy tiếp thiếu div.
+if git fetch -q --depth=1 origin "+refs/heads/results/rq1-main-lib-2of2:refs/remotes/origin/results/rq1-main-lib-2of2" 2>/dev/null \
+   && prev=$(git rev-parse "refs/remotes/origin/results/rq1-main-lib-2of2") && git cat-file -e "$prev:ci-out/rq1-main-lib-2of2/rq1-lib.jsonl" 2>/dev/null; then
+  git archive "$prev" ci-out/rq1-main-lib-2of2 2>/dev/null | tar -x -C "$ROOT" --exclude="ci-out/rq1-main-lib-2of2/div/*.jsonl" \
+    --exclude="ci-out/rq1-main-lib-2of2/div/*.jsonl.part[0-9][0-9][0-9]"
+  git archive "$prev" ci-out/split-files.txt 2>/dev/null | tar -x -C "$ROOT" 2>/dev/null || true
+  if [ -f "$ROOT/ci-out/split-files.txt" ]; then
+    while read -r f sum; do case "$f" in *.gz)
+      ls "$ROOT/$f".part[0-9][0-9][0-9] >/dev/null 2>&1 || { echo "thiếu phần của $f trên results (bản cứu không có div?), dừng"; exit 2; }
+      cat "$ROOT/$f".part[0-9][0-9][0-9] > "$ROOT/$f" && rm -f "$ROOT/$f".part[0-9][0-9][0-9]
+      [ "$(sha256sum "$ROOT/$f" | cut -d" " -f1)" = "$sum" ] || { echo "sha256 lệch sau khi ghép $f, dừng"; exit 2; };; esac
+    done < "$ROOT/ci-out/split-files.txt"; rm -f "$ROOT/ci-out/split-files.txt"
+  fi
+  [ -f "$OUT/provenance.txt" ] && mv "$OUT/provenance.txt" "$OUT/provenance-prev.txt"; : > "$PROV"
+  echo "chạy tiếp từ results/rq1-main-lib-2of2 $prev: $(wc -l < "$OUT/rq1-lib.jsonl") bản ghi" | tee -a "$PROV"
+  for p0 in "$OUT"/div/*.jsonl.gz.part000; do [ -e "$p0" ] || continue; f=${p0%.part000}
+    cat "$f".part[0-9][0-9][0-9] > "$f" && rm -f "$f".part[0-9][0-9][0-9]
+    gzip -t "$f" || { echo "gzip hỏng sau khi ghép $f, dừng"; exit 2; }
+    echo "ghép $(basename "$f") không có sha256 (bản cứu thiếu split-files.txt), kiểm bằng gzip -t" | tee -a "$PROV"; done
+fi
+source ci/fetch-results.sh; source ci/main-run-env.sh
+mr_history; mr_freeze "$PROV"
+mr_lstar "$ROOT/ci-in/sweep-a7" "$PROV"
+mr_p_rep_lib "$ROOT/ci-in/census-lib3" "$PROV"
+BUDGET=$(mr_budget_args lib "$LSTAR_LIB"); echo "ngân sách lib: $BUDGET" | tee -a "$PROV"
+mr_machine "$OUT" "$HOME/build/rq1-main"
+source ci/disk-guard.sh
+trap 'dg_stop' EXIT
+source ci/mem-cgroup.sh
+# Heartbeat: báo đơn vị đang chạy, đánh dấu đơn vị quá 4 giờ (trần mềm, chỉ đánh dấu), đẩy checkpoint 2 giờ/lần.
+# PUSH_TOKEN chỉ để heartbeat dùng, xoá khỏi môi trường trước khi chạy harness (bản dịch chạy trong môi trường đó).
+bash ci/heartbeat.sh "$OUT" rq1-main-lib-2of2 $$ & unset PUSH_TOKEN
+python3 -m harness.main_run --kind lib --out "$OUT" --freeze-tag "$FREEZE_TAG" $BUDGET --workers 6 --timeout 10 \
+  --cases B01_organic/bin2hex_lib,B01_organic/bitwriter_add_lib,B01_organic/collided_lib,B01_organic/colourblind_lib,B01_organic/crc16_lib,B01_organic/dequantize_granule_lib,B01_organic/div_euclid_lib,B01_organic/encode_quant_lib,B01_organic/flac_validate_lib,B01_organic/flip_horizontal_lib,B01_organic/float2half_lib,B01_organic/half2float_lib,B01_organic/hdr_bitrate_lib,B01_organic/hdr_compare_lib,B01_organic/hex2bin_lib,B01_organic/hsl_to_rgb_lib,B01_organic/hsv_to_rgb_lib,B01_organic/ima_parse_lib,B01_organic/ldexp_q2_lib,B01_organic/max_size_frame_lib,B01_organic/md5_digest_lib,B01_organic/next_double_lib,B01_organic/normalize_lib,B01_organic/pow43_lib,B01_organic/premultiply_lib,B01_organic/read_side_info_lib,B01_organic/rev16_lib,B01_organic/rgb_to_hsv_lib,B01_organic/synth_pair_lib,B01_organic/tfm_lib,B01_organic/tritanopia_lib,B01_organic/update_frame_header_lib,B01_organic/update_md5_lib,B01_organic/wcscat_lib,B01_synthetic/003_string_slicing_lib,B01_synthetic/004_nineality_sieve_lib,B01_synthetic/005_static_loop_lib,B01_synthetic/006_static_alias_lib,B01_synthetic/007_errno_pow_lib,B01_synthetic/008_long_run_lib,B01_synthetic/009_stack_buffer_overflow_lib,B01_synthetic/010_integer_overflow_lib,B01_synthetic/011_uninit_char_ptr_lib,B01_synthetic/012_uninit_int_ptr_lib,B01_synthetic/013_poor_quality_addition_lib,B01_synthetic/015_return_stack_buffer_lib,B01_synthetic/016_divide_by_zero_float_lib,B01_synthetic/017_signed_length_confusion_lib,B01_synthetic/018_stack_buffer_overflow_loop1_lib,B01_synthetic/019_integer_overflow_char_max_multiply_lib,B01_synthetic/020_stack_linked_list_lib,B01_synthetic/021_complex_goto_lib,B01_synthetic/022_stdlib_div_lib,B01_synthetic/024_struct_and_static_lib,B01_synthetic/025_struct_and_errno_and_static_lib,B01_synthetic/026_goto_and_static_lib,B01_synthetic/028_strchr_lib,B01_synthetic/030_mutable_buffer_overlap_extrahard_lib,B01_synthetic/031_disjoint_arrays_lib,B01_synthetic/032_comma_operator_lib,B01_synthetic/033_bitfield_lib,B01_synthetic/034_cast_to_char_ptr_int_lib,B01_synthetic/035_cast_to_char_ptr_float_lib,B01_synthetic/036_cast_to_char_ptr_struct_lib,B01_synthetic/037_cast_to_char_ptr_int_no_strict_aliasing_lib,B01_synthetic/038_cast_to_char_ptr_float_no_strict_aliasing_lib,B01_synthetic/039_cast_to_char_ptr_struct_no_strict_aliasing_lib,B01_synthetic/040_storage_class_auto_lib,B01_synthetic/041_storage_class_register_lib,B01_synthetic/043_iso646_and_digraphs_lib,B02_organic/arr_del_lib,B02_organic/arr_ins_lib,B02_organic/arr_push_lib,B02_organic/basename_lib,B02_organic/cJSON_lib,B02_organic/call_predict_lib,B02_organic/circle_collide_lib,B02_organic/convert_pix_lib,B02_organic/gen_ray_lib,B02_organic/get_predict_func_lib,B02_organic/helxo_lib,B02_organic/hm_geti_lib,B02_organic/intput_lib,B02_organic/load_png_mem_lib,B02_organic/omni_collide_lib,B02_organic/omni_manifold_lib,B02_organic/parse_number_lib,B02_organic/parse_uname_lib,B02_organic/pinflate_lib,B02_organic/poly_ray_lib,B02_organic/rdg_genstdout_lib,B02_organic/reverse_collide_lib,B02_organic/search_and_replace_lib,B02_organic/sh_puts_lib,B02_organic/siphash_lib,B02_organic/spec_ray_lib,B02_organic/str_dups_lib,B02_organic/str_put_lib,B02_organic/strdup_lib,B02_organic/utf8_lib,B02_synthetic/arrayfunc_lib,B02_synthetic/charinbuf_lib,B02_synthetic/checkshift_lib,B02_synthetic/cleanup_lib,B02_synthetic/dataentry_lib,B02_synthetic/doubleneg_lib,B02_synthetic/envy_lib,B02_synthetic/fallcalc_lib,B02_synthetic/findrep_lib,B02_synthetic/goto_lib,B02_synthetic/hatch_lib,B02_synthetic/inreftree_lib,B02_synthetic/jumpnode_lib,B02_synthetic/matrix_mult_lib,B02_synthetic/modeselect_lib,B02_synthetic/overunder_lib,P01_sphincs_plus/058_blake_128f_r_prf_addr_lib,P01_sphincs_plus/059_blake_128f_r_gen_message_random_lib,P01_sphincs_plus/061_blake_128s_s_initialize_hash_function_lib,P01_sphincs_plus/063_blake_128s_s_gen_message_random_lib,P01_sphincs_plus/064_blake_128s_s_hash_message_lib,P01_sphincs_plus/066_blake_128s_r_prf_addr_lib,P01_sphincs_plus/069_blake_192f_s_initialize_hash_function_lib,P01_sphincs_plus/071_blake_192f_s_gen_message_random_lib,P01_sphincs_plus/072_blake_192f_s_hash_message_lib,P01_sphincs_plus/074_blake_192f_r_prf_addr_lib,P01_sphincs_plus/077_blake_192s_s_initialize_hash_function_lib,P01_sphincs_plus/079_blake_192s_s_gen_message_random_lib,P01_sphincs_plus/080_blake_192s_s_hash_message_lib,P01_sphincs_plus/082_blake_192s_r_prf_addr_lib,P01_sphincs_plus/085_blake_256f_s_initialize_hash_function_lib,P01_sphincs_plus/087_blake_256f_s_gen_message_random_lib,P01_sphincs_plus/088_blake_256f_s_hash_message_lib,P01_sphincs_plus/090_blake_256f_r_prf_addr_lib,P01_sphincs_plus/093_blake_256s_s_initialize_hash_function_lib,P01_sphincs_plus/095_blake_256s_s_gen_message_random_lib,P01_sphincs_plus/096_blake_256s_s_hash_message_lib,P01_sphincs_plus/098_blake_256s_r_prf_addr_lib,P01_sphincs_plus/101_sha2_128f_s_initialize_hash_function_lib,P01_sphincs_plus/103_sha2_128f_s_gen_message_random_lib,P01_sphincs_plus/106_sha2_128f_r_prf_addr_lib,P01_sphincs_plus/108_sha2_128f_r_hash_message_lib,P01_sphincs_plus/109_sha2_128s_s_initialize_hash_function_lib,P01_sphincs_plus/111_sha2_128s_s_gen_message_random_lib,P01_sphincs_plus/114_sha2_128s_r_prf_addr_lib,P01_sphincs_plus/116_sha2_128s_r_hash_message_lib,P01_sphincs_plus/118_sha2_192f_s_prf_addr_lib,P01_sphincs_plus/120_sha2_192f_s_hash_message_lib,P01_sphincs_plus/122_sha2_192f_r_prf_addr_lib,P01_sphincs_plus/124_sha2_192f_r_hash_message_lib,P01_sphincs_plus/126_sha2_192s_s_prf_addr_lib,P01_sphincs_plus/128_sha2_192s_s_hash_message_lib,P01_sphincs_plus/130_sha2_192s_r_prf_addr_lib,P01_sphincs_plus/132_sha2_192s_r_hash_message_lib
+bash ci/auto-shutdown.sh

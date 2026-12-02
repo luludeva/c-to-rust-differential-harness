@@ -1,0 +1,82 @@
+# Cứu ci-out của job chết vì HẾT ĐĨA. Như salvage.yml
+# nhưng không cần thêm chỗ cho bản sao: (1) in dung lượng; (2) giải phóng chỗ theo danh sách đã duyệt; (3) dựng gói đẩy bằng hard link
+# (cp -al) thay vì chép, không giữ bản chép nguyên ở ~/salvage; (4) đẩy results/<job> như salvage.yml (định dạng như bước Publish).
+# KHÔNG chạy actions/checkout (git clean sẽ xoá ci-out). Kích hoạt: push nhánh salvage-lowdisk/<job>/<nhãn máy>.
+# Xoá ở bước (2), mỗi mục có lý do:
+#   - ci-out/<job>/div/*.jsonl chưa nén và phần .partNNN: thuộc (case, seed) đang chạy dở, main_run đặt lại khi chạy tiếp, salvage.yml
+#     cũng bỏ khi đẩy;
+#   - ~/actions-runner/_diag/*.log cũ hơn 1 ngày: log nội bộ của runner;
+#   - ~/salvage/*: bản chép nguyên của các lần cứu trước; nội dung (trừ div/*.jsonl chưa nén) đã có trên nhánh results tương ứng.
+# Không xoá ~/build (cache build, cần khi chạy tiếp) và mọi thứ khác trong ci-out.
+name: salvage-lowdisk
+on:
+  push:
+    branches: ['salvage-lowdisk/**']
+permissions:
+  contents: write
+concurrency:
+  group: salvage-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      job: ${{ steps.p.outputs.job }}
+      labels: ${{ steps.p.outputs.labels }}
+    steps:
+      - id: p
+        shell: bash
+        run: |
+          r="${GITHUB_REF_NAME#salvage-lowdisk/}"; job="${r%%/*}"; lab="${r#*/}"; [ "$lab" = "$r" ] && lab=m7i-flex-large
+          echo "job=$job" >> "$GITHUB_OUTPUT"
+          echo "labels=[\"self-hosted\",\"thesis\",\"$lab\"]" >> "$GITHUB_OUTPUT"
+          echo "cứu (đĩa đầy) $job trên máy nhãn $lab"
+  run:
+    needs: pick
+    runs-on: ${{ fromJSON(needs.pick.outputs.labels) }}
+    timeout-minutes: 180
+    steps:
+      - name: Cancel scheduled shutdown
+        shell: bash
+        run: sudo -n shutdown -c 2>/dev/null && echo "đã huỷ lệnh tắt máy đang hẹn" || echo "không có lệnh tắt máy đang hẹn"
+      - name: Free space and salvage
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          J: ${{ needs.pick.outputs.job }}
+        run: |
+          set -uo pipefail
+          W="$GITHUB_WORKSPACE"; SRC="$W/ci-out/$J"; TS=$(date -u +%m%dT%H%MZ)
+          echo "== trước khi dọn"; df -h /; du -sh "$SRC" "$HOME/salvage" "$HOME/build" "$HOME/actions-runner/_diag" 2>/dev/null
+          [ -d "$SRC" ] || { echo "KHÔNG THẤY $SRC"; ls -la "$W/ci-out" 2>&1 | head -50; exit 1; }
+          du -sh "$SRC"/* 2>/dev/null | sort -h | tail -15
+          n0=$(find "$SRC/div" -maxdepth 1 \( -name '*.jsonl' -o -name '*.part[0-9][0-9][0-9]' \) 2>/dev/null | wc -l)
+          find "$SRC/div" -maxdepth 1 \( -name '*.jsonl' -o -name '*.part[0-9][0-9][0-9]' \) -delete 2>/dev/null
+          find "$HOME/actions-runner/_diag" -maxdepth 1 -name '*.log' -mtime +1 -delete 2>/dev/null
+          rm -rf "$HOME/salvage"
+          echo "== sau khi dọn (đã xoá $n0 file div chưa nén)"; df -h /
+          set -e
+          N=$(cat "$SRC"/rq1-*.jsonl 2>/dev/null | grep -c . || true); echo "bản ghi rq1-*.jsonl: $N"
+          T=$(mktemp -d "$W/../salvage-pub.XXXX"); mkdir -p "$T/ci-out"
+          cp -al "$SRC" "$T/ci-out/$J"
+          for f in job-name.txt job-output.txt runner-env.txt source-commit.txt exit-code.txt; do [ -f "$W/ci-out/$f" ] && cp -a "$W/ci-out/$f" "$T/ci-out/" || true; done
+          {
+            echo "KẾT QUẢ DỞ, cứu bằng .github/workflows/salvage-lowdisk.yml lúc $TS (commit workflow $GITHUB_SHA)."
+            echo "Job gốc dừng vì hết đĩa (No space left on device), bước Publish không chạy."
+            echo "Nguồn: $SRC trên $(hostname). Không giữ bản chép nguyên. Đã xoá div/*.jsonl chưa nén (đơn vị đang chạy dở): $n0 file."
+            echo "Số bản ghi rq1-*.jsonl: $N. Không dùng cho số liệu tới khi gộp."
+          } > "$T/ci-out/SALVAGE.txt"
+          cd "$T"; bash "$W/ci/split-large.sh" ci-out
+          echo "kích thước đẩy: $(du -sh ci-out | cut -f1)"; df -h /
+          git init -q; git checkout -q -b salvage
+          git config user.name "thesis-runner"; git config user.email "thesis-runner@users.noreply.github.com"
+          git add -f ci-out; git commit -q -m "results/$J: CỨU kết quả dở (hết đĩa) $TS, $N bản ghi (xem ci-out/SALVAGE.txt)"
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if ! git push -q -f "$URL" "HEAD:refs/heads/results/$J"; then
+            echo "đẩy cả gói lỗi; đẩy lại không có div/"
+            git rm -r -q --cached "ci-out/$J/div" && echo "Lần đẩy này bỏ div/ (gói quá lớn hoặc hết đĩa); div còn ở $SRC trên máy." >> ci-out/SALVAGE.txt
+            git add -f ci-out/SALVAGE.txt; git commit -q --amend -m "results/$J: CỨU kết quả dở (hết đĩa) $TS, $N bản ghi, không có div/"
+            git gc -q --prune=now 2>/dev/null || true
+            git push -q -f "$URL" "HEAD:refs/heads/results/$J"
+          fi
+          echo "đã đẩy results/$J"; cd "$W"; rm -rf "$T"; df -h /

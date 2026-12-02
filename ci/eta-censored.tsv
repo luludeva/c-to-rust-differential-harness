@@ -1,0 +1,4 @@
+# Cận dưới thời lượng (giờ) của đơn vị đã chạy dở ở lượt trước mà không có heartbeat ghi lại; ci/eta.py dùng làm điều kiện khi dự báo.
+# Mỗi dòng: key<TAB>cận dưới (giờ)<TAB>nguồn.
+B01_synthetic/004_nineality_sieve/s0	11.1	rq1-main-exe-2of2 lượt 28/10 dừng ở 11h03 khi chưa xong; giờ bắt đầu dựng lại bằng lịch FIFO 6 worker từ bản ghi (eta_sim.py 30/10)
+B01_synthetic/018_stack_buffer_overflow_loop1/s0	10.8	như trên

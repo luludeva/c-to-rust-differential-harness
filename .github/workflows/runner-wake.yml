@@ -1,0 +1,61 @@
+# Tự bật máy đo khi có job chờ.
+# Chạy trên runner của GitHub (không phải máy đo). Nhận quyền AWS qua OIDC, không lưu khoá: role chỉ được ec2:DescribeInstances và
+# ec2:StartInstances trên đúng máy đo. Cấu hình ở repo Settings, Secrets and variables, Actions, Variables:
+#   AWS_ROLE_ARN (role cho OIDC), EC2_INSTANCE_ID (máy thesis-runner), AWS_REGION (us-east-1).
+# Kích hoạt: mỗi lần đẩy jobs/** (cùng lúc với job); và 3 giờ một lần làm lưới an toàn (chỉ bật khi có job queued).
+name: runner-wake
+on:
+  push:
+    branches: ['jobs/**']
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+  actions: read
+concurrency:
+  group: runner-wake
+  cancel-in-progress: false
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Có job chờ không
+        id: q
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow runner-jobs -L 50 --json status \
+                --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting" or .status=="requested")] | length')
+          echo "job chờ: $n"; echo "n=$n" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "push" ] && [ "$n" = 0 ]; then echo "n=1" >> "$GITHUB_OUTPUT"; fi   # run vừa đẩy có thể chưa hiện
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: steps.q.outputs.n != '0' && vars.AWS_ROLE_ARN != ''
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Chưa cấu hình AWS
+        if: vars.AWS_ROLE_ARN == ''
+        run: echo "chưa đặt biến AWS_ROLE_ARN, EC2_INSTANCE_ID, AWS_REGION, bỏ qua"
+      - name: Bật máy nếu đang tắt
+        if: steps.q.outputs.n != '0' && vars.AWS_ROLE_ARN != ''
+        env:
+          ID: ${{ vars.EC2_INSTANCE_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          st() { aws ec2 describe-instances --instance-ids "$ID" --query 'Reservations[0].Instances[0].State.Name' --output text; }
+          s=$(st); echo "máy: $s"
+          # Đang tắt dở (lệnh tắt hẹn trước đó vừa chạy): chờ tắt hẳn rồi bật
+          for i in $(seq 1 60); do [ "$s" = stopping ] || [ "$s" = pending ] || break; sleep 10; s=$(st); echo "máy: $s"; done
+          # Máy đang chạy: theo dõi tới khi runner nhận job (hết job chờ) hoặc máy chuyển sang tắt (lệnh tắt hẹn trước bắn trước khi
+          # runner kịp nhận job), tối đa 6 phút
+          q() { gh run list -R "$GITHUB_REPOSITORY" --workflow runner-jobs -L 50 --json status \
+                  --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting" or .status=="requested")] | length'; }
+          if [ "$s" = running ]; then
+            for i in $(seq 1 36); do [ "$(q)" = 0 ] && { echo "runner đã nhận job"; break; }; s=$(st); [ "$s" = running ] || break; sleep 10; done
+            for i in $(seq 1 60); do [ "$s" = stopping ] || break; sleep 10; s=$(st); echo "máy: $s"; done
+          fi
+          if [ "$s" = stopped ]; then aws ec2 start-instances --instance-ids "$ID" >/dev/null; echo "đã gửi lệnh bật máy"; aws ec2 wait instance-running --instance-ids "$ID"; echo "máy đã chạy"
+          else echo "không cần bật ($s)"; fi

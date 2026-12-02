@@ -1,0 +1,185 @@
+{
+ "key": "a3-seed2/lib/B02_synthetic/memchra2_lib/kimi/m4",
+ "kind": "lib",
+ "set": "a3-seed2",
+ "system": "kimi",
+ "bundle": "B02_synthetic",
+ "case": "memchra2_lib",
+ "hcase": "memchra2_lib",
+ "id": 4,
+ "identity": {
+  "file": "src/lib.rs",
+  "line": 16,
+  "col": 31,
+  "end": 32,
+  "op": "lit+1",
+  "rep": "1",
+  "before": ".take_while(|&&b| b != 0)",
+  "after": ".take_while(|&&b| b != 1)"
+ },
+ "vector": {
+  "status": "not_killed",
+  "note": "mọi vector gốc mà bản gốc pass thì mutant cũng pass",
+  "base_vector_fails": [],
+  "new_vector_fails": [],
+  "killed_by_vectors": false
+ },
+ "coverage": {
+  "method": "lcov",
+  "n_covered_lines": 70,
+  "note": "theo quy tắc chọn vị trí A3.3, dòng đột biến được ít nhất một vector gốc chạy trên bản dịch gốc (coverage lcov theo dòng; một dòng có nhiều biểu thức thì biểu thức bị đột biến chưa chắc đã chạy)"
+ },
+ "build": {
+  "sha256": "7cbb0f1ac75136d5a08e5561810f5a59dc573ec8492ad291aa5b72615bb50e2a",
+  "rustc_bootstrap": false,
+  "source_dir": "translated",
+  "orig_sha256": "e71e42a29b074a619d51f25e40cad3a4d8c81c39730d96f996a0f320d840a8d8"
+ },
+ "source": {
+  "origin": "corpus",
+  "rust_root": "/root/corpus/harvest/Test-Corpus/kimi/B02_synthetic/memchra2_lib/translated",
+  "file_abs": "/root/corpus/harvest/Test-Corpus/kimi/B02_synthetic/memchra2_lib/translated/src/lib.rs",
+  "line_check": "ok",
+  "enclosing_fn": {
+   "name": "process_buffer",
+   "line": 10
+  },
+  "snippet": [
+   "    1 | use std::ffi::{c_char, c_int, c_float};",
+   "    2 | use std::os::raw::{c_int as raw_c_int, c_float as raw_c_float};",
+   "    3 | use std::slice;",
+   "    4 | use std::mem;",
+   "    5 | ",
+   "    6 | fn memchra(str: &[u8], c: u8) -> i32 {",
+   "    7 |     str.iter().filter(|&&b| b == c).count() as i32",
+   "    8 | }",
+   "    9 | ",
+   "   10 | fn process_buffer(buffer: &[u8]) -> i32 {",
+   "   11 |     if buffer.is_empty() || buffer[0] == 0 {",
+   "   12 |         return -1;",
+   "   13 |     }",
+   "   14 |     buffer",
+   "   15 |         .iter()",
+   ">> 16 |         .take_while(|&&b| b != 0)",
+   "   17 |         .map(|&b| b as i32)",
+   "   18 |         .sum()",
+   "   19 | }",
+   "   20 | ",
+   "   21 | fn int_to_float_bits(value: i32) -> f32 {",
+   "   22 |     f32::from_bits(value as u32)",
+   "   23 | }",
+   "   24 | ",
+   "   25 | fn process_strings(strings: &[&str], target: &str) -> i32 {",
+   "   26 |     strings",
+   "   27 |         .iter()",
+   "   28 |         .filter(|s| !s.is_empty() && s.starts_with(target))",
+   "   29 |         .count() as i32",
+   "   30 | }",
+   "   31 | "
+  ],
+  "mutated_line": "        .take_while(|&&b| b != 1)",
+  "rust_files": [
+   "src/lib.rs"
+  ]
+ },
+ "c": {
+  "test_case_dir": "/root/corpus/tractor/Public-Tests/B02_synthetic/memchra2_lib/test_case",
+  "files": [
+   "include/lib.h",
+   "src/lib.c"
+  ],
+  "function": {
+   "name": "process_buffer",
+   "file": "/root/corpus/tractor/Public-Tests/B02_synthetic/memchra2_lib/test_case/src/lib.c",
+   "start": 19,
+   "end": 29,
+   "lines": [
+    "   19 | static int process_buffer(char *buffer, size_t len) {",
+    "   20 |     if (buffer == NULL || *buffer == '\\0') {",
+    "   21 |         return -1;",
+    "   22 |     }",
+    "   23 | ",
+    "   24 |     int result = 0;",
+    "   25 |     for (char *i = buffer; i < buffer + len && *i != '\\0'; i++) {",
+    "   26 |         result += (int)(*i);",
+    "   27 |     }",
+    "   28 |     return result;",
+    "   29 | }"
+   ],
+   "truncated": false,
+   "n_candidates": 1
+  },
+  "match": "exact",
+  "note": null
+ },
+ "runner": {
+  "tractor_case_dir": "/root/corpus/tractor/Public-Tests/B02_synthetic/memchra2_lib",
+  "n_vectors": 4,
+  "vectors": [
+   "1.json",
+   "2.json",
+   "3.json",
+   "4.json"
+  ],
+  "runner_main": "/root/corpus/tractor/Public-Tests/B02_synthetic/memchra2_lib/runner/src/main.rs",
+  "runner_main_text": [
+   "// © 2026 Massachusetts Institute of Technology",
+   "// MIT License",
+   "",
+   "#![cfg_attr(fuzzing, no_main)]",
+   "",
+   "use cando2::*;",
+   "",
+   "harness! {",
+   "    state: {",
+   "        a: i32,",
+   "        b: i32,",
+   "        c: i32,",
+   "        d: i32,",
+   "        returns: i32",
+   "    },",
+   "",
+   "    signature: unsafe extern \"C\" fn(i32, i32, i32, i32) -> i32,",
+   "",
+   "    fn run(&mut self) {",
+   "        self.returns = unsafe {",
+   "            (*SYMBOL)(",
+   "                self.a,",
+   "                self.b,",
+   "                self.c,",
+   "                self.d",
+   "            )",
+   "        }",
+   "    }",
+   "}",
+   ""
+  ],
+  "library": "memchra2_lib",
+  "symbol": null,
+  "example_lib_state_in": {
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "returns": 0
+  },
+  "domain": "state lib_state_in theo khối state của runner (kiểu từng trường); runner từ chối đọc vector (số ngoài miền kiểu, lỗi serde_json) là invalid_input: input bị bỏ, không phải divergence; runner gọi hàm qua FFI, so state sau lời gọi",
+  "timeout_s": 10,
+  "build_profile": "cargo build --release (debug_assertions tắt; overflow-checks tắt trừ khi Cargo.toml bật)"
+ },
+ "cargo_toml": [
+  "[package]",
+  "name = \"lib\"",
+  "version = \"0.1.0\"",
+  "edition = \"2024\"",
+  "",
+  "[lib]",
+  "name = \"memchra2_lib\"",
+  "crate-type = [\"cdylib\"]",
+  "",
+  "[dependencies]",
+  "",
+  "[workspace]",
+  ""
+ ]
+}

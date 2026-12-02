@@ -1,0 +1,17 @@
+{
+ "shard": "lib-11",
+ "kind": "lib",
+ "n": 4,
+ "keys": [
+  "a3-seed2/lib/B02_organic/encode_base64_lib/laertes/m7",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/laertes/m1",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/laertes/m8",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/laertes/m10"
+ ],
+ "tasks": [
+  "lib/a3-seed2__lib__B02_organic__encode_base64_lib__laertes__m7.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__laertes__m1.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__laertes__m8.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__laertes__m10.json"
+ ]
+}

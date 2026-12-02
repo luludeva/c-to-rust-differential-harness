@@ -1,0 +1,29 @@
+{
+ "shard": "lib-01",
+ "kind": "lib",
+ "n": 10,
+ "keys": [
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m0",
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m1",
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m2",
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m3",
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m4",
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m5",
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m7",
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m8",
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m10",
+  "a3-seed2/lib/B02_organic/aabb_lib/c2saferrust/m11"
+ ],
+ "tasks": [
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m0.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m1.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m2.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m3.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m4.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m5.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m7.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m8.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m10.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__c2saferrust__m11.json"
+ ]
+}

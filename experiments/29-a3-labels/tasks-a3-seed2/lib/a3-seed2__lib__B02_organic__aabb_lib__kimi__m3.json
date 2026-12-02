@@ -1,0 +1,180 @@
+{
+ "key": "a3-seed2/lib/B02_organic/aabb_lib/kimi/m3",
+ "kind": "lib",
+ "set": "a3-seed2",
+ "system": "kimi",
+ "bundle": "B02_organic",
+ "case": "aabb_lib",
+ "hcase": "aabb_lib",
+ "id": 3,
+ "identity": {
+  "file": "src/lib.rs",
+  "line": 130,
+  "col": 14,
+  "end": 17,
+  "op": " \\+ ",
+  "rep": " - ",
+  "before": "y: a.y + b.y,",
+  "after": "y: a.y - b.y,"
+ },
+ "vector": {
+  "status": "not_killed",
+  "note": "mọi vector gốc mà bản gốc pass thì mutant cũng pass",
+  "base_vector_fails": [],
+  "new_vector_fails": [],
+  "killed_by_vectors": false
+ },
+ "coverage": {
+  "method": "lcov",
+  "n_covered_lines": 407,
+  "note": "theo quy tắc chọn vị trí A3.3, dòng đột biến được ít nhất một vector gốc chạy trên bản dịch gốc (coverage lcov theo dòng; một dòng có nhiều biểu thức thì biểu thức bị đột biến chưa chắc đã chạy)"
+ },
+ "build": {
+  "sha256": "8d480b6d31454f0ec35feaa929ea480fbcd79feb8f94f009540ac7a9e3bdddbd",
+  "rustc_bootstrap": false,
+  "source_dir": "translated",
+  "orig_sha256": "ac443ca7f973f3b9945c0b439442dbda2526ab21ebf52d2bc521c8a03aa8f7a0"
+ },
+ "source": {
+  "origin": "corpus",
+  "rust_root": "/root/corpus/harvest/Test-Corpus/kimi/B02_organic/aabb_lib/translated",
+  "file_abs": "/root/corpus/harvest/Test-Corpus/kimi/B02_organic/aabb_lib/translated/src/lib.rs",
+  "line_check": "ok",
+  "enclosing_fn": {
+   "name": "c2_add",
+   "line": 127
+  },
+  "snippet": [
+   "   115 | ",
+   "   116 | fn c2_clampv(a: C2v, lo: C2v, hi: C2v) -> C2v {",
+   "   117 |     c2_maxv(lo, c2_minv(a, hi))",
+   "   118 | }",
+   "   119 | ",
+   "   120 | fn c2_sub(a: C2v, b: C2v) -> C2v {",
+   "   121 |     C2v {",
+   "   122 |         x: a.x - b.x,",
+   "   123 |         y: a.y - b.y,",
+   "   124 |     }",
+   "   125 | }",
+   "   126 | ",
+   "   127 | fn c2_add(a: C2v, b: C2v) -> C2v {",
+   "   128 |     C2v {",
+   "   129 |         x: a.x + b.x,",
+   ">> 130 |         y: a.y + b.y,",
+   "   131 |     }",
+   "   132 | }",
+   "   133 | ",
+   "   134 | fn c2_dot(a: C2v, b: C2v) -> c_float {",
+   "   135 |     a.x * b.x + a.y * b.y",
+   "   136 | }",
+   "   137 | ",
+   "   138 | fn c2_rot_identity() -> C2r {",
+   "   139 |     C2r { c: 1.0, s: 0.0 }",
+   "   140 | }",
+   "   141 | ",
+   "   142 | fn c2_x_identity() -> C2x {",
+   "   143 |     C2x {",
+   "   144 |         p: c2_v(0.0, 0.0),",
+   "   145 |         r: c2_rot_identity(),"
+  ],
+  "mutated_line": "        y: a.y - b.y,",
+  "rust_files": [
+   "src/lib.rs"
+  ]
+ },
+ "c": {
+  "test_case_dir": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib/test_case",
+  "files": [
+   "include/lib.h",
+   "src/lib.c"
+  ],
+  "function": {
+   "name": "c2Add",
+   "file": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib/test_case/src/lib.c",
+   "start": 175,
+   "end": 179,
+   "lines": [
+    "   175 | c2v c2Add(c2v a, c2v b) {",
+    "   176 | \ta.x += b.x;",
+    "   177 | \ta.y += b.y;",
+    "   178 | \treturn a;",
+    "   179 | }"
+   ],
+   "truncated": false,
+   "n_candidates": 1
+  },
+  "match": "normalized",
+  "note": null
+ },
+ "runner": {
+  "tractor_case_dir": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib",
+  "n_vectors": 5,
+  "vectors": [
+   "1.json",
+   "2.json",
+   "3.json",
+   "4.json",
+   "5.json"
+  ],
+  "runner_main": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib/runner/src/main.rs",
+  "runner_main_text": [
+   "// © 2026 Massachusetts Institute of Technology",
+   "// MIT License",
+   "",
+   "#![cfg_attr(fuzzing, no_main)]",
+   "",
+   "use cando2::*;",
+   "",
+   "harness! {",
+   "    state: {",
+   "        min_x: f32,",
+   "        min_y: f32,",
+   "        max_x: f32,",
+   "        max_y: f32,",
+   "        returns: i32,",
+   "    },",
+   "",
+   "    signature: unsafe extern \"C\" fn(f32, f32, f32, f32) -> i32,",
+   "",
+   "    fn run(&mut self) {",
+   "        self.returns = unsafe {",
+   "            (*SYMBOL)(",
+   "                self.min_x,",
+   "                self.min_y,",
+   "                self.max_x,",
+   "                self.max_y,",
+   "            )",
+   "        };",
+   "    }",
+   "}",
+   ""
+  ],
+  "library": "aabb_lib",
+  "symbol": null,
+  "example_lib_state_in": {
+   "min_x": 0.0,
+   "min_y": 0.0,
+   "max_x": 0.0,
+   "max_y": 0.0,
+   "returns": 0
+  },
+  "domain": "state lib_state_in theo khối state của runner (kiểu từng trường); runner từ chối đọc vector (số ngoài miền kiểu, lỗi serde_json) là invalid_input: input bị bỏ, không phải divergence; runner gọi hàm qua FFI, so state sau lời gọi",
+  "timeout_s": 10,
+  "build_profile": "cargo build --release (debug_assertions tắt; overflow-checks tắt trừ khi Cargo.toml bật)"
+ },
+ "cargo_toml": [
+  "[package]",
+  "name = \"lib\"",
+  "version = \"0.1.0\"",
+  "edition = \"2024\"",
+  "",
+  "[lib]",
+  "name = \"aabb_lib\"",
+  "crate-type = [\"cdylib\"]",
+  "",
+  "[dependencies]",
+  "",
+  "[workspace]",
+  ""
+ ]
+}

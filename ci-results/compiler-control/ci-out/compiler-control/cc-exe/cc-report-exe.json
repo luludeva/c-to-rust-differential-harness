@@ -1,0 +1,18 @@
+{
+ "kind": "exe",
+ "status": "đạt",
+ "cases": 3,
+ "excluded": [],
+ "excluded_not_allowed": [],
+ "build_check_failed": [],
+ "totals": {
+  "inputs": 158123,
+  "verdict_match": 158123
+ },
+ "div_raw": 0,
+ "div_on_ub_inputs": 0,
+ "retained": 0,
+ "pending_g_code": [],
+ "coded": [],
+ "codes_file": null
+}

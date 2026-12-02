@@ -1,0 +1,338 @@
+{
+ "created_utc": "2026-10-26T17:07:16Z",
+ "script_commit": "f3292c110fc18f4e43f9707589143df63b806abc",
+ "tasks": "/home/claude/wt-labels/experiments/29-a3-labels/tasks-a3-seed2",
+ "pass_files": [
+  [
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/exe-01.labels.jsonl",
+    "sha256": "1fcb79acaa5942db971068dc1471f45a2a84f1060833f3f079177985c12d6883"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/exe-02.labels.jsonl",
+    "sha256": "03de093c3291521f5b48719cbbb4a39956c3fdd2c9f5695ddcc1311d9e6e1881"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-01.labels.jsonl",
+    "sha256": "c77f6c93ab2284837aa721b4a693c1efce49c5a276c5bce88c5f2cd7ba9a846c"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-02.labels.jsonl",
+    "sha256": "fa3845435bc6ae7c39e13b191b553e825606346fdaeff6f3c03b369f102ee911"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-03.labels.jsonl",
+    "sha256": "e4a119d8d3e025305a65391f5ad80964c3b179089937fffead393ccda0a1c77c"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-04.labels.jsonl",
+    "sha256": "dd8ef352fedfe05bde3241a6d62c85b7fb66471190bcca35bc25c5491fa51682"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-05.labels.jsonl",
+    "sha256": "20f213bd1f0fed99185070429dac42ed27cfdb8e6a7070845f88e0604766786f"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-06.labels.jsonl",
+    "sha256": "b359b1f27d865c099f25c454def1431ee001de87daaba64b0f912e8cb04bcd71"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-07.labels.jsonl",
+    "sha256": "38d8746fb51b30edd4261a7b4415af543d0a574971e2d06f9472cbcfc4431259"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-08.labels.jsonl",
+    "sha256": "032af22f330b8e665510ec29bc8093a32732a615e9a7d2f265ba8093c55ec64d"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-09.labels.jsonl",
+    "sha256": "8c50169834eecb9537f45a34298e5518c96bad0bfa1eb50603a5363228b58db0"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-10.labels.jsonl",
+    "sha256": "a43ec11dd0016b17f51109ccefc0a8212ac677cbc3a5a8b1f55d1d2958abbf4b"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass1/lib-11.labels.jsonl",
+    "sha256": "6632cb37f96c54f236f681b0146c34c01783810e40d1a83d9284037c56d8e98a"
+   }
+  ],
+  [
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/exe-01.labels.jsonl",
+    "sha256": "e2bd07221084a5ab0d1666fae496218b12b211b467a3a5920312d09f72b51c81"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/exe-02.labels.jsonl",
+    "sha256": "dd7a2f2dfafae017e17e2599f183a7f85de17de5901d612b4178ce0b6f85acac"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-01.labels.jsonl",
+    "sha256": "b287eaefa9192a7e0a6a79095c78e309ca315b682d0df678b7922819f6af7999"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-02.labels.jsonl",
+    "sha256": "008d5e0da640351df277d6d36b08ae4d3d8d57a0f246fff26d1ecb9b38307ec2"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-03.labels.jsonl",
+    "sha256": "82c0a0fe8f6d1d4b5a7a4d899022ac085cda3bc5a0ee3779ea4c360529eec796"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-04.labels.jsonl",
+    "sha256": "3a446d7fe147ce4d790a644416952e4f779d1419766a224e0c742217bac381a8"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-05.labels.jsonl",
+    "sha256": "23c003654783f03bb244255d0124ff3975bc8a117b84bd4fbc86fe1180a9feb7"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-06.labels.jsonl",
+    "sha256": "1fb8f37484fa10364401e5fb9cfaff7fefc971446a9352e7fd7dbc57044ed6b4"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-07.labels.jsonl",
+    "sha256": "d4f819d6cece0a127e528707c434f5b1bc9e67149448f4be164c5f9d2da3bfd7"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-08.labels.jsonl",
+    "sha256": "02bd4bf16fbc8b5c503ac644815eaaceeb2b245c78ed5df729665bda624261d9"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-09.labels.jsonl",
+    "sha256": "77f5340d59dbd03c1aca2c70f78c794454a37766211d03f9f2930428473c2b3b"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-10.labels.jsonl",
+    "sha256": "9848bd9ee4d400a3abbaec39cece5a5d9d544d3da7fad84b6cfb5abb6d1a59bb"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass2/lib-11.labels.jsonl",
+    "sha256": "e009cefc6515c785b910229029063971c4c4bd68bbeba895cae6ef5514da5108"
+   }
+  ],
+  [
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/exe-01.labels.jsonl",
+    "sha256": "a3bca2bd8145a89ca5a32abcadc8073c7ed7a287aa9c27509e53bd9817f23448"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/exe-02.labels.jsonl",
+    "sha256": "1a4d8a2c5c510f2ed8f9f708751151c5a03cf4130645395262b806a86e625970"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-01.labels.jsonl",
+    "sha256": "397a7cf02a33a426c0d8113fa331226b21e9105fb58ad6b74ffbafd6eb82ff43"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-02.labels.jsonl",
+    "sha256": "f117e1456b7001fe37527582ab43cae78d22848fea0bfe488095aaadcc01c9d6"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-03.labels.jsonl",
+    "sha256": "50b3908b5c35ec3c35ba8ad9659d8625040ede522f47e699bd8e13a2628fcd75"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-04.labels.jsonl",
+    "sha256": "a6f2509d561220add279d900d997bf96bf1d76051e598dc4ed59c37a8b3eaaa1"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-05.labels.jsonl",
+    "sha256": "d7d8e0df3bd69c55395a9ea0034dc298042056703e1cfac90ada1545f4120161"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-06.labels.jsonl",
+    "sha256": "19062c9c54607ee6653bd175ca73dc9ff0add9e5f5d5681f393145d01fbd12a1"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-07.labels.jsonl",
+    "sha256": "6d7f3a594af88d824cbc1e631d545f51d2f2893075671ca8e90d69548cc7f0af"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-08.labels.jsonl",
+    "sha256": "999335f505d160f2d445dd53f8d0204f2f266f3abb3a53416a4aee6df8ed8f92"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-09.labels.jsonl",
+    "sha256": "e4576ae178bbf9038d0a6e857db227334a33340e332dea75b3bc0049d2aa068c"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-10.labels.jsonl",
+    "sha256": "05fb775a85a66fde83e5e0fc3a4212181872d1d1635839a7aebead937282cbe7"
+   },
+   {
+    "path": "/home/claude/wt-labels/experiments/29-a3-labels/labels/pass3/lib-11.labels.jsonl",
+    "sha256": "0453c23a8c3264b69e45102d136cd25ee51ef3c134b030607f99d758cc3c5f75"
+   }
+  ]
+ ],
+ "by_kind": {
+  "all": {
+   "n_mutants": 109,
+   "exact_agreement": {
+    "k": 108,
+    "n": 109
+   },
+   "categories": {
+    "3/3": 108,
+    "2/3": 1
+   },
+   "pairwise": {
+    "lượt 1-2": {
+     "agree": 108,
+     "n": 109
+    },
+    "lượt 1-3": {
+     "agree": 109,
+     "n": 109
+    },
+    "lượt 2-3": {
+     "agree": 108,
+     "n": 109
+    }
+   },
+   "label_distribution_by_pass": [
+    {
+     "EQ": 62,
+     "NE": 42,
+     "EQ-UB": 3,
+     "UNKNOWN": 1,
+     "EQ-ENV": 1
+    },
+    {
+     "EQ": 62,
+     "NE": 42,
+     "EQ-UB": 3,
+     "UNKNOWN": 2
+    },
+    {
+     "EQ": 62,
+     "NE": 42,
+     "EQ-UB": 3,
+     "UNKNOWN": 1,
+     "EQ-ENV": 1
+    }
+   ],
+   "unanimous_labels": {
+    "EQ": 62,
+    "NE": 42,
+    "EQ-UB": 3,
+    "UNKNOWN": 1
+   },
+   "missing_by_pass": [
+    0,
+    0,
+    0
+   ]
+  },
+  "exe": {
+   "n_mutants": 16,
+   "exact_agreement": {
+    "k": 16,
+    "n": 16
+   },
+   "categories": {
+    "3/3": 16
+   },
+   "pairwise": {
+    "lượt 1-2": {
+     "agree": 16,
+     "n": 16
+    },
+    "lượt 1-3": {
+     "agree": 16,
+     "n": 16
+    },
+    "lượt 2-3": {
+     "agree": 16,
+     "n": 16
+    }
+   },
+   "label_distribution_by_pass": [
+    {
+     "EQ": 9,
+     "NE": 6,
+     "EQ-UB": 1
+    },
+    {
+     "EQ": 9,
+     "NE": 6,
+     "EQ-UB": 1
+    },
+    {
+     "EQ": 9,
+     "NE": 6,
+     "EQ-UB": 1
+    }
+   ],
+   "unanimous_labels": {
+    "EQ": 9,
+    "NE": 6,
+    "EQ-UB": 1
+   },
+   "missing_by_pass": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lib": {
+   "n_mutants": 93,
+   "exact_agreement": {
+    "k": 92,
+    "n": 93
+   },
+   "categories": {
+    "3/3": 92,
+    "2/3": 1
+   },
+   "pairwise": {
+    "lượt 1-2": {
+     "agree": 92,
+     "n": 93
+    },
+    "lượt 1-3": {
+     "agree": 93,
+     "n": 93
+    },
+    "lượt 2-3": {
+     "agree": 92,
+     "n": 93
+    }
+   },
+   "label_distribution_by_pass": [
+    {
+     "EQ": 53,
+     "NE": 36,
+     "EQ-UB": 2,
+     "UNKNOWN": 1,
+     "EQ-ENV": 1
+    },
+    {
+     "EQ": 53,
+     "NE": 36,
+     "EQ-UB": 2,
+     "UNKNOWN": 2
+    },
+    {
+     "EQ": 53,
+     "NE": 36,
+     "EQ-UB": 2,
+     "UNKNOWN": 1,
+     "EQ-ENV": 1
+    }
+   ],
+   "unanimous_labels": {
+    "EQ": 53,
+    "NE": 36,
+    "EQ-UB": 2,
+    "UNKNOWN": 1
+   },
+   "missing_by_pass": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

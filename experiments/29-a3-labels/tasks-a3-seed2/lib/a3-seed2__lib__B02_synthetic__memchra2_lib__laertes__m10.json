@@ -1,0 +1,191 @@
+{
+ "key": "a3-seed2/lib/B02_synthetic/memchra2_lib/laertes/m10",
+ "kind": "lib",
+ "set": "a3-seed2",
+ "system": "laertes",
+ "bundle": "B02_synthetic",
+ "case": "memchra2_lib",
+ "hcase": "memchra2_lib",
+ "id": 10,
+ "identity": {
+  "file": "src/lib.rs",
+  "line": 49,
+  "col": 11,
+  "end": 14,
+  "op": " < ",
+  "rep": " <= ",
+  "before": "while i < buffer.offset(len as isize) && *i as libc::c_int != '\\0' as i32 {",
+  "after": "while i <= buffer.offset(len as isize) && *i as libc::c_int != '\\0' as i32 {"
+ },
+ "vector": {
+  "status": "not_killed",
+  "note": "mọi vector gốc mà bản gốc pass thì mutant cũng pass",
+  "base_vector_fails": [],
+  "new_vector_fails": [],
+  "killed_by_vectors": false
+ },
+ "coverage": {
+  "method": "lcov",
+  "n_covered_lines": 160,
+  "note": "theo quy tắc chọn vị trí A3.3, dòng đột biến được ít nhất một vector gốc chạy trên bản dịch gốc (coverage lcov theo dòng; một dòng có nhiều biểu thức thì biểu thức bị đột biến chưa chắc đã chạy)"
+ },
+ "build": {
+  "sha256": "d2eff393032c96eccd9848de87e71788b36bc53eb189681c9305ac46ebbbafe6",
+  "rustc_bootstrap": true,
+  "source_dir": "translated",
+  "orig_sha256": "7ca8378cb27513a6291c19948e7cfa24ba65ca68b970b2357b6413fad666b03d"
+ },
+ "source": {
+  "origin": "corpus",
+  "rust_root": "/root/corpus/harvest/Test-Corpus/laertes/B02_synthetic/memchra2_lib/translated",
+  "file_abs": "/root/corpus/harvest/Test-Corpus/laertes/B02_synthetic/memchra2_lib/translated/src/lib.rs",
+  "line_check": "ok",
+  "enclosing_fn": {
+   "name": "process_buffer",
+   "line": 40
+  },
+  "snippet": [
+   "   34 |             count += 1;",
+   "   35 |         }",
+   "   36 |         i = i.wrapping_add(1);",
+   "   37 |     }",
+   "   38 |     return count;",
+   "   39 | }",
+   "   40 | unsafe extern \"C\" fn process_buffer(",
+   "   41 |     mut buffer: *mut libc::c_char,",
+   "   42 |     mut len: size_t,",
+   "   43 | ) -> libc::c_int {",
+   "   44 |     if buffer.is_null() || *buffer as libc::c_int == '\\0' as i32 {",
+   "   45 |         return -(1 as libc::c_int);",
+   "   46 |     }",
+   "   47 |     let mut result: libc::c_int = 0 as libc::c_int;",
+   "   48 |     let mut i: *mut libc::c_char = buffer;",
+   ">> 49 |     while i < buffer.offset(len as isize) && *i as libc::c_int != '\\0' as i32 {",
+   "   50 |         result += *i as libc::c_int;",
+   "   51 |         i = i.offset(1);",
+   "   52 |     }",
+   "   53 |     return result;",
+   "   54 | }",
+   "   55 | unsafe extern \"C\" fn int_to_float_bits(mut value: libc::c_int) -> libc::c_float {",
+   "   56 |     let mut converter: C2RustUnnamed = C2RustUnnamed { i: 0 };",
+   "   57 |     converter.i = value;",
+   "   58 |     return converter.f;",
+   "   59 | }",
+   "   60 | unsafe extern \"C\" fn process_strings(",
+   "   61 |     mut strings: *mut *mut libc::c_char,",
+   "   62 |     mut count: libc::c_int,",
+   "   63 |     mut target: *const libc::c_char,",
+   "   64 | ) -> libc::c_int {"
+  ],
+  "mutated_line": "    while i <= buffer.offset(len as isize) && *i as libc::c_int != '\\0' as i32 {",
+  "rust_files": [
+   "src/lib.rs"
+  ]
+ },
+ "c": {
+  "test_case_dir": "/root/corpus/tractor/Public-Tests/B02_synthetic/memchra2_lib/test_case",
+  "files": [
+   "include/lib.h",
+   "src/lib.c"
+  ],
+  "function": {
+   "name": "process_buffer",
+   "file": "/root/corpus/tractor/Public-Tests/B02_synthetic/memchra2_lib/test_case/src/lib.c",
+   "start": 19,
+   "end": 29,
+   "lines": [
+    "   19 | static int process_buffer(char *buffer, size_t len) {",
+    "   20 |     if (buffer == NULL || *buffer == '\\0') {",
+    "   21 |         return -1;",
+    "   22 |     }",
+    "   23 | ",
+    "   24 |     int result = 0;",
+    "   25 |     for (char *i = buffer; i < buffer + len && *i != '\\0'; i++) {",
+    "   26 |         result += (int)(*i);",
+    "   27 |     }",
+    "   28 |     return result;",
+    "   29 | }"
+   ],
+   "truncated": false,
+   "n_candidates": 1
+  },
+  "match": "exact",
+  "note": null
+ },
+ "runner": {
+  "tractor_case_dir": "/root/corpus/tractor/Public-Tests/B02_synthetic/memchra2_lib",
+  "n_vectors": 4,
+  "vectors": [
+   "1.json",
+   "2.json",
+   "3.json",
+   "4.json"
+  ],
+  "runner_main": "/root/corpus/tractor/Public-Tests/B02_synthetic/memchra2_lib/runner/src/main.rs",
+  "runner_main_text": [
+   "// © 2026 Massachusetts Institute of Technology",
+   "// MIT License",
+   "",
+   "#![cfg_attr(fuzzing, no_main)]",
+   "",
+   "use cando2::*;",
+   "",
+   "harness! {",
+   "    state: {",
+   "        a: i32,",
+   "        b: i32,",
+   "        c: i32,",
+   "        d: i32,",
+   "        returns: i32",
+   "    },",
+   "",
+   "    signature: unsafe extern \"C\" fn(i32, i32, i32, i32) -> i32,",
+   "",
+   "    fn run(&mut self) {",
+   "        self.returns = unsafe {",
+   "            (*SYMBOL)(",
+   "                self.a,",
+   "                self.b,",
+   "                self.c,",
+   "                self.d",
+   "            )",
+   "        }",
+   "    }",
+   "}",
+   ""
+  ],
+  "library": "memchra2_lib",
+  "symbol": null,
+  "example_lib_state_in": {
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "returns": 0
+  },
+  "domain": "state lib_state_in theo khối state của runner (kiểu từng trường); runner từ chối đọc vector (số ngoài miền kiểu, lỗi serde_json) là invalid_input: input bị bỏ, không phải divergence; runner gọi hàm qua FFI, so state sau lời gọi",
+  "timeout_s": 10,
+  "build_profile": "cargo build --release (debug_assertions tắt; overflow-checks tắt trừ khi Cargo.toml bật)"
+ },
+ "cargo_toml": [
+  "[workspace]",
+  "members = [",
+  "]",
+  "[package]",
+  "name = \"driver\"",
+  "authors = [\"C2Rust\"]",
+  "version = \"0.0.0\"",
+  "publish = false",
+  "edition = \"2021\"",
+  "autobins = false",
+  "",
+  "[lib]",
+  "name = \"memchra2_lib\"",
+  "path = \"lib.rs\"",
+  "crate-type = [\"cdylib\"]",
+  "[dependencies]",
+  "libc = \"0.2\"",
+  "",
+  ""
+ ]
+}

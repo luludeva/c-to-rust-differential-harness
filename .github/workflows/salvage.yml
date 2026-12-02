@@ -1,0 +1,79 @@
+# Cứu ci-out của một job runner-jobs chết giữa chừng mà bước Publish không đẩy được .
+# KHÔNG chạy actions/checkout: checkout dọn thư mục làm việc bằng git clean và sẽ xoá ci-out cần cứu.
+# Kích hoạt: push nhánh salvage/<job>/<nhãn máy>. <nhãn máy> là nhãn
+# riêng của máy nơi job chết: instance id (i-...) hoặc m7i-flex-large (thesis-runner). Thiếu <nhãn máy> thì mặc định m7i-flex-large.
+# Đầu ra: (1) ~/salvage/<job>-<giờ>/ trên máy, bản chép nguyên ci-out/<job>; (2) nhánh results/<job> gồm ci-out/<job> trừ div/*.jsonl chưa
+# nén (thuộc (case, seed) đang chạy dở, main_run đặt lại khi chạy tiếp), file trên 95 MB chia bằng ci/split-large.sh, kèm ci-out/SALVAGE.txt
+# ghi rõ đây là kết quả DỞ. Định dạng giống bước Publish nên bước chạy tiếp kiểu rq1-main-exe-2of2 đọc được.
+name: salvage
+on:
+  push:
+    branches: ['salvage/**']
+permissions:
+  contents: write
+concurrency:
+  group: salvage-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      job: ${{ steps.p.outputs.job }}
+      labels: ${{ steps.p.outputs.labels }}
+    steps:
+      - id: p
+        shell: bash
+        run: |
+          r="${GITHUB_REF_NAME#salvage/}"; job="${r%%/*}"; lab="${r#*/}"; [ "$lab" = "$r" ] && lab=m7i-flex-large
+          echo "job=$job" >> "$GITHUB_OUTPUT"
+          echo "labels=[\"self-hosted\",\"thesis\",\"$lab\"]" >> "$GITHUB_OUTPUT"
+          echo "cứu $job trên máy nhãn $lab"
+  run:
+    needs: pick
+    runs-on: ${{ fromJSON(needs.pick.outputs.labels) }}
+    timeout-minutes: 180
+    steps:
+      - name: Cancel scheduled shutdown
+        shell: bash
+        run: sudo -n shutdown -c 2>/dev/null && echo "đã huỷ lệnh tắt máy đang hẹn" || echo "không có lệnh tắt máy đang hẹn"
+      - name: Salvage ci-out
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          J: ${{ needs.pick.outputs.job }}
+        run: |
+          set -euo pipefail
+          W="$GITHUB_WORKSPACE"; SRC="$W/ci-out/$J"
+          TS=$(date -u +%m%dT%H%MZ); KEEP="$HOME/salvage/$J-$TS"; mkdir -p "$HOME/salvage"
+          echo "workspace $W, HEAD $(git -C "$W" rev-parse HEAD 2>/dev/null || echo không-rõ)"; df -h /
+          [ -d "$SRC" ] || { echo "KHÔNG THẤY $SRC"; ls -la "$W/ci-out" 2>&1 | head -50; exit 1; }
+          du -sh "$SRC"; du -sh "$SRC"/* 2>/dev/null | sort -h | tail -15
+          N=$(cat "$SRC"/rq1-*.jsonl 2>/dev/null | grep -c . || true); echo "bản ghi rq1-*.jsonl: $N"
+          cp -a "$SRC" "$KEEP"
+          for f in job-name.txt job-output.txt runner-env.txt source-commit.txt exit-code.txt; do
+            [ -f "$W/ci-out/$f" ] && cp -a "$W/ci-out/$f" "$KEEP/../$J-$TS.$f" || true
+          done
+          echo "đã chép nguyên sang $KEEP ($(du -sh "$KEEP" | cut -f1))"
+          T=$(mktemp -d "$HOME/salvage/pub.XXXX"); mkdir -p "$T/ci-out"
+          cp -a "$SRC" "$T/ci-out/$J"; find "$T/ci-out/$J/div" -name '*.jsonl' -delete 2>/dev/null || true
+          for f in job-name.txt job-output.txt runner-env.txt source-commit.txt; do [ -f "$W/ci-out/$f" ] && cp -a "$W/ci-out/$f" "$T/ci-out/" || true; done
+          {
+            echo "KẾT QUẢ DỞ, cứu bằng .github/workflows/salvage.yml lúc $TS (commit workflow $GITHUB_SHA)."
+            echo "Job gốc kết thúc mà bước Publish không đẩy được (AWS tạm khoá tài khoản, GITHUB_TOKEN hết hạn sau 24h, hoặc job bị huỷ)."
+            echo "Nguồn: $SRC trên $(hostname); bản chép nguyên giữ ở $KEEP."
+            echo "Số bản ghi rq1-*.jsonl: $N. Đã bỏ div/*.jsonl chưa nén (đơn vị đang chạy dở)."
+            echo "Không dùng cho số liệu tới khi lượt chạy tiếp hoàn tất và merge_shards --expect đủ case."
+          } > "$T/ci-out/SALVAGE.txt"
+          cd "$T"; bash "$W/ci/split-large.sh" ci-out
+          echo "kích thước đẩy: $(du -sh ci-out | cut -f1)"
+          git init -q; git checkout -q -b salvage
+          git config user.name "thesis-runner"; git config user.email "thesis-runner@users.noreply.github.com"
+          git add -f ci-out; git commit -q -m "results/$J: CỨU kết quả dở $TS, $N bản ghi (xem ci-out/SALVAGE.txt)"
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if ! git push -q -f "$URL" "HEAD:refs/heads/results/$J"; then
+            echo "đẩy cả gói lỗi; đẩy lại không có div/ (div vẫn còn ở $KEEP)"
+            git rm -r -q --cached "ci-out/$J/div" && echo "Lần đẩy này bỏ div/ vì gói quá lớn; div còn ở $KEEP." >> ci-out/SALVAGE.txt
+            git add -f ci-out/SALVAGE.txt; git commit -q --amend -m "results/$J: CỨU kết quả dở $TS, $N bản ghi, không có div/ (xem ci-out/SALVAGE.txt)"
+            git push -q -f "$URL" "HEAD:refs/heads/results/$J"
+          fi
+          echo "đã đẩy results/$J"

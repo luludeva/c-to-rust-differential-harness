@@ -1,0 +1,29 @@
+{
+ "shard": "lib-07",
+ "kind": "lib",
+ "n": 10,
+ "keys": [
+  "a3-seed2/lib/B02_organic/encode_base64_lib/gpt-5.4/m5",
+  "a3-seed2/lib/B02_organic/encode_base64_lib/gpt-5.4/m10",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gpt-5.4/m2",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gpt-5.4/m3",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gpt-5.4/m4",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gpt-5.4/m6",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gpt-5.4/m8",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gpt-5.4/m9",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gpt-5.4/m10",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gpt-5.4/m11"
+ ],
+ "tasks": [
+  "lib/a3-seed2__lib__B02_organic__encode_base64_lib__gpt-5.4__m5.json",
+  "lib/a3-seed2__lib__B02_organic__encode_base64_lib__gpt-5.4__m10.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gpt-5.4__m2.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gpt-5.4__m3.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gpt-5.4__m4.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gpt-5.4__m6.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gpt-5.4__m8.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gpt-5.4__m9.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gpt-5.4__m10.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gpt-5.4__m11.json"
+ ]
+}

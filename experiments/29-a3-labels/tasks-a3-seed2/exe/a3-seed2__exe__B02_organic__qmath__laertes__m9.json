@@ -1,0 +1,174 @@
+{
+ "key": "a3-seed2/exe/B02_organic/qmath/laertes/m9",
+ "kind": "exe",
+ "set": "a3-seed2",
+ "system": "laertes",
+ "bundle": "B02_organic",
+ "case": "qmath",
+ "hcase": "qmath",
+ "id": 9,
+ "identity": {
+  "file": "src/q_math.rs",
+  "line": 913,
+  "col": 26,
+  "end": 27,
+  "op": "lit+1",
+  "rep": "1",
+  "before": "let mut i: uint32_t = 0;",
+  "after": "let mut i: uint32_t = 1;"
+ },
+ "vector": {
+  "status": "not_killed",
+  "note": "mọi vector gốc mà bản gốc pass thì mutant cũng pass",
+  "base_vector_fails": [],
+  "new_vector_fails": [],
+  "killed_by_vectors": false
+ },
+ "coverage": {
+  "method": "lcov",
+  "n_covered_lines": 73,
+  "note": "theo quy tắc chọn vị trí A3.3, dòng đột biến được ít nhất một vector gốc chạy trên bản dịch gốc (coverage lcov theo dòng; một dòng có nhiều biểu thức thì biểu thức bị đột biến chưa chắc đã chạy)"
+ },
+ "build": {
+  "sha256": "69d8187ab026721f2cec292530fd7171dfaa94898bbf779a006ca609ca1c18a4",
+  "rustc_bootstrap": true,
+  "source_dir": "translated",
+  "orig_sha256": "69d8187ab026721f2cec292530fd7171dfaa94898bbf779a006ca609ca1c18a4"
+ },
+ "source": {
+  "origin": "corpus",
+  "rust_root": "/root/corpus/harvest/Test-Corpus/laertes/B02_organic/qmath/translated",
+  "file_abs": "/root/corpus/harvest/Test-Corpus/laertes/B02_organic/qmath/translated/src/q_math.rs",
+  "line_check": "ok",
+  "enclosing_fn": {
+   "name": "Q_rsqrt",
+   "line": 912
+  },
+  "snippet": [
+   "   898 |     *out.offset(1 as libc::c_int as isize) = *in_0.offset(0 as libc::c_int as isize)",
+   "   899 |         * (*matrix.offset(1 as libc::c_int as isize))[0 as libc::c_int as usize]",
+   "   900 |         + *in_0.offset(1 as libc::c_int as isize)",
+   "   901 |             * (*matrix.offset(1 as libc::c_int as isize))[1 as libc::c_int as usize]",
+   "   902 |         + *in_0.offset(2 as libc::c_int as isize)",
+   "   903 |             * (*matrix.offset(1 as libc::c_int as isize))[2 as libc::c_int as usize];",
+   "   904 |     *out.offset(2 as libc::c_int as isize) = *in_0.offset(0 as libc::c_int as isize)",
+   "   905 |         * (*matrix.offset(2 as libc::c_int as isize))[0 as libc::c_int as usize]",
+   "   906 |         + *in_0.offset(1 as libc::c_int as isize)",
+   "   907 |             * (*matrix.offset(2 as libc::c_int as isize))[1 as libc::c_int as usize]",
+   "   908 |         + *in_0.offset(2 as libc::c_int as isize)",
+   "   909 |             * (*matrix.offset(2 as libc::c_int as isize))[2 as libc::c_int as usize];",
+   "   910 | }",
+   "   911 | #[no_mangle]",
+   "   912 | pub unsafe extern \"C\" fn Q_rsqrt(mut number: libc::c_float) -> libc::c_float {",
+   ">> 913 |     let mut i: uint32_t = 0;",
+   "   914 |     let mut x2: libc::c_float = 0.;",
+   "   915 |     let mut y: libc::c_float = 0.;",
+   "   916 |     let threehalfs: libc::c_float = 1.5f32;",
+   "   917 |     x2 = number * 0.5f32;",
+   "   918 |     y = number;",
+   "   919 |     memcpy(",
+   "   920 |         &raw mut i as *mut libc::c_void,",
+   "   921 |         &raw mut y as *const libc::c_void,",
+   "   922 |         std::mem::size_of::<libc::c_float>() as size_t,",
+   "   923 |     );",
+   "   924 |     i = (0x5f3759df as uint32_t).wrapping_sub(i >> 1 as libc::c_int);",
+   "   925 |     memcpy(",
+   "   926 |         &raw mut y as *mut libc::c_void,",
+   "   927 |         &raw mut i as *const libc::c_void,",
+   "   928 |         std::mem::size_of::<libc::c_float>() as size_t,"
+  ],
+  "mutated_line": "    let mut i: uint32_t = 1;",
+  "rust_files": [
+   "src/main.rs",
+   "src/q_math.rs"
+  ]
+ },
+ "c": {
+  "test_case_dir": "/root/corpus/tractor/Public-Tests/B02_organic/qmath/test_case",
+  "files": [
+   "inc/q_shared.h",
+   "inc/surfaceflags.h",
+   "src/main.c",
+   "src/q_math.c"
+  ],
+  "function": {
+   "name": "Q_rsqrt",
+   "file": "/root/corpus/tractor/Public-Tests/B02_organic/qmath/test_case/src/q_math.c",
+   "start": 494,
+   "end": 518,
+   "lines": [
+    "   494 | float Q_rsqrt( float number )",
+    "   495 | {",
+    "   496 | \tuint32_t i;",
+    "   497 |     float x2, y;",
+    "   498 |     const float threehalfs = 1.5F;",
+    "   499 | ",
+    "   500 |     x2 = number * 0.5F;",
+    "   501 |     y  = number;",
+    "   502 | ",
+    "   503 |     memcpy(&i, &y, sizeof(float));\t\t\t\t\t\t// evil floating point bit level hacking",
+    "   504 |     i  = 0x5f3759dfu - (i >> 1);               // what the?",
+    "   505 |     memcpy(&y, &i, sizeof(float));",
+    "   506 | ",
+    "   507 |     y  = y * (threehalfs - (x2 * y * y));   // 1st iteration",
+    "   508 | //\ty  = y * ( threehalfs - ( x2 * y * y ) );   // 2nd iteration, this can be removed",
+    "   509 | ",
+    "   510 | /*",
+    "   511 | #ifndef Q3_VM",
+    "   512 | #ifdef __linux__",
+    "   513 | \tassert( !isnan(y) ); // bk010122 - FPE?",
+    "   514 | #endif",
+    "   515 | #endif",
+    "   516 | */",
+    "   517 | \treturn y;",
+    "   518 | }"
+   ],
+   "truncated": false,
+   "n_candidates": 1
+  },
+  "match": "exact",
+  "note": null
+ },
+ "runner": {
+  "tractor_case_dir": "/root/corpus/tractor/Public-Tests/B02_organic/qmath",
+  "n_vectors": 4,
+  "vectors": [
+   "test0.json",
+   "test1.json",
+   "test2.json",
+   "test3.json"
+  ],
+  "domain": "argv và stdin là UTF-8 hợp lệ, argv không chứa byte NUL (harness/rq1.py in_domain); input ngoài miền bị bỏ, không phải divergence",
+  "argv0": "driver (observe.ARGV0, chung cho C và Rust)",
+  "env_pinned": {
+   "RUST_BACKTRACE": "0"
+  },
+  "timeout_s": 10,
+  "mem_limit": "RLIMIT_AS 2 GB (observe.MEM_LIMIT); cấp phát thất bại là mem_limit, thuộc nhóm vượt ngân sách",
+  "build_profile": "cargo build --release (debug_assertions tắt; overflow-checks tắt trừ khi Cargo.toml bật)"
+ },
+ "cargo_toml": [
+  "[workspace]",
+  "members = [",
+  "]",
+  "[package]",
+  "name = \"driver\"",
+  "authors = [\"C2Rust\"]",
+  "version = \"0.0.0\"",
+  "publish = false",
+  "edition = \"2021\"",
+  "autobins = false",
+  "",
+  "[lib]",
+  "name = \"driver\"",
+  "path = \"lib.rs\"",
+  "crate-type = [\"staticlib\", \"rlib\"]",
+  "[[bin]]",
+  "path = \"src/main.rs\"",
+  "name = \"driver\"",
+  "[dependencies]",
+  "libc = \"0.2\"",
+  "",
+  ""
+ ]
+}

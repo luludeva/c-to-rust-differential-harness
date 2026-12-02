@@ -1,0 +1,83 @@
+Tóm tắt mutants-gen
+
+== a7-seed1 exe: gen exit 0, 9 cặp, lỗi harness chưa làm lại 0 []
+   tổng: {'tried': 101, 'built': 95, 'build_failed': 6, 'killed_by_vectors': 69, 'vector_unknown': 0, 'to_label': 26, 'pairs_excluded': 1, 'pairs_error': 0, 'pairs_short_of_n': 1}
+   a7-seed1/exe/B02_organic/qmath/kiro: thử 12, build 11, không build 1, vector bắt 8, cần nhãn 3, thiếu so với n
+   a7-seed1/exe/B02_organic/qmath/claude: thử 13, build 12, không build 1, vector bắt 4, cần nhãn 8
+   a7-seed1/exe/B02_organic/qmath/c2rust: thử 13, build 12, không build 1, vector bắt 9, cần nhãn 3
+   a7-seed1/exe/B02_synthetic/tu_linkage/kiro: thử 12, build 12, không build 0, vector bắt 10, cần nhãn 2
+   a7-seed1/exe/B02_synthetic/tu_linkage/claude: thử 12, build 12, không build 0, vector bắt 12, cần nhãn 0
+   a7-seed1/exe/B02_synthetic/tu_linkage/c2rust: thử 12, build 12, không build 0, vector bắt 10, cần nhãn 2
+   a7-seed1/exe/B02_synthetic/static_vars_fpts/kiro: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, LOẠI: bản gốc không pass hết vector gốc
+   a7-seed1/exe/B02_synthetic/static_vars_fpts/claude: thử 12, build 12, không build 0, vector bắt 8, cần nhãn 4
+   a7-seed1/exe/B02_synthetic/static_vars_fpts/c2rust: thử 15, build 12, không build 3, vector bắt 8, cần nhãn 4
+
+== a7-seed1 lib: gen exit 0, 23 cặp, lỗi harness chưa làm lại 0 []
+   tổng: {'tried': 207, 'built': 204, 'build_failed': 3, 'killed_by_vectors': 135, 'vector_unknown': 0, 'to_label': 69, 'pairs_excluded': 1, 'pairs_error': 0, 'pairs_short_of_n': 5}
+   a7-seed1/lib/B01_synthetic/029_strcspn_lib/c2rust: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, thiếu so với n
+   a7-seed1/lib/B01_synthetic/029_strcspn_lib/kiro: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, thiếu so với n
+   a7-seed1/lib/B01_synthetic/029_strcspn_lib/claude: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, thiếu so với n
+   a7-seed1/lib/B01_organic/gaussian_kernel_lib/c2rust: thử 12, build 12, không build 0, vector bắt 6, cần nhãn 6
+   a7-seed1/lib/B01_organic/gaussian_kernel_lib/kiro: thử 12, build 12, không build 0, vector bắt 10, cần nhãn 2
+   a7-seed1/lib/B01_organic/gaussian_kernel_lib/claude: thử 12, build 12, không build 0, vector bắt 10, cần nhãn 2
+   a7-seed1/lib/B02_organic/aabb_lib/c2rust: thử 12, build 12, không build 0, vector bắt 3, cần nhãn 9
+   a7-seed1/lib/B02_organic/aabb_lib/kiro: thử 12, build 12, không build 0, vector bắt 4, cần nhãn 8
+   a7-seed1/lib/B02_organic/aabb_lib/claude: thử 12, build 12, không build 0, vector bắt 4, cần nhãn 8
+   a7-seed1/lib/B02_organic/encode_base64_lib/c2rust: thử 12, build 12, không build 0, vector bắt 8, cần nhãn 4
+   a7-seed1/lib/B02_organic/encode_base64_lib/kiro: thử 12, build 12, không build 0, vector bắt 12, cần nhãn 0
+   a7-seed1/lib/B02_organic/encode_base64_lib/claude: thử 12, build 12, không build 0, vector bắt 10, cần nhãn 2
+   a7-seed1/lib/B02_synthetic/memchra2_lib/c2rust: thử 13, build 12, không build 1, vector bắt 8, cần nhãn 4
+   a7-seed1/lib/B02_synthetic/memchra2_lib/kiro: thử 13, build 12, không build 1, vector bắt 8, cần nhãn 4
+   a7-seed1/lib/B02_synthetic/memchra2_lib/claude: thử 12, build 12, không build 0, vector bắt 6, cần nhãn 6
+   a7-seed1/lib/P01_sphincs_plus/053_blake_128f_s_initialize_hash_function_lib/kiro: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, thiếu so với n
+   a7-seed1/lib/P01_sphincs_plus/053_blake_128f_s_initialize_hash_function_lib/claude: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, thiếu so với n
+   a7-seed1/lib/P01_sphincs_plus/054_blake_128f_s_prf_addr_lib/kiro: thử 13, build 12, không build 1, vector bắt 11, cần nhãn 1
+   a7-seed1/lib/P01_sphincs_plus/054_blake_128f_s_prf_addr_lib/claude: thử 12, build 12, không build 0, vector bắt 8, cần nhãn 4
+   a7-seed1/lib/P01_sphincs_plus/055_blake_128f_s_gen_message_random_lib/kiro: thử 12, build 12, không build 0, vector bắt 7, cần nhãn 5
+   a7-seed1/lib/P01_sphincs_plus/055_blake_128f_s_gen_message_random_lib/claude: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, LOẠI: bản gốc không pass hết vector gốc
+   a7-seed1/lib/P01_sphincs_plus/056_blake_128f_s_hash_message_lib/kiro: thử 12, build 12, không build 0, vector bắt 9, cần nhãn 3
+   a7-seed1/lib/P01_sphincs_plus/056_blake_128f_s_hash_message_lib/claude: thử 12, build 12, không build 0, vector bắt 11, cần nhãn 1
+
+== a3-seed2 exe: gen exit 0, 8 cặp, lỗi harness chưa làm lại 0 []
+   tổng: {'tried': 95, 'built': 92, 'build_failed': 3, 'killed_by_vectors': 76, 'vector_unknown': 0, 'to_label': 16, 'pairs_excluded': 0, 'pairs_error': 0, 'pairs_short_of_n': 1}
+   a3-seed2/exe/B02_organic/qmath/codex-gpt54: thử 9, build 8, không build 1, vector bắt 8, cần nhãn 0, thiếu so với n
+   a3-seed2/exe/B02_organic/qmath/laertes: thử 12, build 12, không build 0, vector bắt 11, cần nhãn 1
+   a3-seed2/exe/B02_organic/qmath/c2saferrust: thử 12, build 12, không build 0, vector bắt 11, cần nhãn 1
+   a3-seed2/exe/B02_synthetic/static_vars_fpts/codex-gpt54: thử 12, build 12, không build 0, vector bắt 10, cần nhãn 2
+   a3-seed2/exe/B02_synthetic/static_vars_fpts/laertes: thử 13, build 12, không build 1, vector bắt 7, cần nhãn 5
+   a3-seed2/exe/B02_synthetic/static_vars_fpts/c2saferrust: thử 13, build 12, không build 1, vector bắt 8, cần nhãn 4
+   a3-seed2/exe/B02_synthetic/tu_linkage/codex-gpt54: thử 12, build 12, không build 0, vector bắt 9, cần nhãn 3
+   a3-seed2/exe/B02_synthetic/tu_linkage/c2saferrust: thử 12, build 12, không build 0, vector bắt 12, cần nhãn 0
+
+== a3-seed2 lib: gen exit 0, 26 cặp, lỗi harness chưa làm lại 0 []
+   tổng: {'tried': 261, 'built': 255, 'build_failed': 6, 'killed_by_vectors': 162, 'vector_unknown': 0, 'to_label': 93, 'pairs_excluded': 0, 'pairs_error': 0, 'pairs_short_of_n': 5}
+   a3-seed2/lib/B01_organic/gaussian_kernel_lib/codex-gpt54: thử 12, build 12, không build 0, vector bắt 10, cần nhãn 2
+   a3-seed2/lib/B01_organic/gaussian_kernel_lib/laertes: thử 12, build 12, không build 0, vector bắt 11, cần nhãn 1
+   a3-seed2/lib/B01_organic/gaussian_kernel_lib/gpt-5.4: thử 12, build 12, không build 0, vector bắt 11, cần nhãn 1
+   a3-seed2/lib/B01_organic/gaussian_kernel_lib/kimi: thử 12, build 12, không build 0, vector bắt 11, cần nhãn 1
+   a3-seed2/lib/B01_organic/gaussian_kernel_lib/gemini-3.1-pro-preview: thử 12, build 12, không build 0, vector bắt 9, cần nhãn 3
+   a3-seed2/lib/B01_synthetic/029_strcspn_lib/codex-gpt54: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, thiếu so với n
+   a3-seed2/lib/B01_synthetic/029_strcspn_lib/laertes: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, thiếu so với n
+   a3-seed2/lib/B01_synthetic/029_strcspn_lib/gpt-5.4: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, thiếu so với n
+   a3-seed2/lib/B01_synthetic/029_strcspn_lib/kimi: thử 3, build 3, không build 0, vector bắt 2, cần nhãn 1, thiếu so với n
+   a3-seed2/lib/B01_synthetic/029_strcspn_lib/gemini-3.1-pro-preview: thử 0, build 0, không build 0, vector bắt 0, cần nhãn 0, thiếu so với n
+   a3-seed2/lib/B02_organic/aabb_lib/codex-gpt54: thử 12, build 12, không build 0, vector bắt 4, cần nhãn 8
+   a3-seed2/lib/B02_organic/aabb_lib/laertes: thử 12, build 12, không build 0, vector bắt 1, cần nhãn 11
+   a3-seed2/lib/B02_organic/aabb_lib/c2saferrust: thử 12, build 12, không build 0, vector bắt 2, cần nhãn 10
+   a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4: thử 13, build 12, không build 1, vector bắt 3, cần nhãn 9
+   a3-seed2/lib/B02_organic/aabb_lib/kimi: thử 12, build 12, không build 0, vector bắt 2, cần nhãn 10
+   a3-seed2/lib/B02_organic/encode_base64_lib/codex-gpt54: thử 12, build 12, không build 0, vector bắt 11, cần nhãn 1
+   a3-seed2/lib/B02_organic/encode_base64_lib/laertes: thử 12, build 12, không build 0, vector bắt 11, cần nhãn 1
+   a3-seed2/lib/B02_organic/encode_base64_lib/c2saferrust: thử 12, build 12, không build 0, vector bắt 11, cần nhãn 1
+   a3-seed2/lib/B02_organic/encode_base64_lib/gpt-5.4: thử 12, build 12, không build 0, vector bắt 10, cần nhãn 2
+   a3-seed2/lib/B02_organic/encode_base64_lib/gemini-3.1-pro-preview: thử 12, build 12, không build 0, vector bắt 8, cần nhãn 4
+   a3-seed2/lib/B02_synthetic/memchra2_lib/codex-gpt54: thử 12, build 12, không build 0, vector bắt 9, cần nhãn 3
+   a3-seed2/lib/B02_synthetic/memchra2_lib/laertes: thử 14, build 12, không build 2, vector bắt 9, cần nhãn 3
+   a3-seed2/lib/B02_synthetic/memchra2_lib/c2saferrust: thử 14, build 12, không build 2, vector bắt 9, cần nhãn 3
+   a3-seed2/lib/B02_synthetic/memchra2_lib/gpt-5.4: thử 12, build 12, không build 0, vector bắt 4, cần nhãn 8
+   a3-seed2/lib/B02_synthetic/memchra2_lib/kimi: thử 13, build 12, không build 1, vector bắt 6, cần nhãn 6
+   a3-seed2/lib/B02_synthetic/memchra2_lib/gemini-3.1-pro-preview: thử 12, build 12, không build 0, vector bắt 8, cần nhãn 4
+
+== Kiểm danh tính a7-seed1 với exp 08 (exit 0 = mọi cặp identical)
+   exe: exit 0; {"kind": "exe", "n_pairs": 9, "status": {"identical": 9}}
+   lib: exit 0; {"kind": "lib", "n_pairs": 23, "status": {"identical": 23}}

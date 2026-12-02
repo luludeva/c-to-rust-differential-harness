@@ -1,0 +1,28 @@
+# Monitor trung tâm cho job runner-jobs.
+# Chạy trên GitHub-hosted runner để vẫn báo được khi máy đo chết. Chỉ đọc API và nhánh results/*; ghi issue trạng thái (nhãn job-status)
+# và issue cảnh báo (nhãn job-alert). Không đẩy, không huỷ job. Chi tiết luật cảnh báo: ci/job_monitor.py; mô hình ETA: ci/eta.py.
+name: job-monitor
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: job-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ci
+          sparse-checkout-cone-mode: true
+      - name: Run monitor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/job_monitor.py

@@ -1,0 +1,46 @@
+
+\geometry{
+  a4paper,
+  top=2.5cm,
+  bottom=3cm,
+  left=3cm,
+  right=2cm
+}
+
+\AtBeginDocument{%
+  \typeout{[KIEM-CHUNG-LE] textwidth=\the\textwidth\space textheight=\the\textheight}%
+  \typeout{[KIEM-CHUNG-LE] oddsidemargin=\the\oddsidemargin\space topmargin=\the\topmargin}%
+}
+
+\usepackage[fontsize=13pt]{fontsize}
+
+\setmainfont{TeX Gyre Termes}
+\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]
+
+\setstretch{1.3}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{1cm}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\pagestyle{plain}
+
+\captionsetup{skip=6pt}
+\captionsetup{font=small, labelfont=bf, labelsep=period}
+
+\newcommand{\uetCoverHeaderFont}{\fontsize{12}{15}\selectfont\bfseries} % header ten truong, 12pt
+\newcommand{\uetCoverNameFont}{\fontsize{14}{18}\selectfont\bfseries}   % ten SV, nganh, 14pt
+\newcommand{\uetCoverTitleFont}{\fontsize{18}{22}\selectfont\bfseries}  % ten de tai, 18pt
+\newcommand{\uetCoverYearFont}{\fontsize{12}{15}\selectfont\bfseries}   % nam bao ve, 12pt
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  captionpos=t,
+  showstringspaces=false
+}

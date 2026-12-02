@@ -1,0 +1,27 @@
+{
+ "shard": "lib-06",
+ "kind": "lib",
+ "n": 9,
+ "keys": [
+  "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m0",
+  "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m1",
+  "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m2",
+  "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m5",
+  "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m8",
+  "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m9",
+  "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m10",
+  "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m11",
+  "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m12"
+ ],
+ "tasks": [
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__gpt-5.4__m0.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__gpt-5.4__m1.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__gpt-5.4__m2.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__gpt-5.4__m5.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__gpt-5.4__m8.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__gpt-5.4__m9.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__gpt-5.4__m10.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__gpt-5.4__m11.json",
+  "lib/a3-seed2__lib__B02_organic__aabb_lib__gpt-5.4__m12.json"
+ ]
+}

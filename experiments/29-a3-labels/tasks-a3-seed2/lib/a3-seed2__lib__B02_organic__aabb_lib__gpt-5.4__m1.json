@@ -1,0 +1,166 @@
+{
+ "key": "a3-seed2/lib/B02_organic/aabb_lib/gpt-5.4/m1",
+ "kind": "lib",
+ "set": "a3-seed2",
+ "system": "gpt-5.4",
+ "bundle": "B02_organic",
+ "case": "aabb_lib",
+ "hcase": "aabb_lib",
+ "id": 1,
+ "identity": {
+  "file": "src/lib.rs",
+  "line": 75,
+  "col": 20,
+  "end": 21,
+  "op": "lit+1",
+  "rep": "1",
+  "before": "radius: 0.0,",
+  "after": "radius: 1.0,"
+ },
+ "vector": {
+  "status": "not_killed",
+  "note": "mọi vector gốc mà bản gốc pass thì mutant cũng pass",
+  "base_vector_fails": [],
+  "new_vector_fails": [],
+  "killed_by_vectors": false
+ },
+ "coverage": {
+  "method": "lcov",
+  "n_covered_lines": 354,
+  "note": "theo quy tắc chọn vị trí A3.3, dòng đột biến được ít nhất một vector gốc chạy trên bản dịch gốc (coverage lcov theo dòng; một dòng có nhiều biểu thức thì biểu thức bị đột biến chưa chắc đã chạy)"
+ },
+ "build": {
+  "sha256": "109713a6dc4eacce559fd68deaa9ecd9be359b1a0eeda9575a109946ea191cc0",
+  "rustc_bootstrap": false,
+  "source_dir": "translated",
+  "orig_sha256": "109713a6dc4eacce559fd68deaa9ecd9be359b1a0eeda9575a109946ea191cc0"
+ },
+ "source": {
+  "origin": "corpus",
+  "rust_root": "/root/corpus/harvest/Test-Corpus/gpt-5.4/B02_organic/aabb_lib/translated",
+  "file_abs": "/root/corpus/harvest/Test-Corpus/gpt-5.4/B02_organic/aabb_lib/translated/src/lib.rs",
+  "line_check": "ok",
+  "enclosing_fn": {
+   "name": "default",
+   "line": 73
+  },
+  "snippet": [
+   "   60 |     i_b: [c_int; 3],",
+   "   61 |     div: f32,",
+   "   62 | }",
+   "   63 | ",
+   "   64 | #[repr(C)]",
+   "   65 | #[derive(Copy, Clone)]",
+   "   66 | struct C2Proxy {",
+   "   67 |     radius: f32,",
+   "   68 |     count: c_int,",
+   "   69 |     verts: [C2v; 8],",
+   "   70 | }",
+   "   71 | ",
+   "   72 | impl Default for C2Proxy {",
+   "   73 |     fn default() -> Self {",
+   "   74 |         Self {",
+   ">> 75 |             radius: 0.0,",
+   "   76 |             count: 0,",
+   "   77 |             verts: [C2v::default(); 8],",
+   "   78 |         }",
+   "   79 |     }",
+   "   80 | }",
+   "   81 | ",
+   "   82 | #[repr(C)]",
+   "   83 | #[derive(Copy, Clone, Default)]",
+   "   84 | struct C2sv {",
+   "   85 |     s_a: C2v,",
+   "   86 |     s_b: C2v,",
+   "   87 |     p: C2v,",
+   "   88 |     u: f32,",
+   "   89 |     i_a: c_int,",
+   "   90 |     i_b: c_int,"
+  ],
+  "mutated_line": "            radius: 1.0,",
+  "rust_files": [
+   "src/lib.rs"
+  ]
+ },
+ "c": {
+  "test_case_dir": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib/test_case",
+  "files": [
+   "include/lib.h",
+   "src/lib.c"
+  ],
+  "function": null,
+  "match": null,
+  "note": "không tìm được hàm C cùng tên với hàm Rust bao quanh; tự tìm trong các file C"
+ },
+ "runner": {
+  "tractor_case_dir": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib",
+  "n_vectors": 5,
+  "vectors": [
+   "1.json",
+   "2.json",
+   "3.json",
+   "4.json",
+   "5.json"
+  ],
+  "runner_main": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib/runner/src/main.rs",
+  "runner_main_text": [
+   "// © 2026 Massachusetts Institute of Technology",
+   "// MIT License",
+   "",
+   "#![cfg_attr(fuzzing, no_main)]",
+   "",
+   "use cando2::*;",
+   "",
+   "harness! {",
+   "    state: {",
+   "        min_x: f32,",
+   "        min_y: f32,",
+   "        max_x: f32,",
+   "        max_y: f32,",
+   "        returns: i32,",
+   "    },",
+   "",
+   "    signature: unsafe extern \"C\" fn(f32, f32, f32, f32) -> i32,",
+   "",
+   "    fn run(&mut self) {",
+   "        self.returns = unsafe {",
+   "            (*SYMBOL)(",
+   "                self.min_x,",
+   "                self.min_y,",
+   "                self.max_x,",
+   "                self.max_y,",
+   "            )",
+   "        };",
+   "    }",
+   "}",
+   ""
+  ],
+  "library": "aabb_lib",
+  "symbol": null,
+  "example_lib_state_in": {
+   "min_x": 0.0,
+   "min_y": 0.0,
+   "max_x": 0.0,
+   "max_y": 0.0,
+   "returns": 0
+  },
+  "domain": "state lib_state_in theo khối state của runner (kiểu từng trường); runner từ chối đọc vector (số ngoài miền kiểu, lỗi serde_json) là invalid_input: input bị bỏ, không phải divergence; runner gọi hàm qua FFI, so state sau lời gọi",
+  "timeout_s": 10,
+  "build_profile": "cargo build --release (debug_assertions tắt; overflow-checks tắt trừ khi Cargo.toml bật)"
+ },
+ "cargo_toml": [
+  "[package]",
+  "name = \"project_name\"",
+  "version = \"0.1.0\"",
+  "edition = \"2024\"",
+  "",
+  "[lib]",
+  "crate-type = [\"cdylib\"]",
+  "name = \"aabb_lib\"",
+  "",
+  "[dependencies]",
+  "",
+  "[workspace]",
+  ""
+ ]
+}

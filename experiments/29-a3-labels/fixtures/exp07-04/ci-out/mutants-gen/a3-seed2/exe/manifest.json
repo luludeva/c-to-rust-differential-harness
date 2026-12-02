@@ -1,0 +1,14 @@
+{
+ "repo_commit": "fixture",
+ "params": {
+  "cmd": "mutants-gen",
+  "set": "a3-seed2",
+  "kind": "exe",
+  "pairs": [
+   "a3-seed2/exe/B02_synthetic/tu_linkage/claude",
+   "a3-seed2/exe/B02_synthetic/tu_linkage/kiro",
+   "a3-seed2/exe/Xfake/excluded_case/kimi",
+   "a3-seed2/exe/Xfake/err_case/kimi"
+  ]
+ }
+}

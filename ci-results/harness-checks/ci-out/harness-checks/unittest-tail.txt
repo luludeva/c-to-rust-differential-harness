@@ -1,0 +1,60 @@
+Diff is 8217 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_each_scenario (tests.test_a37_judge.Golden.test_each_scenario) (scenario='exe/cap_match_new_div', part='files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/actions-runner/_work/code-translation/code-translation/tests/test_a37_judge.py", line 223, in test_each_scenario
+    self.assertEqual(_dump(self.gold[k][part]), _dump(json.loads(_dump(self.cur[k][part]))))
+AssertionError: '{".d[60 chars]AAAAC/9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[1853 chars]ull}' != '{".d[60 chars]AAAACA9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[1853 chars]ull}'
+Diff is 6771 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_each_scenario (tests.test_a37_judge.Golden.test_each_scenario) (scenario='exe/cap_div', part='files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/actions-runner/_work/code-translation/code-translation/tests/test_a37_judge.py", line 223, in test_each_scenario
+    self.assertEqual(_dump(self.gold[k][part]), _dump(json.loads(_dump(self.cur[k][part]))))
+AssertionError: '{".d[44 chars]AAAAC/9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[2101 chars]ull}' != '{".d[44 chars]AAAACA9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[2101 chars]ull}'
+Diff is 7505 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_each_scenario (tests.test_a37_judge.Golden.test_each_scenario) (scenario='exe/cap_div_infra', part='files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/actions-runner/_work/code-translation/code-translation/tests/test_a37_judge.py", line 223, in test_each_scenario
+    self.assertEqual(_dump(self.gold[k][part]), _dump(json.loads(_dump(self.cur[k][part]))))
+AssertionError: '{".d[44 chars]AAAAC/9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[4268 chars]ull}' != '{".d[44 chars]AAAACA9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[4268 chars]ull}'
+Diff is 15387 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_each_scenario (tests.test_a37_judge.Golden.test_each_scenario) (scenario='exe/san_first_in_capsens', part='files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/actions-runner/_work/code-translation/code-translation/tests/test_a37_judge.py", line 223, in test_each_scenario
+    self.assertEqual(_dump(self.gold[k][part]), _dump(json.loads(_dump(self.cur[k][part]))))
+AssertionError: '{".d[44 chars]AAAAC/9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[4058 chars]ull}' != '{".d[44 chars]AAAACA9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[4058 chars]ull}'
+Diff is 14735 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_each_scenario (tests.test_a37_judge.Golden.test_each_scenario) (scenario='exe/all', part='files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/actions-runner/_work/code-translation/code-translation/tests/test_a37_judge.py", line 223, in test_each_scenario
+    self.assertEqual(_dump(self.gold[k][part]), _dump(json.loads(_dump(self.cur[k][part]))))
+AssertionError: '{".d[44 chars]AAAAC/9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[40809 chars]ull}' != '{".d[44 chars]AAAACA9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[40809 chars]ull}'
+Diff is 147301 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_each_scenario (tests.test_a37_judge.Golden.test_each_scenario) (scenario='exe/c_san_build_failed', part='files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/actions-runner/_work/code-translation/code-translation/tests/test_a37_judge.py", line 223, in test_each_scenario
+    self.assertEqual(_dump(self.gold[k][part]), _dump(json.loads(_dump(self.cur[k][part]))))
+AssertionError: '{".d[44 chars]AAAAC/9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[5820 chars]ull}' != '{".d[44 chars]AAAACA9MtAwAZnJXYAgAAAA==\\", \\"len\\": 2, \\[5820 chars]ull}'
+Diff is 21151 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 428 tests in 61.400s
+
+FAILED (failures=16, skipped=2)

@@ -1,0 +1,291 @@
+{
+ "kinds": {
+  "exe": {
+   "kind": "exe",
+   "missing": {},
+   "anomalies": {
+    "x1": [],
+    "x3": [],
+    "x10": []
+   },
+   "status": "chosen",
+   "level": "x10",
+   "rule": {
+    "level": "x10",
+    "status": "chosen",
+    "first": "x10",
+    "second": "x10",
+    "counts": {
+     "x1": 12,
+     "x3": 15,
+     "x10": 16
+    }
+   },
+   "counts": {
+    "x1": 12,
+    "x3": 15,
+    "x10": 16
+   },
+   "scanned_same_across_levels": true,
+   "n_scanned": {
+    "x1": 26,
+    "x3": 26,
+    "x10": 26
+   },
+   "caught": {
+    "x1": [
+     "a7-seed1/exe/B02_organic/qmath/claude/m0",
+     "a7-seed1/exe/B02_organic/qmath/claude/m10",
+     "a7-seed1/exe/B02_organic/qmath/claude/m11",
+     "a7-seed1/exe/B02_organic/qmath/claude/m4",
+     "a7-seed1/exe/B02_organic/qmath/claude/m5",
+     "a7-seed1/exe/B02_organic/qmath/claude/m7",
+     "a7-seed1/exe/B02_organic/qmath/claude/m9",
+     "a7-seed1/exe/B02_organic/qmath/kiro/m11",
+     "a7-seed1/exe/B02_organic/qmath/kiro/m7",
+     "a7-seed1/exe/B02_organic/qmath/kiro/m9",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/c2rust/m8",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/claude/m10"
+    ],
+    "x3": [
+     "a7-seed1/exe/B02_organic/qmath/claude/m0",
+     "a7-seed1/exe/B02_organic/qmath/claude/m10",
+     "a7-seed1/exe/B02_organic/qmath/claude/m11",
+     "a7-seed1/exe/B02_organic/qmath/claude/m4",
+     "a7-seed1/exe/B02_organic/qmath/claude/m5",
+     "a7-seed1/exe/B02_organic/qmath/claude/m7",
+     "a7-seed1/exe/B02_organic/qmath/claude/m9",
+     "a7-seed1/exe/B02_organic/qmath/kiro/m11",
+     "a7-seed1/exe/B02_organic/qmath/kiro/m7",
+     "a7-seed1/exe/B02_organic/qmath/kiro/m9",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/c2rust/m10",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/c2rust/m3",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/c2rust/m8",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/claude/m10",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/claude/m9"
+    ],
+    "x10": [
+     "a7-seed1/exe/B02_organic/qmath/claude/m0",
+     "a7-seed1/exe/B02_organic/qmath/claude/m10",
+     "a7-seed1/exe/B02_organic/qmath/claude/m11",
+     "a7-seed1/exe/B02_organic/qmath/claude/m4",
+     "a7-seed1/exe/B02_organic/qmath/claude/m5",
+     "a7-seed1/exe/B02_organic/qmath/claude/m7",
+     "a7-seed1/exe/B02_organic/qmath/claude/m9",
+     "a7-seed1/exe/B02_organic/qmath/kiro/m11",
+     "a7-seed1/exe/B02_organic/qmath/kiro/m7",
+     "a7-seed1/exe/B02_organic/qmath/kiro/m9",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/c2rust/m10",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/c2rust/m3",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/c2rust/m8",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/claude/m10",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/claude/m11",
+     "a7-seed1/exe/B02_synthetic/static_vars_fpts/claude/m9"
+    ]
+   },
+   "low_caught_high_missed": {
+    "x1-x3": 0,
+    "x1-x10": 0,
+    "x3-x10": 0
+   },
+   "low_caught_high_missed_keys": {
+    "x1-x3": [],
+    "x1-x10": [],
+    "x3-x10": []
+   },
+   "unconfirmed": {
+    "x1": [],
+    "x3": [],
+    "x10": []
+   }
+  },
+  "lib": {
+   "kind": "lib",
+   "missing": {},
+   "anomalies": {
+    "x1": [],
+    "x3": [],
+    "x10": []
+   },
+   "status": "chosen",
+   "level": "x10",
+   "rule": {
+    "level": "x10",
+    "status": "chosen",
+    "first": "x10",
+    "second": "x10",
+    "counts": {
+     "x1": 9,
+     "x3": 10,
+     "x10": 12
+    }
+   },
+   "counts": {
+    "x1": 9,
+    "x3": 10,
+    "x10": 12
+   },
+   "scanned_same_across_levels": true,
+   "n_scanned": {
+    "x1": 69,
+    "x3": 69,
+    "x10": 69
+   },
+   "caught": {
+    "x1": [
+     "a7-seed1/lib/B01_organic/gaussian_kernel_lib/c2rust/m9",
+     "a7-seed1/lib/B01_organic/gaussian_kernel_lib/claude/m11",
+     "a7-seed1/lib/B01_organic/gaussian_kernel_lib/kiro/m9",
+     "a7-seed1/lib/B02_organic/aabb_lib/c2rust/m8",
+     "a7-seed1/lib/B02_organic/aabb_lib/claude/m8",
+     "a7-seed1/lib/B02_organic/aabb_lib/kiro/m1",
+     "a7-seed1/lib/B02_organic/aabb_lib/kiro/m9",
+     "a7-seed1/lib/B02_synthetic/memchra2_lib/c2rust/m7",
+     "a7-seed1/lib/P01_sphincs_plus/055_blake_128f_s_gen_message_random_lib/kiro/m10"
+    ],
+    "x3": [
+     "a7-seed1/lib/B01_organic/gaussian_kernel_lib/c2rust/m9",
+     "a7-seed1/lib/B01_organic/gaussian_kernel_lib/claude/m11",
+     "a7-seed1/lib/B01_organic/gaussian_kernel_lib/kiro/m9",
+     "a7-seed1/lib/B02_organic/aabb_lib/c2rust/m8",
+     "a7-seed1/lib/B02_organic/aabb_lib/claude/m8",
+     "a7-seed1/lib/B02_organic/aabb_lib/kiro/m1",
+     "a7-seed1/lib/B02_organic/aabb_lib/kiro/m11",
+     "a7-seed1/lib/B02_organic/aabb_lib/kiro/m9",
+     "a7-seed1/lib/B02_synthetic/memchra2_lib/c2rust/m7",
+     "a7-seed1/lib/P01_sphincs_plus/055_blake_128f_s_gen_message_random_lib/kiro/m10"
+    ],
+    "x10": [
+     "a7-seed1/lib/B01_organic/gaussian_kernel_lib/c2rust/m9",
+     "a7-seed1/lib/B01_organic/gaussian_kernel_lib/claude/m11",
+     "a7-seed1/lib/B01_organic/gaussian_kernel_lib/kiro/m9",
+     "a7-seed1/lib/B02_organic/aabb_lib/c2rust/m0",
+     "a7-seed1/lib/B02_organic/aabb_lib/c2rust/m8",
+     "a7-seed1/lib/B02_organic/aabb_lib/claude/m3",
+     "a7-seed1/lib/B02_organic/aabb_lib/claude/m8",
+     "a7-seed1/lib/B02_organic/aabb_lib/kiro/m1",
+     "a7-seed1/lib/B02_organic/aabb_lib/kiro/m11",
+     "a7-seed1/lib/B02_organic/aabb_lib/kiro/m9",
+     "a7-seed1/lib/B02_synthetic/memchra2_lib/c2rust/m7",
+     "a7-seed1/lib/P01_sphincs_plus/055_blake_128f_s_gen_message_random_lib/kiro/m10"
+    ]
+   },
+   "low_caught_high_missed": {
+    "x1-x3": 0,
+    "x1-x10": 0,
+    "x3-x10": 0
+   },
+   "low_caught_high_missed_keys": {
+    "x1-x3": [],
+    "x1-x10": [],
+    "x3-x10": []
+   },
+   "unconfirmed": {
+    "x1": [],
+    "x3": [],
+    "x10": []
+   }
+  }
+ },
+ "estimate": {
+  "rows": [
+   [
+    "exe",
+    "x1",
+    "8",
+    "75",
+    "3.16 (par lib)",
+    "104",
+    "2.1"
+   ],
+   [
+    "exe",
+    "x3",
+    "8",
+    "246",
+    "1.94 (par lib)",
+    "104",
+    "11.1"
+   ],
+   [
+    "exe",
+    "x10",
+    "8",
+    "1053",
+    "1.97 (par lib)",
+    "104",
+    "46.3"
+   ],
+   [
+    "lib",
+    "x1",
+    "27",
+    "25",
+    "3.16",
+    "213",
+    "1.9"
+   ],
+   [
+    "lib",
+    "x3",
+    "27",
+    "70",
+    "1.94",
+    "213",
+    "7.3"
+   ],
+   [
+    "lib",
+    "x10",
+    "27",
+    "209",
+    "1.97",
+    "213",
+    "19.6"
+   ]
+  ],
+  "script_verdict": "chọn exe x10, lib x10: 65.9 giờ máy",
+  "dropped": [
+   "B01_synthetic/001_helloworld_lib/s0"
+  ],
+  "cap": 72,
+  "seeds": 3,
+  "text": "| loại | mức | build mỗi case (s) | gen+execute mỗi case một seed (s) | song song | số case lượt chính | giờ máy |\n|---|---|---|---|---|---|---|\n| exe | x1 | 8 | 75 | 3.16 (par lib) | 104 | 2.1 |\n| exe | x3 | 8 | 246 | 1.94 (par lib) | 104 | 11.1 |\n| exe | x10 | 8 | 1053 | 1.97 (par lib) | 104 | 46.3 |\n| lib | x1 | 27 | 25 | 3.16 | 213 | 1.9 |\n| lib | x3 | 27 | 70 | 1.94 | 213 | 7.3 |\n| lib | x10 | 27 | 209 | 1.97 | 213 | 19.6 |\n\nTrần 72 giờ máy c7i.2xlarge, 3 seed. Kết quả luật: chọn exe x10, lib x10: 65.9 giờ máy\n",
+  "hours": {
+   "exe/x1": 2.1,
+   "exe/x3": 11.1,
+   "exe/x10": 46.3,
+   "lib/x1": 1.9,
+   "lib/x3": 7.3,
+   "lib/x10": 19.6
+  }
+ },
+ "build_dir_preexisting": {
+  "exe": false,
+  "lib": true
+ },
+ "cap": {
+  "status": "chosen",
+  "pick": {
+   "exe": "x10",
+   "lib": "x10"
+  },
+  "hours": {
+   "exe": 46.3,
+   "lib": 19.6
+  },
+  "total": 65.9
+ },
+ "insensitive_reference": {
+  "n_main_exe_cases": 104,
+  "n_insensitive": 51,
+  "insensitive_hours": 0.365,
+  "exe_hours_alt": {
+   "x1": 1.43,
+   "x3": 6.02,
+   "x10": 23.96
+  },
+  "note": "tham khảo (Q3 (c)); không dùng để chọn mức"
+ },
+ "verdict": "L* đề xuất: exe x10, lib x10 (chờ duyệt)"
+}

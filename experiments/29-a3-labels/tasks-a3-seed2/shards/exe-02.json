@@ -1,0 +1,21 @@
+{
+ "shard": "exe-02",
+ "kind": "exe",
+ "n": 6,
+ "keys": [
+  "a3-seed2/exe/B02_organic/qmath/laertes/m9",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/laertes/m0",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/laertes/m4",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/laertes/m5",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/laertes/m9",
+  "a3-seed2/exe/B02_synthetic/static_vars_fpts/laertes/m12"
+ ],
+ "tasks": [
+  "exe/a3-seed2__exe__B02_organic__qmath__laertes__m9.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__laertes__m0.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__laertes__m4.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__laertes__m5.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__laertes__m9.json",
+  "exe/a3-seed2__exe__B02_synthetic__static_vars_fpts__laertes__m12.json"
+ ]
+}

@@ -1,0 +1,11 @@
+V6 exe: 104 case, trạng thái {'done': 102, 'no_seed_vectors': 2}, input chạy 3060, case có input không ổn định 3: [('B01_synthetic/012_uninit_int_ptr', 5), ('B01_synthetic/015_return_stack_buffer', 6), ('B01_synthetic/028_strchr', 2)]
+V6 lib: 216 case, trạng thái {'done': 213, 'no_generated_inputs': 3}, input chạy 6390, case có input không ổn định 14: [('B01_organic/tfm_lib', 4), ('B01_organic/hex2bin_lib', 1), ('B01_organic/update_md5_lib', 30), ('B01_synthetic/012_uninit_int_ptr_lib', 1), ('B01_synthetic/015_return_stack_buffer_lib', 1), ('B02_organic/decode_base64_lib', 5), ('B02_organic/convert_pix_lib', 4), ('B02_organic/search_and_replace_lib', 2), ('B02_organic/utf8_lib', 2), ('B02_synthetic/modeselect_lib', 2), ('B02_organic/sh_geti_lib', 6), ('B02_organic/sh_puts_lib', 5), ('B02_organic/str_dups_lib', 2), ('B02_organic/str_put_lib', 2)]
+V5 exe: 548 cặp, trạng thái {'done': 548}, vector đã so 4878, cặp có vector lệch 3, vector lệch 43, vector không quan sát được (D1) 0
+   B01_synthetic/027_ctype_ascii/codex-gpt54: 1/21 ['test04.json']
+   B01_synthetic/027_ctype_ascii/c2saferrust: 21/21 ['test01.json', 'test02.json', 'test03.json', 'test04.json', 'test05.json']
+   B01_synthetic/027_ctype_ascii/smartc2rust: 21/21 ['test01.json', 'test02.json', 'test03.json', 'test04.json', 'test05.json']
+   không xong: []
+V5 lib: 1264 cặp, trạng thái {'done': 1264}, vector đã so 10391, cặp có vector lệch 2, vector lệch 21, vector không quan sát được (D1) 0
+   B01_synthetic/027_ctype_ascii_lib/kiro: 1/20 ['test04.json']
+   B01_synthetic/027_ctype_ascii_lib/c2saferrust: 20/20 ['test01.json', 'test02.json', 'test03.json', 'test04.json', 'test05.json']
+   không xong: []

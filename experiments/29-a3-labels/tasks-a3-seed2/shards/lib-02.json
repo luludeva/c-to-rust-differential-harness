@@ -1,0 +1,21 @@
+{
+ "shard": "lib-02",
+ "kind": "lib",
+ "n": 6,
+ "keys": [
+  "a3-seed2/lib/B02_organic/encode_base64_lib/c2saferrust/m0",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/c2saferrust/m1",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/c2saferrust/m8",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/c2saferrust/m10",
+  "a3-seed2/lib/B01_organic/gaussian_kernel_lib/codex-gpt54/m1",
+  "a3-seed2/lib/B01_organic/gaussian_kernel_lib/codex-gpt54/m2"
+ ],
+ "tasks": [
+  "lib/a3-seed2__lib__B02_organic__encode_base64_lib__c2saferrust__m0.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__c2saferrust__m1.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__c2saferrust__m8.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__c2saferrust__m10.json",
+  "lib/a3-seed2__lib__B01_organic__gaussian_kernel_lib__codex-gpt54__m1.json",
+  "lib/a3-seed2__lib__B01_organic__gaussian_kernel_lib__codex-gpt54__m2.json"
+ ]
+}

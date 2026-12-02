@@ -1,0 +1,184 @@
+{
+ "key": "a3-seed2/lib/B02_organic/aabb_lib/laertes/m10",
+ "kind": "lib",
+ "set": "a3-seed2",
+ "system": "laertes",
+ "bundle": "B02_organic",
+ "case": "aabb_lib",
+ "hcase": "aabb_lib",
+ "id": 10,
+ "identity": {
+  "file": "src/lib.rs",
+  "line": 405,
+  "col": 22,
+  "end": 23,
+  "op": "lit+1",
+  "rep": "2",
+  "before": "return c2Mulvs(a, 1.0f32 / b);",
+  "after": "return c2Mulvs(a, 2.0f32 / b);"
+ },
+ "vector": {
+  "status": "not_killed",
+  "note": "mọi vector gốc mà bản gốc pass thì mutant cũng pass",
+  "base_vector_fails": [],
+  "new_vector_fails": [],
+  "killed_by_vectors": false
+ },
+ "coverage": {
+  "method": "lcov",
+  "n_covered_lines": 458,
+  "note": "theo quy tắc chọn vị trí A3.3, dòng đột biến được ít nhất một vector gốc chạy trên bản dịch gốc (coverage lcov theo dòng; một dòng có nhiều biểu thức thì biểu thức bị đột biến chưa chắc đã chạy)"
+ },
+ "build": {
+  "sha256": "e562961137d4563ae3fbfb45aef8ed1f05d7ef723011b9fdf76aeac827149f21",
+  "rustc_bootstrap": true,
+  "source_dir": "translated",
+  "orig_sha256": "77341a0801d7056a86ca4c5abd3b7750a25c14b8040701574d16d4711760b19a"
+ },
+ "source": {
+  "origin": "corpus",
+  "rust_root": "/root/corpus/harvest/Test-Corpus/laertes/B02_organic/aabb_lib/translated",
+  "file_abs": "/root/corpus/harvest/Test-Corpus/laertes/B02_organic/aabb_lib/translated/src/lib.rs",
+  "line_check": "ok",
+  "enclosing_fn": {
+   "name": "c2Div",
+   "line": 404
+  },
+  "snippet": [
+   "   390 |         }",
+   "   391 |         _ => {",
+   "   392 |             *a = c2V(",
+   "   393 |                 0 as libc::c_int as libc::c_float,",
+   "   394 |                 0 as libc::c_int as libc::c_float,",
+   "   395 |             );",
+   "   396 |             *b = c2V(",
+   "   397 |                 0 as libc::c_int as libc::c_float,",
+   "   398 |                 0 as libc::c_int as libc::c_float,",
+   "   399 |             );",
+   "   400 |         }",
+   "   401 |     };",
+   "   402 | }",
+   "   403 | #[no_mangle]",
+   "   404 | pub extern \"C\" fn c2Div(mut a: c2v, mut b: libc::c_float) -> c2v {",
+   ">> 405 |     return c2Mulvs(a, 1.0f32 / b);",
+   "   406 | }",
+   "   407 | #[no_mangle]",
+   "   408 | pub unsafe extern \"C\" fn c2Norm(mut a: c2v) -> c2v {",
+   "   409 |     return c2Div(a, c2Len(a));",
+   "   410 | }",
+   "   411 | #[no_mangle]",
+   "   412 | pub unsafe extern \"C\" fn c2L(mut s: *mut c2Simplex) -> c2v {",
+   "   413 |     let mut den: libc::c_float = 1.0f32 / (*s).div;",
+   "   414 |     match (*s).count {",
+   "   415 |         1 => return (*s).a.p,",
+   "   416 |         2 => {",
+   "   417 |             return c2Add(",
+   "   418 |                 c2Mulvs((*s).a.p, den * (*s).a.u),",
+   "   419 |                 c2Mulvs((*s).b.p, den * (*s).b.u),",
+   "   420 |             );"
+  ],
+  "mutated_line": "    return c2Mulvs(a, 2.0f32 / b);",
+  "rust_files": [
+   "src/lib.rs"
+  ]
+ },
+ "c": {
+  "test_case_dir": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib/test_case",
+  "files": [
+   "include/lib.h",
+   "src/lib.c"
+  ],
+  "function": {
+   "name": "c2Div",
+   "file": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib/test_case/src/lib.c",
+   "start": 337,
+   "end": 339,
+   "lines": [
+    "   337 | c2v c2Div(c2v a, float b) {",
+    "   338 | \treturn c2Mulvs(a, 1.0f / b);",
+    "   339 | }"
+   ],
+   "truncated": false,
+   "n_candidates": 1
+  },
+  "match": "exact",
+  "note": null
+ },
+ "runner": {
+  "tractor_case_dir": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib",
+  "n_vectors": 5,
+  "vectors": [
+   "1.json",
+   "2.json",
+   "3.json",
+   "4.json",
+   "5.json"
+  ],
+  "runner_main": "/root/corpus/tractor/Public-Tests/B02_organic/aabb_lib/runner/src/main.rs",
+  "runner_main_text": [
+   "// © 2026 Massachusetts Institute of Technology",
+   "// MIT License",
+   "",
+   "#![cfg_attr(fuzzing, no_main)]",
+   "",
+   "use cando2::*;",
+   "",
+   "harness! {",
+   "    state: {",
+   "        min_x: f32,",
+   "        min_y: f32,",
+   "        max_x: f32,",
+   "        max_y: f32,",
+   "        returns: i32,",
+   "    },",
+   "",
+   "    signature: unsafe extern \"C\" fn(f32, f32, f32, f32) -> i32,",
+   "",
+   "    fn run(&mut self) {",
+   "        self.returns = unsafe {",
+   "            (*SYMBOL)(",
+   "                self.min_x,",
+   "                self.min_y,",
+   "                self.max_x,",
+   "                self.max_y,",
+   "            )",
+   "        };",
+   "    }",
+   "}",
+   ""
+  ],
+  "library": "aabb_lib",
+  "symbol": null,
+  "example_lib_state_in": {
+   "min_x": 0.0,
+   "min_y": 0.0,
+   "max_x": 0.0,
+   "max_y": 0.0,
+   "returns": 0
+  },
+  "domain": "state lib_state_in theo khối state của runner (kiểu từng trường); runner từ chối đọc vector (số ngoài miền kiểu, lỗi serde_json) là invalid_input: input bị bỏ, không phải divergence; runner gọi hàm qua FFI, so state sau lời gọi",
+  "timeout_s": 10,
+  "build_profile": "cargo build --release (debug_assertions tắt; overflow-checks tắt trừ khi Cargo.toml bật)"
+ },
+ "cargo_toml": [
+  "[workspace]",
+  "members = [",
+  "]",
+  "[package]",
+  "name = \"driver\"",
+  "authors = [\"C2Rust\"]",
+  "version = \"0.0.0\"",
+  "publish = false",
+  "edition = \"2021\"",
+  "autobins = false",
+  "",
+  "[lib]",
+  "name = \"aabb_lib\"",
+  "path = \"lib.rs\"",
+  "crate-type = [\"cdylib\"]",
+  "[dependencies]",
+  "libc = \"0.2\"",
+  "",
+  ""
+ ]
+}

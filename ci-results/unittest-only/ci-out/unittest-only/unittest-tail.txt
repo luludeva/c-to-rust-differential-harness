@@ -1,0 +1,60 @@
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/040_sphincs_PQCgenKAT_sign_shake_256s_robust/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/041_sphincs_PQCgenKAT_sign_haraka_128f_simple/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/042_sphincs_PQCgenKAT_sign_haraka_128f_robust/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/043_sphincs_PQCgenKAT_sign_haraka_128s_simple/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/044_sphincs_PQCgenKAT_sign_haraka_128s_robust/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/045_sphincs_PQCgenKAT_sign_haraka_192f_simple/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/046_sphincs_PQCgenKAT_sign_haraka_192f_robust/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/047_sphincs_PQCgenKAT_sign_haraka_192s_simple/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/048_sphincs_PQCgenKAT_sign_haraka_192s_robust/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/049_sphincs_PQCgenKAT_sign_haraka_256f_simple/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/050_sphincs_PQCgenKAT_sign_haraka_256f_robust/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/051_sphincs_PQCgenKAT_sign_haraka_256s_simple/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/rq2.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/corpus/harvest/Test-Corpus/codex-gpt54/P01_sphincs_plus/052_sphincs_PQCgenKAT_sign_haraka_256s_robust/translated/result.json' mode='r' encoding='UTF-8'>
+  if os.path.exists(rj): return json.load(open(rj)).get('error')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/tests/test_main_run.py:242: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/mr-0d8gv39v/rq2-dryrun/manifest.json' mode='r' encoding='UTF-8'>
+  p = json.load(open(f'{out}/manifest.json'))['params']
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_coverage (tests.test_main_run.Sample.test_coverage) ... ok
+test_deterministic_and_order_free (tests.test_main_run.Sample.test_deterministic_and_order_free) ... ok
+test_real_p_rep_exe (tests.test_main_run.Sample.test_real_p_rep_exe) ... /home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/pairs.py:13: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/actions-runner/_work/code-translation/code-translation/experiments/02-harvest-repro/results/census-exe-ec2.jsonl' mode='r' encoding='UTF-8'>
+  return [json.loads(l) for l in open(p)] if p and os.path.exists(p) else []
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/actions-runner/_work/code-translation/code-translation/harness/pairs.py:13: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/actions-runner/_work/code-translation/code-translation/experiments/02-harvest-repro/results/recheck-timeout-ec2.jsonl' mode='r' encoding='UTF-8'>
+  return [json.loads(l) for l in open(p)] if p and os.path.exists(p) else []
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_errors (tests.test_main_run.Theta.test_errors) ... ok
+test_levels (tests.test_main_run.Theta.test_levels) ... ok
+
+----------------------------------------------------------------------
+Ran 471 tests in 60.027s
+
+OK (skipped=3)

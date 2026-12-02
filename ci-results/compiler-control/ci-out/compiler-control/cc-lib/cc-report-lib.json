@@ -1,0 +1,28 @@
+{
+ "kind": "lib",
+ "status": "đạt",
+ "cases": 10,
+ "excluded": [
+  {
+   "key": "B01_synthetic/001_helloworld_lib",
+   "reason": "no_input_fields"
+  }
+ ],
+ "excluded_not_allowed": [],
+ "build_check_failed": [],
+ "totals": {
+  "inputs": 18032,
+  "verdict_match": 17746,
+  "div_raw": 286,
+  "div_retained": 0,
+  "div_san_ub": 286,
+  "div_unstable": 286,
+  "verdict_div": 286
+ },
+ "div_raw": 286,
+ "div_on_ub_inputs": 286,
+ "retained": 0,
+ "pending_g_code": [],
+ "coded": [],
+ "codes_file": null
+}

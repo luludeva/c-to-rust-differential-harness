@@ -1,0 +1,45 @@
+{
+ "killed_after": [
+  "B02_organic/qmath/s0"
+ ],
+ "keys_A": [
+  "B02_organic/qmath/s0",
+  "B02_synthetic/static_vars_fpts/s0"
+ ],
+ "keys_B": [
+  "B02_organic/qmath/s0",
+  "B02_synthetic/static_vars_fpts/s0"
+ ],
+ "duplicate_keys_B": false,
+ "case_records_equal": {
+  "B02_synthetic/static_vars_fpts/s0": true,
+  "B02_organic/qmath/s0": true
+ },
+ "div_files_A": [
+  "B02_organic__qmath__s0.capsens.jsonl.gz",
+  "B02_organic__qmath__s0.jsonl.gz",
+  "B02_organic__qmath__s0.memlimit.jsonl.gz",
+  "B02_synthetic__static_vars_fpts__s0.capsens.jsonl.gz",
+  "B02_synthetic__static_vars_fpts__s0.jsonl.gz",
+  "B02_synthetic__static_vars_fpts__s0.memlimit.jsonl.gz"
+ ],
+ "div_files_B": [
+  "B02_organic__qmath__s0.capsens.jsonl.gz",
+  "B02_organic__qmath__s0.jsonl.gz",
+  "B02_organic__qmath__s0.memlimit.jsonl.gz",
+  "B02_synthetic__static_vars_fpts__s0.capsens.jsonl.gz",
+  "B02_synthetic__static_vars_fpts__s0.jsonl.gz",
+  "B02_synthetic__static_vars_fpts__s0.memlimit.jsonl.gz"
+ ],
+ "div_files_equal": {
+  "B02_organic__qmath__s0.capsens.jsonl.gz": true,
+  "B02_organic__qmath__s0.jsonl.gz": true,
+  "B02_synthetic__static_vars_fpts__s0.capsens.jsonl.gz": true,
+  "B02_synthetic__static_vars_fpts__s0.jsonl.gz": true
+ },
+ "side_files_equal": {
+  "B02_synthetic__static_vars_fpts__s0.memlimit.jsonl.gz": true,
+  "B02_organic__qmath__s0.memlimit.jsonl.gz": true
+ },
+ "pass": true
+}

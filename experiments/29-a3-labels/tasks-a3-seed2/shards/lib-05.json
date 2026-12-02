@@ -1,0 +1,19 @@
+{
+ "shard": "lib-05",
+ "kind": "lib",
+ "n": 5,
+ "keys": [
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gemini-3.1-pro-preview/m1",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gemini-3.1-pro-preview/m2",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gemini-3.1-pro-preview/m7",
+  "a3-seed2/lib/B02_synthetic/memchra2_lib/gemini-3.1-pro-preview/m9",
+  "a3-seed2/lib/B01_organic/gaussian_kernel_lib/gpt-5.4/m0"
+ ],
+ "tasks": [
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gemini-3.1-pro-preview__m1.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gemini-3.1-pro-preview__m2.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gemini-3.1-pro-preview__m7.json",
+  "lib/a3-seed2__lib__B02_synthetic__memchra2_lib__gemini-3.1-pro-preview__m9.json",
+  "lib/a3-seed2__lib__B01_organic__gaussian_kernel_lib__gpt-5.4__m0.json"
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "kind": "exe",
+ "C": {
+  "i_unconfirmed": [],
+  "ii_caught_labelled_equivalent": [],
+  "status": "đạt"
+ },
+ "D": {
+  "k": 6,
+  "n": 6,
+  "u": 0,
+  "rate": 1.0,
+  "interval_plan": [
+   1.0,
+   1.0
+  ],
+  "interval_exp07": [
+   1.0,
+   1.0
+  ],
+  "n_ne_not_caught": 0,
+  "n_equiv_not_caught": 10,
+  "note": "k: bắt qua xác nhận, nhãn khác DEAD, EQ, EQ-ENV, EQ-UB"
+ },
+ "denominators": {
+  "pairs": 8,
+  "pairs_done": 8,
+  "mutants_tried": 95,
+  "mutants_built": 92,
+  "status:killed_by_vectors": 76,
+  "killed_by_vectors": 76,
+  "status:not_built": 3,
+  "status:scan": 16
+ },
+ "excluded_pairs": [],
+ "scanned_without_label": [],
+ "crosscheck_mismatch": [],
+ "labels_sha256": "317ae6f118a78004188d77adc551fd95ef782aead2a8ad9edd1d5acbcfb084ef"
+}

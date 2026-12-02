@@ -1,0 +1,26 @@
+# Kiểm secret RESULTS_PUSH_TOKEN và cách đẩy của bước Publish (runner-jobs.yml) trên runner GitHub, không đụng máy đo.
+# Kích hoạt: push nhánh pat-check/**. Đẩy một commit rỗng lên results/pat-check bằng đúng lệnh git của bước Publish.
+name: pat-check
+on:
+  push:
+    branches: ['pat-check/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push bằng PAT
+        shell: bash
+        env:
+          PUSH_TOKEN: ${{ secrets.RESULTS_PUSH_TOKEN }}
+        run: |
+          [ -n "${PUSH_TOKEN:-}" ] || { echo "THIẾU secret RESULTS_PUSH_TOKEN"; exit 1; }
+          git config user.name "thesis-runner"; git config user.email "thesis-runner@users.noreply.github.com"
+          git commit -q --allow-empty -m "pat-check $(date -u +%FT%TZ)"
+          AUTH=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
+          git -c http.https://github.com/.extraheader= -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            push -f "https://github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/results/pat-check"
+          echo "PAT đẩy được"

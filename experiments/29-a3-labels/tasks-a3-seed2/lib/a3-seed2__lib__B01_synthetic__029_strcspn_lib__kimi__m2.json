@@ -1,0 +1,168 @@
+{
+ "key": "a3-seed2/lib/B01_synthetic/029_strcspn_lib/kimi/m2",
+ "kind": "lib",
+ "set": "a3-seed2",
+ "system": "kimi",
+ "bundle": "B01_synthetic",
+ "case": "029_strcspn_lib",
+ "hcase": "029_strcspn_lib",
+ "id": 2,
+ "identity": {
+  "file": "src/lib.rs",
+  "line": 16,
+  "col": 18,
+  "end": 19,
+  "op": "lit+1",
+  "rep": "1",
+  "before": "let mut len = 0;",
+  "after": "let mut len = 1;"
+ },
+ "vector": {
+  "status": "not_killed",
+  "note": "mọi vector gốc mà bản gốc pass thì mutant cũng pass",
+  "base_vector_fails": [],
+  "new_vector_fails": [],
+  "killed_by_vectors": false
+ },
+ "coverage": {
+  "method": "lcov",
+  "n_covered_lines": 16,
+  "note": "theo quy tắc chọn vị trí A3.3, dòng đột biến được ít nhất một vector gốc chạy trên bản dịch gốc (coverage lcov theo dòng; một dòng có nhiều biểu thức thì biểu thức bị đột biến chưa chắc đã chạy)"
+ },
+ "build": {
+  "sha256": "34059b0b32391d2d74fca82d706458eb5a6262c7a77c370b4188969cdbef2087",
+  "rustc_bootstrap": false,
+  "source_dir": "translated",
+  "orig_sha256": "1796d01406fac0404c86f2efc7bf5f45176ed1901aa89081cde64336d971f37e"
+ },
+ "source": {
+  "origin": "corpus",
+  "rust_root": "/root/corpus/harvest/Test-Corpus/kimi/B01_synthetic/029_strcspn_lib/translated",
+  "file_abs": "/root/corpus/harvest/Test-Corpus/kimi/B01_synthetic/029_strcspn_lib/translated/src/lib.rs",
+  "line_check": "ok",
+  "enclosing_fn": {
+   "name": "driver",
+   "line": 5
+  },
+  "snippet": [
+   "    1 | use std::ffi::{CStr, c_char};",
+   "    2 | use std::os::raw::c_char as c_char_type;",
+   "    3 | ",
+   "    4 | #[unsafe(no_mangle)]",
+   "    5 | pub extern \"C\" fn driver(s1: *const c_char_type, s2: *const c_char_type) {",
+   "    6 |     let s1_str = unsafe {",
+   "    7 |         CStr::from_ptr(s1)",
+   "    8 |     };",
+   "    9 |     let s2_str = unsafe {",
+   "   10 |         CStr::from_ptr(s2)",
+   "   11 |     };",
+   "   12 |     ",
+   "   13 |     let s1_bytes = s1_str.to_bytes();",
+   "   14 |     let s2_bytes = s2_str.to_bytes();",
+   "   15 |     ",
+   ">> 16 |     let mut len = 0;",
+   "   17 |     for (i, &c) in s1_bytes.iter().enumerate() {",
+   "   18 |         if s2_bytes.contains(&c) {",
+   "   19 |             len = i;",
+   "   20 |             break;",
+   "   21 |         }",
+   "   22 |         len = i + 1;",
+   "   23 |     }",
+   "   24 |     ",
+   "   25 |     println!(\"{}\", len);",
+   "   26 | }"
+  ],
+  "mutated_line": "    let mut len = 1;",
+  "rust_files": [
+   "src/lib.rs"
+  ]
+ },
+ "c": {
+  "test_case_dir": "/root/corpus/tractor/Public-Tests/B01_synthetic/029_strcspn_lib/test_case",
+  "files": [
+   "include/driver.h",
+   "src/driver.c"
+  ],
+  "function": {
+   "name": "driver",
+   "file": "/root/corpus/tractor/Public-Tests/B01_synthetic/029_strcspn_lib/test_case/src/driver.c",
+   "start": 9,
+   "end": 11,
+   "lines": [
+    "    9 | void driver(const char *s1, const char *s2) {",
+    "   10 |     printf(\"%zu\\n\", strcspn(s1, s2));",
+    "   11 | }"
+   ],
+   "truncated": false,
+   "n_candidates": 1
+  },
+  "match": "exact",
+  "note": null
+ },
+ "runner": {
+  "tractor_case_dir": "/root/corpus/tractor/Public-Tests/B01_synthetic/029_strcspn_lib",
+  "n_vectors": 6,
+  "vectors": [
+   "test01.json",
+   "test02.json",
+   "test03.json",
+   "test04.json",
+   "test05.json",
+   "test06.json"
+  ],
+  "runner_main": "/root/corpus/tractor/Public-Tests/B01_synthetic/029_strcspn_lib/runner/src/main.rs",
+  "runner_main_text": [
+   "// © 2026 Massachusetts Institute of Technology",
+   "// MIT License",
+   "",
+   "#![cfg_attr(fuzzing, no_main)]",
+   "",
+   "use cando2::*;",
+   "",
+   "harness! {",
+   "    state: {",
+   "        s1: CString,",
+   "        s2: CString",
+   "    },",
+   "    library: \"driver\",",
+   "    symbol: \"driver\",",
+   "    signature: unsafe extern \"C\" fn(*const c_char, *const c_char),",
+   "",
+   "    fn run(&mut self) {",
+   "        unsafe {",
+   "            (*SYMBOL)(",
+   "                self.s1.as_ptr(),",
+   "                self.s2.as_ptr()",
+   "            )",
+   "        };",
+   "    }",
+   "}",
+   "",
+   ""
+  ],
+  "library": "driver",
+  "symbol": "driver",
+  "example_lib_state_in": {
+   "s1": "foobar",
+   "s2": "abcd"
+  },
+  "domain": "state lib_state_in theo khối state của runner (kiểu từng trường); runner từ chối đọc vector (số ngoài miền kiểu, lỗi serde_json) là invalid_input: input bị bỏ, không phải divergence; runner gọi hàm qua FFI, so state sau lời gọi",
+  "timeout_s": 10,
+  "build_profile": "cargo build --release (debug_assertions tắt; overflow-checks tắt trừ khi Cargo.toml bật)"
+ },
+ "cargo_toml": [
+  "[package]",
+  "name = \"driver\"",
+  "version = \"0.1.0\"",
+  "edition = \"2024\"",
+  "",
+  "[lib]",
+  "name = \"driver\"",
+  "crate-type = [\"cdylib\"]",
+  "",
+  "[dependencies]",
+  "",
+  "[workspace]",
+  ""
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "killed_after": [
+  "B01_synthetic/029_strcspn_lib/s0"
+ ],
+ "keys_A": [
+  "B01_synthetic/029_strcspn_lib/s0",
+  "B02_synthetic/memchra2_lib/s0"
+ ],
+ "keys_B": [
+  "B01_synthetic/029_strcspn_lib/s0",
+  "B02_synthetic/memchra2_lib/s0"
+ ],
+ "duplicate_keys_B": false,
+ "case_records_equal": {
+  "B01_synthetic/029_strcspn_lib/s0": true,
+  "B02_synthetic/memchra2_lib/s0": true
+ },
+ "div_files_A": [
+  "B01_synthetic__029_strcspn_lib__s0.capsens.jsonl.gz",
+  "B01_synthetic__029_strcspn_lib__s0.exact.jsonl.gz",
+  "B01_synthetic__029_strcspn_lib__s0.jsonl.gz",
+  "B01_synthetic__029_strcspn_lib__s0.memlimit.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.capsens.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.exact.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.memlimit.jsonl.gz"
+ ],
+ "div_files_B": [
+  "B01_synthetic__029_strcspn_lib__s0.capsens.jsonl.gz",
+  "B01_synthetic__029_strcspn_lib__s0.exact.jsonl.gz",
+  "B01_synthetic__029_strcspn_lib__s0.jsonl.gz",
+  "B01_synthetic__029_strcspn_lib__s0.memlimit.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.capsens.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.exact.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.jsonl.gz",
+  "B02_synthetic__memchra2_lib__s0.memlimit.jsonl.gz"
+ ],
+ "div_files_equal": {
+  "B02_synthetic__memchra2_lib__s0.jsonl.gz": true,
+  "B02_synthetic__memchra2_lib__s0.capsens.jsonl.gz": true,
+  "B01_synthetic__029_strcspn_lib__s0.capsens.jsonl.gz": true,
+  "B01_synthetic__029_strcspn_lib__s0.jsonl.gz": true
+ },
+ "side_files_equal": {
+  "B01_synthetic__029_strcspn_lib__s0.exact.jsonl.gz": true,
+  "B02_synthetic__memchra2_lib__s0.memlimit.jsonl.gz": true,
+  "B01_synthetic__029_strcspn_lib__s0.memlimit.jsonl.gz": true,
+  "B02_synthetic__memchra2_lib__s0.exact.jsonl.gz": true
+ },
+ "pass": true
+}
