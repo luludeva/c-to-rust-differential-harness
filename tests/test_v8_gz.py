@@ -5,6 +5,8 @@ from harness.record import compress_files
 from harness.rq1 import case_files
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if not os.path.exists(f'{REPO}/experiments/17-v8-resume/scripts/v8.py'):
+    raise unittest.SkipTest('needs files of an earlier experiment that this snapshot does not include')
 _s = importlib.util.spec_from_file_location('v8_exp17', f'{REPO}/experiments/17-v8-resume/scripts/v8.py')
 V8 = importlib.util.module_from_spec(_s); _s.loader.exec_module(V8)
 

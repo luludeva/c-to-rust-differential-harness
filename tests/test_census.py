@@ -48,6 +48,8 @@ def _old_modules():
             else: os.environ[k] = v
 
 
+if not os.path.exists(f'{REPO}/experiments/05-library-spike/scripts/spike_lib.py'):
+    raise unittest.SkipTest('needs files of an earlier experiment that this snapshot does not include')
 CL, RL, C7 = _old_modules()
 
 

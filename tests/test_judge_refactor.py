@@ -208,7 +208,8 @@ _GZ_HDR = re.compile(r'H4sIAAAAAAA[A-Za-z0-9+/]{2}')
 
 
 def _cmp(s):
-    return _GZ_HDR.sub('H4sIAAAAAAA??', s)
+    # kích thước file nén phụ thuộc bản zlib của Python (3.13 khác 3.12), không thuộc hành vi judge
+    return re.sub(r'"gz_bytes": \d+', '"gz_bytes": ?', _GZ_HDR.sub('H4sIAAAAAAA??', s))
 
 
 class Golden(unittest.TestCase):

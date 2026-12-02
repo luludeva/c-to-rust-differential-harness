@@ -42,6 +42,7 @@ def make_crate(root, nested=False, feature=False):
 def keyset(sites): return sorted(sites)
 
 
+@unittest.skipUnless(os.path.exists(f'{REPO}/experiments/04-coverage-pilot/scripts/mutants_v1.py'), 'needs files of an earlier experiment that this snapshot does not include')
 class Vendored(unittest.TestCase):
     """Khối chép phải trùng nguyên văn nguồn thí nghiệm (VENDOR-mutants.md)."""
     SRC = {MV: 'experiments/04-coverage-pilot/scripts/mutants_v1.py', ML: 'experiments/07-library-controls/scripts/mutants_lib.py',
@@ -147,6 +148,7 @@ class Seeds(unittest.TestCase):
         self.assertNotEqual(lib, [s for s in M.ordered_sites('lib', self.wd, allc, 1) if (s[0], s[1] + 1) in cov])
 
 
+@unittest.skipUnless(os.path.exists(M.EXP08['exe']), 'needs files of an earlier experiment that this snapshot does not include')
 class Prior(unittest.TestCase):
     def test_prior_keys_loaded(self):
         k08 = M.prior_keys('exe', ('seed1',))
@@ -196,6 +198,7 @@ class Pairs(unittest.TestCase):
             sub = M.set_pairs('a3-seed2', kind, ['codex-gpt54'])
             self.assertTrue(sub); self.assertEqual({p['system'] for p in sub}, {'codex-gpt54'})
 
+    @unittest.skipUnless(os.path.exists(M.EXP08['exe']), 'needs files of an earlier experiment that this snapshot does not include')
     def test_a7_pairs_as_exp08(self):
         for kind, n in (('exe', 9), ('lib', 23)):
             ps = M.set_pairs('a7-seed1', kind)

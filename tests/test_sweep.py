@@ -356,6 +356,7 @@ class Rule(unittest.TestCase):
         r = SW.kind_selection(out, 'exe')
         self.assertEqual((r['status'], r['anomalies']['x10']), ('anomalies', ['x10/p: phase_r_case_missing']))
 
+    @unittest.skipUnless(os.path.exists(os.path.join(SW.REPO, 'experiments/11-rq1-timing/scripts/estimate.py')), 'needs files of an earlier experiment that this snapshot does not include')
     def test_estimate_mechanical_fix(self):
         out = tempfile.mkdtemp()
         for L, sec in (('x1', 10), ('x3', 30), ('x10', 100)):
@@ -386,6 +387,7 @@ class A7Cmd(unittest.TestCase):
         R.assert_not_called()
         self.assertTrue(os.path.exists(f'{fx.d}/out/identity-check-exe.json'))
 
+    @unittest.skipUnless(SW.criteria_commit(), 'needs the git history of the development repository')
     def test_a7_flow(self):
         fx = Fixture('exe'); fake, pairs = exe_setup(fx)
         with _Patched(exe_patches(fake, pairs)), mock.patch.object(SW.MU, 'check_identity', return_value=[dict(status='identical')]), \
@@ -531,6 +533,7 @@ if __name__ == '__main__':
 
 class LabelsCommit(unittest.TestCase):
     """Nhãn A3 ở nhánh cấu hình; khoá khi nội dung file bằng đúng blob 'commit:đường dẫn'."""
+    @unittest.skipUnless(os.path.exists(os.path.join(SW.REPO, 'CLAUDE.md')), 'needs a file of the development repository')
     def test_blob_match(self):
         import subprocess as sp, tempfile as tf
         from harness import sweep as SW

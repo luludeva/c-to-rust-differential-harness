@@ -11,3 +11,4 @@ writing/*.out
 writing/*.toc
 writing/*.xdv
 writing/main.pdf
+out/

@@ -25,6 +25,7 @@ def avail(b, c): return os.path.isdir(f'{T}/{b}/{c}')
 
 
 class Gen(unittest.TestCase):
+    @unittest.skipUnless(os.path.exists(f'{REPO}/experiments/08-harness-v2/scripts/harness_v2_exe.py'), 'needs files of an earlier experiment that this snapshot does not include')
     def test_exe_deterministic_and_parity(self):
         old = load_exp('harness_v2_exe_old', f'{REPO}/experiments/08-harness-v2/scripts/harness_v2_exe.py')
         v0 = load_exp('diffharness_v0_old', f'{REPO}/experiments/04-coverage-pilot/scripts/diffharness_v0.py')

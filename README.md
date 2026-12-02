@@ -9,6 +9,7 @@ Every number reported in the thesis is computed by the scripts in `writing/scrip
 |---|---|
 | `harness/` | The differential testing harness (Section 3.3 of the thesis): builds, execution lanes, comparison, evidence rules, records, metrics |
 | `tests/` | Unit tests of the harness |
+| `demo.sh`, `Dockerfile` | Run of the harness on one case, and an environment for it |
 | `ci/`, `.github/workflows/` | Job definitions of the main run and of the validation checks, and the workflow that ran them on the measurement machines |
 | `ci-results/` | Result files of the CI jobs whose outputs the thesis reports (environment, unit tests, validation checks, budget calibration); `ci-results/refs.json` gives the commit of each job's result branch, and `ci-results/code-at-commit/` the job files at the commits that ran the main run |
 | `experiments/<nn>-<name>/` | Scripts (`scripts/`), inputs (`data/`) and result files (`results/`) of each experiment |
@@ -34,22 +35,64 @@ Every number reported in the thesis is computed by the scripts in `writing/scrip
 | `42-sweep-a7` | Seeded faults detected at three budget levels on the pilot cases (Appendix A.5) |
 | `43-r9-full-review` | Author's reading of the remaining inspected items (Section 5.3) |
 
-## Reproducing the reported numbers
+## Rerunning the program
 
-Requirements: Python 3.11 or later, and TeX Live with XeLaTeX and latexmk.
+Three things can be rerun from this repository. All commands are run from the root of a clone.
+
+| What | Command | Needs | Time |
+|---|---|---|---|
+| Every number and table of the thesis, and the thesis PDF | `./reproduce.sh` | Python 3.11+, TeX Live (XeLaTeX, latexmk) | under 1 minute |
+| Unit tests of the harness | `python3 -m unittest discover -s tests -t .` | Linux toolchain below | about 1 minute |
+| The harness on one case of the corpus | `./demo.sh` (or `./demo.sh lib`, `./demo.sh rq2`) | Linux toolchain below, network | 2 to 6 minutes |
+
+### With Docker (any host)
 
 ```
-./reproduce.sh
+docker build -t c2rust-harness .
+docker run --rm c2rust-harness python3 -m unittest discover -s tests -t .
+docker run --rm c2rust-harness ./demo.sh
 ```
 
-The script regenerates every macro file in `writing/generated/` from the result files of this repository and builds `writing/main.pdf`.
+### On Ubuntu 24.04
+
+```
+sudo apt-get update
+sudo apt-get install -y git curl python3 build-essential clang libclang-rt-18-dev cmake ninja-build afl++ binutils
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.97.0
+. "$HOME/.cargo/env"
+git clone https://github.com/luludeva/c-to-rust-differential-harness && cd c-to-rust-differential-harness
+python3 -m unittest discover -s tests -t .
+./demo.sh
+```
+
+For `./reproduce.sh`: `sudo apt-get install -y python3 latexmk texlive-xetex texlive-latex-extra texlive-science texlive-fonts-recommended fonts-texgyre`.
+
+### What to expect
+
+- `./reproduce.sh` regenerates every macro file in `writing/generated/` from the result files of this repository and builds
+  `writing/main.pdf` (90 pages), the same text as the submitted thesis.
+- The unit tests end with `OK`. About 55 tests are skipped: they need the full corpus, the measurement machine, the git history of
+  the development repository, or files of earlier experiments that this snapshot does not include. The job definitions in `ci/jobs/`
+  list the test modules under the names they had when the jobs ran on the measurement machine (`ci-results/unittest-only/`);
+  17 modules were renamed in this snapshot.
+- `./demo.sh` clones the two pinned repositories below (only the files of one case), builds the C program and the published
+  translations, generates inputs with AFL++, runs every translation against the C program, applies the evidence rules, and prints a
+  table with one row per translation. On the executable case `B02_synthetic/macrodepth_add_5`, the translations of Claude Code,
+  Gemini 3.1 Pro, GPT-5.4 and Kiro have a retained divergence and that of Codex (GPT-5.4) has none. The script also prints the
+  divergence of GPT-5.4 discussed in Section 4.1: on the arguments `"" "2"` the C program exits with status 0 and the translation
+  prints its usage and exits with status 2.
+- `./demo.sh lib` runs the library case `B02_organic/decode_base64_lib` (the translation of Kimi has a retained divergence), and
+  `./demo.sh rq2` replays the test-stage rejections of `B01_synthetic/002_stdin_echo` (every rejection is supported by a behavioral
+  disagreement).
+- The demo is a dry run: one seed and the base budget. The main run used three seeds and the budget of Appendix A.5, so its counts
+  differ from those of a dry run. Results are written to `out/`.
 
 ## Pinned external artifacts
 
 - TRACTOR Public Test Corpus: `DARPA-TRACTOR-Program/PUBLIC-Test-Corpus`, commit `37960ee08a7c644ee66e29855eca33903f702e67`
 - Published translations and decisions: `UW-HARVEST/harvest-agentic-translate-results`, commit `38352c21068c8ebcf58457ee246cd97feefeea86`
 
-Running the harness itself requires clones of both repositories at these commits, Clang, Rust, AFL++ and the sanitizer runtimes (versions in Appendix A.1 of the thesis).
+`ci/setup-corpus.sh` clones both repositories at these commits; `./demo.sh` calls it for one case. Versions of the tools of the main run are in Appendix A.1 of the thesis.
 
 ## Scope of this repository
 
