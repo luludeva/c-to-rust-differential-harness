@@ -1,6 +1,6 @@
 \thispagestyle{plain}
 \begin{center}
-{\fontsize{13}{16}\selectfont\bfseries LIST OF ABBREVIATIONS}
+{\fontsize{13}{16}\selectfont\bfseries LIST OF SYMBOLS AND ABBREVIATIONS}
 \end{center}
 \vspace{1em}
 
@@ -22,6 +22,28 @@ UB   & Undefined Behavior \\
 UBSan & UndefinedBehaviorSanitizer \\
 UTF-8 & 8-bit Unicode Transformation Format \\
 vCPU & Virtual central processing unit \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1.5em}
+\noindent\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$A$ & Test-stage rejections with a complete replay that are supported by a behavioral difference \\
+$D$ & Fully re-evaluated acceptances with a retained divergence \\
+$F$ & Unsupported rejections: every failing vector agrees with the C program \\
+$L_P$, $L_R$ & Unresolved acceptances; unresolved test-stage rejections \\
+$L^{*}_{P}$, $L^{*}_{R}$ & Open decisions: acceptances in $L_P$ without a recorded retained divergence; rejections in $L_R$ without a failing vector that differs \\
+$M$ & Case--system pairs with no released translation \\
+$\mathit{na}$ & Not adjudicable rejections \\
+$N_{\mathit{NB}}$, $N_{\mathit{U}}$ & Translations in $D$ classified as non-benign; as undecided \\
+$P_0$ & Study population: pairs of a non-pilot case and a system \\
+$P_{\mathit{acc}}$ & Accepted pairs \\
+$P_{\mathit{test}}$ & Fully re-evaluated acceptances \\
+$R_0$, $R_0^{\mathit{test}}$ & Rejected pairs; pairs rejected at the test stage \\
+$R_{\mathit{test}}$ & Test-stage rejections with a complete replay \\
+$s$, $s_{\mathit{low}}$, $s_{\mathit{up}}$ & Published success rate; lower and upper ends of the reclassified rate \\
 \bottomrule
 \end{tabularx}
 \clearpage

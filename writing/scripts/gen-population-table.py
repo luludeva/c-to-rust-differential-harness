@@ -17,10 +17,10 @@ LIB = f'{ROOT}/experiments/06-library-census/results/census-lib.jsonl'
 OUT = f'{ROOT}/writing/generated/tab-m-population.tex'
 # Thứ tự và tên hiển thị theo §3.2 đoạn 1; nhóm rule-based / LLM-assisted theo Schesch & Ernst tr. 2
 
-GROUPS = [('Agentic (ACTOR)', [('kiro', 'Kiro'), ('claude', 'Claude Code'), ('codex-gpt54', 'Codex (GPT-5.4)')]),
+GROUPS = [('Agentic', [('kiro', 'Kiro'), ('claude', 'Claude Code'), ('codex-gpt54', 'Codex (GPT-5.4)')]),
           ('Rule-based', [('c2rust', 'C2Rust'), ('laertes', 'Laertes')]),
           ('LLM-assisted', [('c2saferrust', 'C2SaferRust'), ('smartc2rust', 'SmartC2Rust')]),
-          ('One-shot LLM', [('kimi', 'Kimi K2.5'), ('gpt-5.4', 'GPT-5.4'), ('gemini-3.1-pro-preview', 'Gemini 3.1 Pro')])]
+          ('One-shot', [('kimi', 'Kimi K2.5'), ('gpt-5.4', 'GPT-5.4'), ('gemini-3.1-pro-preview', 'Gemini 3.1 Pro')])]
 PUBLISHED_PASS_338 = {'kiro': 325, 'claude': 319, 'codex-gpt54': 244, 'c2rust': 204, 'laertes': 201, 'c2saferrust': 154,
                       'smartc2rust': 40, 'gpt-5.4': 154, 'kimi': 118, 'gemini-3.1-pro-preview': 156}
 COLS = ['P0', 'acc', 'build', 'test', 'M']
@@ -72,7 +72,7 @@ def main():
 \\centering
 \\footnotesize
 \\caption[Study population by system]{{Study population by system, from the decisions recorded in the
-HARVEST results repository. $P_0$: pairs of a non-pilot program and a system;
+HARVEST results repository. $P_0$: pairs of a non-pilot case and a system;
 $P_{{\\mathit{{acc}}}}$: accepted translations; $R_0$: rejected translations,
 split by the stage recorded in \\code{{result.json}}; $M$: pairs with no
 released translation. The counts involve no execution.}}
