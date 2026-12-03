@@ -70,7 +70,7 @@ For `./reproduce.sh`: `sudo apt-get install -y python3 latexmk texlive-xetex tex
 ### What to expect
 
 - `./reproduce.sh` regenerates every macro file in `writing/generated/` from the result files of this repository and builds
-  `writing/main.pdf` (95 pages), the same text as the build of the submitted thesis without the Vietnamese abstract.
+  `writing/main.pdf` (94 pages), the same text as the build of the submitted thesis without the Vietnamese abstract.
 - The unit tests end with `OK`. About 55 tests are skipped: they need the full corpus, the measurement machine, the git history of
   the development repository, or files of earlier experiments that this snapshot does not include. The job definitions in `ci/jobs/`
   list the test modules under the names they had when the jobs ran on the measurement machine (`ci-results/unittest-only/`);
