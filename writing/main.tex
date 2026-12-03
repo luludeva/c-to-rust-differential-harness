@@ -11,6 +11,7 @@
 
 \pagenumbering{gobble}
 \input{frontmatter/01-cover}
+\input{frontmatter/02-title-vi}
 \input{frontmatter/03-title-en}
 \providecommand{\withVNAbstract}{0}
 \ifnum\withVNAbstract=1 \input{frontmatter/04-abstract-vi}\fi
@@ -40,14 +41,14 @@
 \input{v3/05-discussion}
 \input{v3/06-conclusion}
 
+\appendix
+\input{v3/A-settings}
+\input{v3/B-classification}
+
 \bibliographystyle{plain}
 \renewcommand{\bibname}{References}
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{References}
 \bibliography{references}
-
-\appendix
-\input{v3/A-settings}
-\input{v3/B-classification}
 
 \end{document}
