@@ -86,6 +86,11 @@ For `./reproduce.sh`: `sudo apt-get install -y python3 latexmk texlive-xetex tex
   disagreement).
 - The demo is a dry run: one seed and the base budget. The main run used three seeds and the budget of Appendix A.5, so its counts
   differ from those of a dry run. Results are written to `out/`.
+- The harness was built and tested on Linux only. On macOS or Windows, use the Docker commands.
+- Installation and `./demo.sh` need network access: rustup downloads Rust, and `ci/setup-corpus.sh` clones the two pinned
+  repositories.
+- Counts of divergences that are not stable can change by a few between runs, because some inputs give different results from
+  one run to the next. The column of stable divergences without a sanitizer report, and the last column, do not change.
 
 ## Pinned external artifacts
 
