@@ -5,7 +5,7 @@
 
 A 2024 analysis by Google estimates that memory-safety bugs account for approximately 70\% of severe vulnerabilities in large C and C++ codebases~\cite{rebert2024memorysafety}. Against this backdrop, the Defense Advanced Research Projects Agency (DARPA) launched the Translating All C to Rust (TRACTOR) program in 2024 to automate the migration of legacy C software to Rust, aiming to address memory-safety vulnerabilities while preserving program functionality~\cite{darpa-tractor}. Rust is a candidate migration target because its ownership and borrowing mechanisms prevent many such defects in safe code~\cite{rustreference}. However, migrating existing C programs remains challenging, as differences in memory management, pointer semantics, and type systems must be reconciled without altering the behavior on which existing applications depend.
 
-Large language models (LLMs) have opened new possibilities for automating C-to-Rust migration. LLM-based translation systems can generate Rust code from C and iteratively refine it using compilation errors, program analysis, and execution feedback~\cite{nitin2025c2saferrust,shiraishi2026smartc2rust,schesch2026actor}.
+Large language models (LLMs) have opened new possibilities for automating C-to-Rust migration. LLM-based translation systems can generate Rust code from C and iteratively refine it using compilation errors, program analysis, and execution feedback~\cite{nitin2025c2saferrust,schesch2026actor,shiraishi2026smartc2rust}.
 
 \begin{figure}[htbp]
 \centering
@@ -16,7 +16,7 @@ Large language models (LLMs) have opened new possibilities for automating C-to-R
 
 \section{Motivation}\label{sec:intro-motivation}
 
-Nevertheless, generating compilable Rust does not establish that the translation preserves the behavior of its C counterpart. Published evaluations commonly rely on compilation and execution against available test suites, using the resulting PASS/FAIL decisions to assess translation success (Figure~\ref{fig:intro-workflow}). These decisions, however, depend on the inputs exercised and the expectations used to judge them. This raises a question beyond the ability of LLMs to generate Rust code: how reliably do the reported evaluation decisions reflect behavioral agreement between translations and their C counterparts?
+Generating compilable Rust, however, does not establish that the translation preserves the behavior of its C counterpart. Published evaluations commonly rely on compilation and execution against available test suites, using the resulting PASS/FAIL decisions to assess translation success (Figure~\ref{fig:intro-workflow}). These decisions, however, depend on the inputs exercised and the expectations used to judge them. This raises a question beyond the ability of LLMs to generate Rust code: how reliably do the reported evaluation decisions reflect behavioral agreement between translations and their C counterparts?
 
 A concrete example of this limitation appears in Reboot, a recent system for translating C-based language interpreters into safe Rust. Wang et al.\ reported that all six translated interpreters passed 100\% of their provided test suites, yet achieved pass rates ranging from 61.58\% to 91.78\% on separately written validation tests that had not been available during translation~\cite{wang2026reboot} (Figure~\ref{fig:intro-signals}a). These results demonstrate that complete success on an existing test suite can coexist with failures exposed by additional tests. Consequently, a reported PASS provides evidence of success under the evaluated inputs, but does not establish that the translated program preserves the behavior of its C counterpart more generally.
 
@@ -43,13 +43,15 @@ Together, these observations raise concerns about the evidential basis of report
 
 The evidence presented in Section~\ref{sec:intro-motivation} highlights a problem in the evaluation of automated C-to-Rust translation: \textbf{published PASS/FAIL decisions may not fully reflect the behavioral agreement between translated Rust programs and their C counterparts}. The problem addressed in this thesis is therefore to determine how strongly these decisions are supported by independently collected behavioral evidence and how reassessing them changes the interpretation of reported translation success.
 
-To investigate this problem, the thesis examines the translations and evaluation decisions released by Schesch and Ernst~\cite{schesch2026actor} in the HARVEST results repository, using the C programs and test vectors from the TRACTOR Public Test Corpus~\cite{harvest-results,tractor-test-corpus}. The study focuses on the evaluation of LLM-based C-to-Rust translation, while also including the two rule-based translators, C2Rust and Laertes, that the original evaluation reports as baselines on the same corpus. The unit of analysis is the original evaluation decision associated with each case--system pair. The decisions are examined with an independent differential oracle, which compares the behavior of a translation with that of its C program on the same input without reading the expected outputs stored in the tests. The study addresses three research questions:
+To investigate this problem, the thesis examines the translations and evaluation decisions released by Schesch and Ernst~\cite{schesch2026actor} in the HARVEST results repository, using the C programs and test vectors from the TRACTOR Public Test Corpus~\cite{tractor-test-corpus,harvest-results}. The study focuses on the evaluation of LLM-based C-to-Rust translation, while also including the two rule-based translators, C2Rust and Laertes, that the original evaluation reports as baselines on the same corpus. The unit of analysis is the original evaluation decision associated with each case--system pair. The decisions are examined with an independent differential oracle, which compares the behavior of a translation with that of its C program on the same input without reading the expected outputs stored in the tests. The study addresses three research questions:
 
 \begin{description}
 \item[RQ1.] Among the translations accepted by their original evaluation, for what proportion does the independent oracle detect a behavioral divergence from the C program?
 \item[RQ2.] Among the translations rejected at the test stage by their original evaluation, what proportion of the rejection decisions does the independent oracle find unsupported?
 \item[RQ3.] After incorporating the reclassifications supported by the independent oracle, within what interval does each system's success rate over the study population lie, compared with its original rate?
 \end{description}
+
+Correspondingly, the objectives of the thesis are to build an independent differential testing harness for executable programs and library functions, to measure how far behavioral evidence supports the published acceptances (RQ1) and test-stage rejections (RQ2), and to estimate how the resulting reclassifications change the success rate of each system (RQ3).
 
 \section{Research Approach}\label{sec:intro-approach}
 
@@ -81,7 +83,7 @@ Table~\ref{tab:intro-organization} summarizes the content of the remaining chapt
 \begin{table}[!htb]
 \centering
 \small
-\caption{Organization of the thesis.}
+\caption[Organization of the thesis]{Organization of the thesis.}
 \label{tab:intro-organization}
 \begin{tabularx}{\linewidth}{@{}p{0.40\linewidth}X@{}}
 \toprule

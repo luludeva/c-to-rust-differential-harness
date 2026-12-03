@@ -1,7 +1,7 @@
 \chapter{Related Work}
 \label{ch:related-work}
 
-This chapter reviews automated C-to-Rust translation systems and how their translations are evaluated. It examines the evidence each evaluation approach provides about a translation and the limitations of that evidence. It then considers studies that have independently reassessed published results, and from these two strands it derives the research gap that this thesis addresses.
+This chapter reviews automated C-to-Rust translation systems and how their translations are evaluated. It examines the evidence each evaluation approach provides about a translation and the limitations of that evidence. It then considers studies that have independently reassessed published results, and from these two strands it derives the research gap that this thesis addresses. Much of this work appeared in 2025 and 2026, and several studies are available only as preprints; the references mark them as such.
 
 \section{Evaluation Approaches in C-to-Rust Translation}
 \label{sec:rw-approaches}\label{sec:rw-translation}
@@ -11,14 +11,14 @@ translations. Rule-based tools such as C2Rust mechanically transform C
 code into Rust, often retaining much \texttt{unsafe} code;
 Laertes subsequently refines raw pointers into Rust references where
 possible, using compiler feedback during the conversion process
-\cite{c2rust,emre2021laertes}. LLM-assisted systems range from
+\cite{emre2021laertes,c2rust}. LLM-assisted systems range from
 approaches that refine C2Rust output, such as C2SaferRust, to
 feedback-driven translation systems such as SmartC2Rust, which use
 compilation failures, run-time errors, execution-flow discrepancies, and
 assertion failures to guide revisions
 \cite{nitin2025c2saferrust,shiraishi2026smartc2rust}. Other
-configurations make a single model call for a project, whereas the
-evaluation by Schesch and Ernst covers general-purpose coding agents, including Kiro, Claude
+configurations make a single model call for a project. The
+evaluation by Schesch and Ernst also covers general-purpose coding agents, including Kiro, Claude
 Code, and Codex, that can interact with development tools throughout
 translation \cite{schesch2026actor}. These translation approaches provide context; the present review focuses on the evidence used to judge their outputs.
 
@@ -42,7 +42,7 @@ necessarily mean sharing an identical experimental population: TRAIL and
 DepTrans evaluate all 100 CRUST-Bench repositories, whereas ORBIT
 evaluates 24 repositories, preferentially selecting larger programs; 22
 of its 24 selections exceed 1,000 lines of code
-\cite{wang2026trail,feng2026deptrans,farrukh2026orbit}. A reported
+\cite{farrukh2026orbit,feng2026deptrans,wang2026trail}. A reported
 percentage is interpretable only in relation to the cases from which it
 was calculated.
 
@@ -67,17 +67,17 @@ and one study may appear in several rows.}
 \toprule
 \textbf{Approach} & \textbf{Documented limitation} \\
 \midrule
-Compilation \cite{bedell2026llm4c2rust,feng2026deptrans,farrukh2026orbit} & With a compile-only reward, DepTrans reaches 97.9\% compilation and 0\% functional accuracy \cite{feng2026deptrans} \\
+Compilation \cite{bedell2026llm4c2rust,farrukh2026orbit,feng2026deptrans} & With a compile-only reward, DepTrans reaches 97.9\% compilation and 0\% functional accuracy \cite{feng2026deptrans} \\
 \addlinespace
-Existing tests \cite{farrukh2026orbit,wang2026trail,feng2026deptrans,rustify2026,schesch2026actor} & PASS: Reboot's translations pass all supplied tests but 61.58--91.78\% of held-out tests \cite{wang2026reboot}. FAIL: 21 of 26 examined CRUST-Bench projects have expected values that cannot be derived from the C source \cite{schesch2026actor} \\
+Existing tests \cite{farrukh2026orbit,feng2026deptrans,schesch2026actor,wang2026trail,rustify2026} & PASS: Reboot's translations pass all supplied tests but 61.58--91.78\% of held-out tests \cite{wang2026reboot}. FAIL: 21 of 26 examined CRUST-Bench projects have expected values that cannot be derived from the C source \cite{schesch2026actor} \\
 \addlinespace
-Generated or ported tests \cite{schesch2026actor,leanh2026rustprint,yuan2026ptrtrans} & RustPrint's test translator tends to omit tests for features its own translation lost \cite{leanh2026rustprint} \\
+Generated or ported tests \cite{leanh2026rustprint,schesch2026actor,yuan2026ptrtrans} & RustPrint's test translator tends to omit tests for features its own translation lost \cite{leanh2026rustprint} \\
 \addlinespace
-Reference similarity and model judgment \cite{feng2026deptrans,rustify2026,wang2026evoc2rust,leanh2026rustprint} & No program is executed; EvoC2Rust compares generated lines with a reference translation \cite{wang2026evoc2rust} \\
+Reference similarity and model judgment \cite{feng2026deptrans,leanh2026rustprint,wang2026evoc2rust,rustify2026} & No program is executed; EvoC2Rust compares generated lines with a reference translation \cite{wang2026evoc2rust} \\
 \addlinespace
-Differential testing against C \cite{eniser2024flourine,sim2026encrust,shiraishi2026smartc2rust,actor2025} & Evidence is limited to executed inputs; Flourine accepts after five minutes without a counterexample \cite{eniser2024flourine}; undefined behavior on the C side leaves no reference \\
+Differential testing against C \cite{eniser2024flourine,actor2025,shiraishi2026smartc2rust,sim2026encrust} & Evidence is limited to executed inputs; Flourine accepts after five minutes without a counterexample \cite{eniser2024flourine}; undefined behavior on the C side leaves no reference \\
 \addlinespace
-Symbolic and formal methods \cite{yang2024vert,bai2025rustassure} & VERT's full verification has difficulty scaling to loops bounded by input; RustAssure compares symbolic expressions by graph edit distance \cite{yang2024vert,bai2025rustassure} \\
+Symbolic and formal methods \cite{bai2025rustassure,yang2024vert} & VERT's full verification has difficulty scaling to loops bounded by input; RustAssure compares symbolic expressions by graph edit distance \cite{bai2025rustassure,yang2024vert} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -156,7 +156,7 @@ Limitations of individual judgments also affect how aggregate results
 are interpreted. A compilation rate may be computed per file, function,
 module, or repository, and a behavioral score may be restricted to
 translations that have already compiled
-\cite{rustify2026,sim2026encrust,wang2026trail,wang2026evoc2rust}.
+\cite{sim2026encrust,wang2026trail,wang2026evoc2rust,rustify2026}.
 C2RustXW, for instance, computes its semantic-correctness measures only
 for compilable Rust programs \cite{yan2026c2rustxw}. LAC2R evaluates
 selected subsets of its benchmarks while retaining programs that fail to
@@ -245,7 +245,7 @@ behavior while having very different syntax, and a nearly identical
 condition or expression can still cause a meaningful behavioral
 difference.
 
-RustPrint uses CodeWikiBench and an LLM-as-judge procedure to compare
+RustPrint uses CodeWikiBench~\cite{anh2025codewiki} and an LLM-as-judge procedure to compare
 documentation generated from the C and Rust repositories. Its
 functional-coverage measure rests on the assumption that similarity
 between their documentation is informative about similarity of the
@@ -268,7 +268,7 @@ for the translated program without requiring an expected output to be
 written for every new input. Inputs may come from a benchmark or be
 generated by fuzzing. Coverage-guided fuzzers such as AFL++ mutate
 candidate inputs and retain those that exercise previously unseen
-program paths or transitions \cite{fioraldi2020aflpp,aflpp-docs}. If the
+program paths or transitions \cite{aflpp-docs,fioraldi2020aflpp}. If the
 two executions differ according to the selected observation relation,
 the input exposes a \emph{divergence}. Such a divergence is evidence of
 disagreement, and it indicates a translation error only when the C
@@ -353,7 +353,7 @@ C-side UB.
 Translation validation provides a complementary approach: it checks
 whether an individual translation is equivalent to its source, rather
 than proving that every output of the translator must be correct
-\cite{pnueli1998tv,necula2000tv}. Symbolic execution and formal
+\cite{necula2000tv,pnueli1998tv}. Symbolic execution and formal
 verification can reason about multiple program paths through
 constraints, potentially providing stronger guarantees than a finite
 collection of concrete tests. The conclusions they support nevertheless
@@ -392,8 +392,8 @@ Outside program translation, several studies have re-examined test-based
 acceptance decisions with stronger or independently obtained evidence.
 They differ in aim: some audit decisions that were already published,
 some produce an independent primary evaluation, and some test outputs in
-order to improve them. Table~\ref{tab:rw-reevaluation} records each
-study; the text below groups them by what they re-examine.
+order to improve them. Table~\ref{tab:rw-reevaluation} summarizes the main
+studies; the text below groups them by what they re-examine.
 
 The first group shows that published acceptances can be wrong. In
 automated program repair, Qi et al.~re-examined the patches reported by
@@ -435,7 +435,7 @@ translations written by participants for eight C programs and documented
 behavioral discrepancies \cite{li2025userstudy}. Reboot evaluated its
 translated interpreters on separately prepared validation suites, and
 RustAssure found bugs that existing unit tests missed
-\cite{wang2026reboot,bai2025rustassure}. These studies strengthen the
+\cite{bai2025rustassure,wang2026reboot}. These studies strengthen the
 evidence for their own subjects; auditing a shared set of published PASS
 and test-stage FAIL decisions from several systems lies outside their
 purpose.
@@ -480,7 +480,7 @@ that a benchmark has already produced.
 \begingroup
 \footnotesize
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.18\textwidth}@{}}
-\caption{Studies relevant to assessing the validity of test-based evaluation results.}\label{tab:rw-reevaluation}\\
+\caption[Studies relevant to assessing the validity of test-based evaluation results]{Studies relevant to assessing the validity of test-based evaluation results.}\label{tab:rw-reevaluation}\\
 \toprule
 \textbf{Study} & \textbf{Role} & \textbf{Decisions or outputs} & \textbf{Additional assessment} & \textbf{Effect on results} \\
 \midrule\endfirsthead
@@ -532,4 +532,4 @@ of this thesis.
 
 Within the surveyed literature, the remaining gap is a \emph{combined post-hoc assessment} of the test-based decisions published for several C-to-Rust translation systems. In the terms of Zhu et al.~\cite{zhu2025abc}, it concerns the outcome validity of these decisions: whether a published PASS or FAIL indicates that the translation behaves as its C program does. The studies reviewed above address individual aspects of this problem. Work on test adequacy and on differential testing shows that an accepted translation can still diverge from its C program (Sections~\ref{sec:rw-compilation} and~\ref{sec:rw-differential}), yet none of the studies reviewed here measures how often this holds among published PASS decisions; this is the subject of RQ1. Reports of unsuitable test expectations and analyses of failure causes show that a rejection can originate in the evaluation itself (Sections~\ref{sec:rw-compilation} and~\ref{sec:rw-reevaluation}), yet none estimates the share of unsupported test-stage rejections for C-to-Rust systems; this is the subject of RQ2. Studies that reassess benchmark results show that reclassified decisions change the reported rates (Section~\ref{sec:rw-reevaluation}). For C-to-Rust translation, that effect has not been computed over a shared population in which the decisions that could not be re-examined remain visible; this is the subject of RQ3.
 
-The thesis addresses this gap on the translations and decisions released in the HARVEST results repository for the TRACTOR Public Test Corpus~\cite{harvest-results,tractor-test-corpus,schesch2026actor}. Chapter~\ref{ch:methodology} presents the design of the study.
+The thesis addresses this gap on the translations and decisions released in the HARVEST results repository for the TRACTOR Public Test Corpus~\cite{tractor-test-corpus,schesch2026actor,harvest-results}. Chapter~\ref{ch:methodology} presents the design of the study.

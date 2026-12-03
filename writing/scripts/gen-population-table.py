@@ -71,7 +71,7 @@ def main():
 \\begin{{table}}[t]
 \\centering
 \\footnotesize
-\\caption{{Study population by system, from the decisions recorded in the
+\\caption[Study population by system]{{Study population by system, from the decisions recorded in the
 HARVEST results repository. $P_0$: pairs of a non-pilot program and a system;
 $P_{{\\mathit{{acc}}}}$: accepted translations; $R_0$: rejected translations,
 split by the stage recorded in \\code{{result.json}}; $M$: pairs with no

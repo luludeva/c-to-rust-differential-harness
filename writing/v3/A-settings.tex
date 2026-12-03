@@ -14,7 +14,7 @@ Table~\ref{tab:app-limits} lists the execution limits and repetition counts.
 \centering
 \small
 \renewcommand{\arraystretch}{1.2}
-\caption{Settings of one execution.}
+\caption[Settings of one execution]{Settings of one execution.}
 \label{tab:app-limits}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -44,7 +44,7 @@ For each executable case and each seed, the budget is \num{\sBudgetExeInputs} ge
 \centering
 \small
 \renewcommand{\arraystretch}{1.2}
-\caption{Composition of the generated inputs.}
+\caption[Composition of the generated inputs]{Composition of the generated inputs.}
 \label{tab:app-inputs}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -68,7 +68,7 @@ The published decisions and the results of this thesis come from two different c
 \centering
 \small
 \renewcommand{\arraystretch}{1.2}
-\caption{How the TRACTOR runner and the harness judge one execution.}
+\caption[How the TRACTOR runner and the harness judge one execution]{How the TRACTOR runner and the harness judge one execution.}
 \label{tab:app-checks}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -90,12 +90,12 @@ When both sides exceed a limit, the outputs of an executable are cut at the shor
 
 \section{Pilot Cases}\label{app:s-pilot}
 
-The pilot uses \nTotalPilot{} cases, \nExePilot{} executable and \nLibPilot{} library cases, which are excluded from the study population $P_0$. The executable pilot cases are the three cases on which the harness was first developed. The library pilot cases are the ten cases of a feasibility study for libraries, drawn by a fixed rule before that study was run: within each of the test batteries B01 and B02 of the corpus, the cases at three evenly spaced positions in the order of their names, and in the project P01 (SPHINCS+) the first configuration of each of its four functions. A case used to adjust a comparison rule or the budget had to be added to the pilot cases before its use. They served to refine the harness, to select the execution budget, and as the source of the mutants, of the withheld failing vectors and of the compiler control used in the validation (Section~\ref{sec:m-evidence}). The budget was chosen separately for executables and libraries from three levels, the base budget and budgets three and ten times as large. At each level, the harness ran the pilot cases with seeded faults that the original vectors do not detect, and the criterion was the number of such faults that the generated inputs detect. The chosen level is the smallest one after which the next level detects no further fault, and the highest level if detection still grows, provided that the estimated computing time of the main run stays below a fixed cap. Table~\ref{tab:app-pilot} reports the faults detected at the three budget levels; for both kinds detection still grows from the second to the third level, so the highest level was chosen, and saturation at that level cannot be assumed. The faults that survive the vectors were not labeled as equivalent or non-equivalent, so some of them cannot be detected at any budget. The mutants of the validation (Section~\ref{sec:m-evidence}) form a separate set, generated from the translations of other systems, and were not used to choose the budget.
+The pilot uses \nTotalPilot{} cases, \nExePilot{} executable and \nLibPilot{} library cases, which are excluded from the study population $P_0$. The executable pilot cases are the three cases on which the harness was first developed. The library pilot cases are the ten cases of a feasibility study for libraries, drawn by a fixed rule before that study was run: within each of the test batteries B01 and B02 of the corpus, the cases at three evenly spaced positions in the order of their names, and in the project P01 (SPHINCS+) the first configuration of each of its four functions. A case used to adjust a comparison rule or the budget had to be added to the pilot cases before its use. They served to refine the harness, to select the execution budget, and as the source of the mutants, of the withheld failing vectors and of the compiler control used in the validation (Section~\ref{sec:m-evidence}). The budget was chosen separately for executables and libraries from three levels, the base budget and budgets three and ten times as large. At each level, the harness ran the pilot cases with seeded faults that the original vectors do not detect, and the criterion was the number of such faults that the generated inputs detect. The chosen level is the smallest one after which the next level detects no further fault, and the highest level if detection still grows, provided that the estimated computing time of the main run stays below a fixed cap. Table~\ref{tab:app-pilot} reports the faults detected at the three budget levels; for both kinds detection still grows from the second to the third level, so the highest level was chosen, and saturation at that level cannot be assumed. The faults that survive the vectors were not labeled as equivalent or non-equivalent, so some of them cannot be detected at any budget. The mutants of the validation (Section~\ref{sec:m-evidence}) form a separate set, generated from the translations of systems other than Kiro, Claude Code and C2Rust, whose translations supplied the faults used to choose the budget.
 
 \begin{table}[!htb]
 \centering
 \small
-\caption{Seeded faults detected by generated inputs on the pilot cases at three budget levels.}
+\caption[Seeded faults detected on the pilot cases at three budget levels]{Seeded faults detected by generated inputs on the pilot cases at three budget levels.}
 \label{tab:app-pilot}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -109,12 +109,12 @@ Library & \pilotMutLibN & \pilotMutLibOne & \pilotMutLibThree & \pilotMutLibTen 
 
 \section{Model-Assisted Labeling}\label{app:s-labeling}
 
-Four steps of the study rely on labels assigned with the help of a language model. They are the inspection of retained divergences for false evidence (Section~\ref{sec:m-evidence}) and of rejections with a complete replay, the labels of case design used in Section~\ref{sec:r-rq1}, and the causes of the non-reproduced decisions reported in Section~\ref{sec:r-rq2}. In each step, every item was labeled in three separate passes by Claude Opus~5.5, each pass run as a separate agent with the same fixed prompt, which is stored in the repository for that step. No pass saw the labels of another pass, and the prompts withhold the results of the harness that a label is meant to check. The author resolved every disagreement and checked a random subset of the items on which the three passes agreed; in the inspection of retained divergences, the author checked every item. Table~\ref{tab:app-labeling} reports the number of items in each step and the number on which the three passes agreed.
+Four steps of the study rely on labels assigned with the help of a language model. They are the inspection of retained divergences for false evidence (Section~\ref{sec:m-evidence}) and of rejections with a complete replay, the labels of case design used in Section~\ref{sec:r-rq1}, and the causes of the non-reproduced decisions, of which Section~\ref{sec:r-rq2} reports those of the rejections. In each step, every item was labeled in three separate passes by Claude Opus~5.5, each pass run as a separate agent with the same fixed prompt, which is stored in the repository for that step. No pass saw the labels of another pass, and the prompts withhold the results of the harness that a label is meant to check. The author resolved every disagreement and checked a random subset of the items on which the three passes agreed; in the inspection of retained divergences, the author checked every item. Table~\ref{tab:app-labeling} reports the number of items in each step and the number on which the three passes agreed.
 
 \begin{table}[!htb]
 \centering
 \small
-\caption{Model-assisted labeling: items and agreement of the three passes.}
+\caption[Model-assisted labeling: items and agreement of the three passes]{Model-assisted labeling: items and agreement of the three passes.}
 \label{tab:app-labeling}
 \begin{tabular}{@{}lrr@{}}
 \toprule
