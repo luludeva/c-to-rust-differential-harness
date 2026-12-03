@@ -77,7 +77,7 @@ Reference similarity and model judgment \cite{feng2026deptrans,leanh2026rustprin
 \addlinespace
 Differential testing against C \cite{eniser2024flourine,actor2025,shiraishi2026smartc2rust,sim2026encrust} & Evidence is limited to executed inputs; Flourine accepts after five minutes without a counterexample \cite{eniser2024flourine}; undefined behavior on the C side leaves no reference \\
 \addlinespace
-Symbolic and formal methods \cite{bai2025rustassure,yang2024vert} & VERT's full verification has difficulty scaling to loops bounded by input; RustAssure compares symbolic expressions by graph edit distance \cite{bai2025rustassure,yang2024vert} \\
+Symbolic and formal methods \cite{bai2025rustassure,yang2024vert} & VERT's model checking covers loops only up to an unwinding bound; RustAssure compares symbolic expressions by graph edit distance \cite{bai2025rustassure,yang2024vert} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -363,13 +363,11 @@ actually discharged.
 
 VERT generates Rust translations with an LLM and constructs a separate
 Rust reference by lifting the original program through WebAssembly. It
-combines property-based testing with bounded and, where feasible, full
-verification using Kani \cite{yang2024vert}. The authors report
-difficulty scaling full verification to programs containing loops whose
-iteration counts depend on input. A passed property-based test, a
-bounded model-checking result and a discharged full proof obligation are
-therefore different kinds of evidence, even when they arise within the
-same verification framework.
+checks each candidate with property-based testing and then with bounded
+model checking using Kani, which explores loops only up to a given
+unwinding bound \cite{yang2024vert}. A passed property-based test and a
+bounded model-checking result are therefore different kinds of evidence,
+even when they arise within the same verification framework.
 
 RustAssure takes a different symbolic approach at the function level. It
 symbolically executes the C and Rust functions using KLEE~\cite{cadar2008klee}, then compares
