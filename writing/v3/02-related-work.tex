@@ -1,7 +1,7 @@
 \chapter{Related Work}
 \label{ch:related-work}
 
-This chapter reviews the automated C-to-Rust translation systems and the ways in which their translations are evaluated. It examines what kind of evidence each evaluation approach provides about a translation and where that evidence stops. It then considers studies that have independently reassessed published results, and from these two strands it derives the research gap that this thesis addresses.
+This chapter reviews automated C-to-Rust translation systems and how their translations are evaluated. It examines the evidence each evaluation approach provides about a translation and the limitations of that evidence. It then considers studies that have independently reassessed published results, and from these two strands it derives the research gap that this thesis addresses.
 
 \section{Evaluation Approaches in C-to-Rust Translation}
 \label{sec:rw-approaches}\label{sec:rw-translation}
@@ -20,7 +20,7 @@ assertion failures to guide revisions
 configurations make a single model call for a project, whereas the
 evaluation by Schesch and Ernst covers general-purpose coding agents, including Kiro, Claude
 Code, and Codex, that can interact with development tools throughout
-translation \cite{schesch2026actor}. These production mechanisms provide context; the present review focuses on the evidence used to judge their outputs.
+translation \cite{schesch2026actor}. These translation approaches provide context; the present review focuses on the evidence used to judge their outputs.
 
 Three components are useful for distinguishing evaluation procedures:
 the \emph{corpus}, which defines the programs to be translated; the
@@ -166,7 +166,7 @@ another relevant condition: ACTOR, the system of Schesch and Ernst,
 reports 56 of 87 CRUST-Bench projects
 passing when agents cannot see the benchmark tests and 82 of 87 when
 they are allowed to repair against them \cite{schesch2026actor}. Each
-quantity holds for its own setting, and comparing two of them requires the
+reported value is specific to its evaluation setting, and comparing two of them requires the
 same population and evaluation procedure.
 
 The build-and-test approach therefore has three limits for
@@ -225,7 +225,7 @@ re-examines.
 \section{Reference-Similarity and Model-Based Judgments}
 \label{sec:rw-model}
 
-Other C-to-Rust evaluations use code-reference similarity or a language
+Other C-to-Rust evaluations use similarity to reference code or a language
 model's judgment rather than executing the translated program. Although
 both avoid the need to run every candidate, they should be
 distinguished. A similarity metric scores features of the generated
@@ -327,7 +327,7 @@ which the Rust program must conform. A mismatch with that output
 therefore does not show that the Rust program is incorrect, and a match
 does not show that it is correct. The problem lies in the reference and
 differs from inadequate test coverage: even when both results are
-available, the C output may lack the status of a reference.
+available, the C output may not provide a valid behavioral reference.
 
 Existing evaluations handle this issue through different restrictions.
 TRACTOR skips vectors explicitly labeled \texttt{has\_ub}
@@ -417,8 +417,7 @@ PatchDiff also separates \emph{behavioral difference} from
 a retained divergence and an error. SWE-ABS rejects 19.78\% of previously
 accepted patches with strengthened tests, which moves the leading agent
 from 78.80\% to 62.20\% \cite{yu2026sweabs}. All of these studies
-re-examine acceptances only. Previously rejected candidates stay outside
-them, and the mutants of SWE-ABS expose weak tests without measuring how
+re-examine acceptances only. Previously rejected candidates remain outside their scope, and the mutants of SWE-ABS expose weak tests without measuring how
 often correct patches were rejected.
 
 The second group concerns rejections and C-to-Rust evaluations. Evidence
@@ -475,7 +474,7 @@ the evaluation result, such as a test, indicates that the task was
 solved. They report that SWE-bench Verified uses insufficient test cases
 and that flaws of this kind can misstate the performance of an agent
 by as much as 100\% of its value \cite{zhu2025abc}. These studies examine the
-design of a benchmark and give no verdict on the individual decisions
+design of a benchmark and do not assess the validity of individual decisions
 that a benchmark has already produced.
 
 \begingroup
@@ -528,9 +527,9 @@ repository-level issue solving \cite{wang2026patchdiff,yu2026sweabs}.
 MIT Lincoln Laboratory has conducted a standardized independent
 evaluation of multiple C-to-Rust systems
 \cite{tractor-first-evaluation-report}. These are substantive
-precedents, but their aims and measurement populations differ from those
+precedents, but their objectives and study populations differ from those
 of this thesis.
 
-Within the surveyed literature, the remaining gap is a \emph{combined post-hoc assessment} of the test-based decisions published for several C-to-Rust translation systems. In the terms of Zhu et al.~\cite{zhu2025abc}, it concerns the outcome validity of these decisions: whether a published PASS or FAIL indicates that the translation behaves as its C program does. The studies reviewed above each cover part of it. Work on test adequacy and on differential testing shows that an accepted translation can still diverge from its C program (Sections~\ref{sec:rw-compilation} and~\ref{sec:rw-differential}), yet none of the studies reviewed here measures how often this holds among published PASS decisions; this is the subject of RQ1. Reports of unsuitable test expectations and analyses of failure causes show that a rejection can originate in the evaluation itself (Sections~\ref{sec:rw-compilation} and~\ref{sec:rw-reevaluation}), yet none estimates the share of unsupported test-stage rejections for C-to-Rust systems; this is the subject of RQ2. Studies that reassess benchmark results show that reclassified decisions change the reported rates (Section~\ref{sec:rw-reevaluation}). For C-to-Rust translation, that effect has not been computed over a shared population in which the decisions that could not be re-examined remain visible; this is the subject of RQ3.
+Within the surveyed literature, the remaining gap is a \emph{combined post-hoc assessment} of the test-based decisions published for several C-to-Rust translation systems. In the terms of Zhu et al.~\cite{zhu2025abc}, it concerns the outcome validity of these decisions: whether a published PASS or FAIL indicates that the translation behaves as its C program does. The studies reviewed above address individual aspects of this problem. Work on test adequacy and on differential testing shows that an accepted translation can still diverge from its C program (Sections~\ref{sec:rw-compilation} and~\ref{sec:rw-differential}), yet none of the studies reviewed here measures how often this holds among published PASS decisions; this is the subject of RQ1. Reports of unsuitable test expectations and analyses of failure causes show that a rejection can originate in the evaluation itself (Sections~\ref{sec:rw-compilation} and~\ref{sec:rw-reevaluation}), yet none estimates the share of unsupported test-stage rejections for C-to-Rust systems; this is the subject of RQ2. Studies that reassess benchmark results show that reclassified decisions change the reported rates (Section~\ref{sec:rw-reevaluation}). For C-to-Rust translation, that effect has not been computed over a shared population in which the decisions that could not be re-examined remain visible; this is the subject of RQ3.
 
 The thesis addresses this gap on the translations and decisions released in the HARVEST results repository for the TRACTOR Public Test Corpus~\cite{harvest-results,tractor-test-corpus,schesch2026actor}. Chapter~\ref{ch:methodology} presents the design of the study.
