@@ -70,7 +70,7 @@ For `./reproduce.sh`: `sudo apt-get install -y python3 latexmk texlive-xetex tex
 ### What to expect
 
 - `./reproduce.sh` regenerates every macro file in `writing/generated/` from the result files of this repository and builds
-  `writing/main.pdf` (90 pages), the same text as the submitted thesis.
+  `writing/main.pdf` (90 pages), the same text as the English-only build of the submitted thesis.
 - The unit tests end with `OK`. About 55 tests are skipped: they need the full corpus, the measurement machine, the git history of
   the development repository, or files of earlier experiments that this snapshot does not include. The job definitions in `ci/jobs/`
   list the test modules under the names they had when the jobs ran on the measurement machine (`ci-results/unittest-only/`);
@@ -78,8 +78,9 @@ For `./reproduce.sh`: `sudo apt-get install -y python3 latexmk texlive-xetex tex
 - `./demo.sh` clones the two pinned repositories below (only the files of one case), builds the C program and the published
   translations, generates inputs with AFL++, runs every translation against the C program, applies the evidence rules, and prints a
   table with one row per translation. On the executable case `B02_synthetic/macrodepth_add_5`, the translations of Claude Code,
-  Gemini 3.1 Pro, GPT-5.4 and Kiro have a retained divergence and that of Codex (GPT-5.4) has none. The script also prints the
-  divergence of GPT-5.4 discussed in Section 4.1: on the arguments `"" "2"` the C program exits with status 0 and the translation
+  Gemini 3.1 Pro, GPT-5.4 and Kiro have a retained divergence and that of Codex (GPT-5.4) has none. The script also prints a
+  divergence of GPT-5.4 of the same kind as the one discussed in Section 4.1 (the translation rejects an argument that `atoi`
+  accepts): on the arguments `"" "2"` the C program exits with status 0 and the translation
   prints its usage and exits with status 2.
 - `./demo.sh lib` runs the library case `B02_organic/decode_base64_lib` (the translation of Kimi has a retained divergence), and
   `./demo.sh rq2` replays the test-stage rejections of `B01_synthetic/002_stdin_echo` (every rejection is supported by a behavioral

@@ -27,7 +27,7 @@ Code & Name & Condition & Class \\
 \midrule
 U-stderr & Standard error only & Termination and standard output agree, and for a library the state agrees; standard error differs & Undecided \\
 N2 & Limit on one side & One side exceeds a limit, the other ends, and the rerun with the longer limit confirms it & Non-benign \\
-N1 & Termination & The exit codes differ, one side ends with a signal, or the signals differ; for a library, one side returns a result and the other does not & Non-benign \\
+N1 & Termination & The exit codes differ, one side ends with a signal, or the signals differ; for a library, the call ends differently on the two sides & Non-benign \\
 N4 & State field & A field of the library state after the call differs & Non-benign \\
 B1 & Layout whitespace & Standard output agrees once trailing white space on each line and empty lines at the end are removed & Benign \\
 B2 & Number formatting & Standard output has the same number of lines, the text of each line agrees, and every pair of printed numbers is equivalent & Benign \\

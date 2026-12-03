@@ -372,7 +372,7 @@ therefore different kinds of evidence, even when they arise within the
 same verification framework.
 
 RustAssure takes a different symbolic approach at the function level. It
-symbolically executes the C and Rust functions using KLEE, then compares
+symbolically executes the C and Rust functions using KLEE~\cite{cadar2008klee}, then compares
 symbolic return-value expressions by graph edit distance
 \cite{bai2025rustassure}. The comparison can reveal differences missed
 by existing concrete tests, while similarity between selected symbolic
@@ -414,8 +414,8 @@ manual analysis, it estimates an average inflation of 6.4 percentage
 points in reported issue-resolution rates \cite{wang2026patchdiff}.
 PatchDiff also separates \emph{behavioral difference} from
 \emph{confirmed incorrectness}, the distinction this thesis keeps between
-a retained divergence and an error. SWE-ABS rejects 19.78\% of previously
-accepted patches with strengthened tests, which moves the leading agent
+a retained divergence and an error. SWE-ABS rejects 19.78\% of the previously
+accepted patches of the top 30 agents with strengthened tests, and the score of the leading agent falls
 from 78.80\% to 62.20\% \cite{yu2026sweabs}. All of these studies
 re-examine acceptances only. Previously rejected candidates remain outside their scope, and the mutants of SWE-ABS expose weak tests without measuring how
 often correct patches were rejected.

@@ -125,8 +125,8 @@ Inspection of rejections & \rqLabRqTwoN & \rqLabRqTwoAgree \\
 Design of the cases with a translation in $D$ & \rqLabThemeN & \rqLabThemeAgree \\
 Causes of non-reproduced decisions & \rqLabNonrepN & \rqLabNonrepAgree \\
 \bottomrule
-\multicolumn{3}{@{}p{0.9\linewidth}@{}}{\footnotesize \textsuperscript{a}\rqLabInspRNineExeN{} executable and \rqLabInspRNineLibN{} library translations of the stratified samples, and \rqLabInspCTwoRustN{} items for the \rqInspCTwoRustTransN{} translations of C2Rust in $D$, one per seed with a retained divergence.}\\
+\multicolumn{3}{@{}p{0.9\linewidth}@{}}{\footnotesize \textsuperscript{a}\rqLabInspRNineExeN{} executable translations of the stratified sample, all \rqLabInspRNineLibN{} library translations in $D$ outside C2Rust, and \rqLabInspCTwoRustN{} items for the \rqInspCTwoRustTransN{} translations of C2Rust in $D$, one per seed with a retained divergence.}\\
 \end{tabular}
 \end{table}
 
-Three passes of one model are not independent in the statistical sense: passes that rely on the same incomplete evidence can share an error, and agreement among them does not establish that a label is correct. The labels of equivalent and non-equivalent mutants used in the validation (Table~\ref{tab:d-validation}) were also assigned in three passes and checked by the author on a sample; the record of that step does not state the model used. The labeling model comes from the provider of Claude Code, one of the ten systems whose decisions are re-examined (Section~\ref{sec:d-threats}).
+Three passes of one model are not independent in the statistical sense: passes that rely on the same incomplete evidence can share an error, and agreement among them does not establish that a label is correct. The labels of equivalent and non-equivalent mutants used in the validation (Table~\ref{tab:d-validation}) were also assigned in three passes and checked by the author on a sample; the record of that step names Claude but not the model version. The labeling model comes from the provider of Claude Code, one of the ten systems whose decisions are re-examined (Section~\ref{sec:d-threats}).
